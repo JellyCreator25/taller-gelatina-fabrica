@@ -6,14 +6,11 @@
   "rama_produccion": "main",
   "contacto": "mhb250402@hotmail.com",
   "idioma_inicial": "es",
-  "juegos": [
-    "guerreros-gelatina",
-    "torre-gelatina"
-  ],
+  "juegos": ["guerreros-gelatina", "torre-gelatina", "compas-gelatina"],
   "lema": {
-    "es": "Juegos para el navegador, gratis y sin descargas.",
-    "en": "Browser games, free and with no downloads.",
-    "zh": "浏览器小游戏，免费，无需下载。"
+    "es": "Juegos chiquitos, gratis y con delirios de grandeza.",
+    "en": "Tiny games, free and with delusions of grandeur.",
+    "zh": "小小的游戏，免费，却野心满满。"
   },
   "adsense_publisher": "",
   "analitica": "cloudflare",
