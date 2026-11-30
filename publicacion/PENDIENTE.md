@@ -104,7 +104,7 @@ Hoy no se muestra ningún anuncio ni se cobra nada: todas las rutas están apaga
 ## Autonomía: cuánto corre la fábrica sin Max
 
 - **Contenido aprobado por salir:** nada. El calendario está detenido hasta que Max apruebe un lote.
-- Esperan su aprobación 40 publicación(es) del calendario (`python3 fabrica.py calendario` muestra la huella del lote).
+- Esperan su aprobación 38 publicación(es) del calendario (`python3 fabrica.py calendario` muestra la huella del lote).
 - Pasos del ciclo que corren sin Max: 20 de 26 (77 %).
 - Toques de Max por mes (estimado del inventario, no medido): 3.8; de ellos evitables: 2. Con todas las reglas (las autorizadas y las propuestas) bajarían a 2.05; si solo se construye lo automatizable, a 3.8.
 - «f-metricas-cloudflare» no corre solo todavía: falta «u-token-analitica».
