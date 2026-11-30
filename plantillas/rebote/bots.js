@@ -6,7 +6,7 @@ module.exports = {
   base: 'aleatorio',          // la política más débil: si gana casi siempre, el nivel es trivial
   solucionador: 'oraculo',    // la que demuestra que se puede ganar: si ni ella gana, el nivel es imposible
   humano: 'novato',           // la que imita una mano humana con temblor: su tasa de éxito es la dificultad que sentiría una persona
-  escenas: [0, 1, 2, 3, 4, 5].map((n) => ({ nombre: 'nivel-' + (n + 1), opciones: { nivel: n } })),
+  escenas: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((n) => ({ nombre: 'nivel-' + (n + 1), opciones: { nivel: n } })),
   episodio: { max_pasos: 400, dt: 250 },
   partidas: { aleatorio: 60, oraculo: 1, novato: 40 },
   preludio: `

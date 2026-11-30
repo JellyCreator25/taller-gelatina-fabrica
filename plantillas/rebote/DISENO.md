@@ -1,6 +1,6 @@
 # Diseño de la plantilla «rebote»
 
-Estado: **beta** (prototipo jugable para probar con bots; no se publica). Lo que sigue diciendo PENDIENTE se decide si la beta se promueve a juego.
+Estado: **juego** (promovido de beta el 30 de noviembre de 2026; sin lanzar: lanzarlo exige plan nuevo y la aprobación de Max con su huella).
 
 ## Núcleo (declarado en `plantilla.json`)
 

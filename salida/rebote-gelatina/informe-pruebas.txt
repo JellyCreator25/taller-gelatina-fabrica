@@ -1,0 +1,32 @@
+Informe de pruebas · rebote-gelatina v1.0.0
+
+— escritorio 1280×800
+ok     · el motor común (GGX) está cargado
+ok     · tipografías incrustadas: 3 en uso, 0 con error
+ok     · sin desplazamiento horizontal al abrir (0 px de más)
+  teclado → ángulo 0°, potencia 0.64
+  tiro con teclado → apuntando (la simulación dijo «quieta»)
+  arrastre (6°, potencia 0.98) → nivel 1 superado
+ok     · escenario completo {"nivel":2,"estrellas":2}
+ok     · sin desplazamiento horizontal al terminar (0 px de más)
+ok     · sin errores de consola ni de página
+ok     · sin conexiones externas
+— celular 390×844
+ok     · el motor común (GGX) está cargado
+ok     · tipografías incrustadas: 3 en uso, 0 con error
+ok     · sin desplazamiento horizontal al abrir (0 px de más)
+  teclado → ángulo 0°, potencia 0.64
+  tiro con teclado → apuntando (la simulación dijo «quieta»)
+  arrastre (6°, potencia 0.98) → nivel 1 superado
+ok     · escenario completo {"nivel":2,"estrellas":2}
+ok     · sin desplazamiento horizontal al terminar (0 px de más)
+ok     · sin errores de consola ni de página
+ok     · sin conexiones externas
+— portada
+ok     · portada.png generada (1260×1000)
+— clip principal 960×600
+ok     · clip.mp4 generado (12.4 s, 174 KB) y clip.gif (357 KB)
+— clip vertical (Shorts, Reels, TikTok)
+ok     · clip-vertical.mp4 generado (12.4 s, 145 KB)
+
+Todo en orden

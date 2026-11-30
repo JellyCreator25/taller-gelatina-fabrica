@@ -5,7 +5,6 @@ Lo escribe `python3 fabrica.py ciclo`. No contiene claves; las únicas fechas so
 ## Betas (prototipos para probar con bots; no se publican)
 
 - `arena-gelatina` (v0.1.0): `python3 fabrica.py bots arena-gelatina`
-- `rebote-gelatina` (v0.1.0): `python3 fabrica.py bots rebote-gelatina`
 
 ## compas-gelatina (v1.0.0)
 
@@ -16,6 +15,11 @@ Lo escribe `python3 fabrica.py ciclo`. No contiene claves; las únicas fechas so
 
 - Novedad: distinto
 - Al día: todo lo del plan ya salió.
+
+## rebote-gelatina (v1.0.0)
+
+- Novedad: distinto
+- **Fuera del sitio.** Para lanzarlo: agrégalo a `publicacion/sitio.json` → `juegos`, corre `python3 fabrica.py ciclo` y vuelve a leer este archivo.
 
 ## torre-gelatina (v1.1.0)
 
@@ -32,22 +36,22 @@ Lo escribe `python3 fabrica.py ciclo`. No contiene claves; las únicas fechas so
 Evidencia por juego (semanas completas, últimas 8):
 - `compas-gelatina`: 0 semana(s), 0 vistas del juego, 0 de la ficha → sin datos todavía
 - `guerreros-gelatina`: 0 semana(s), 0 vistas del juego, 0 de la ficha → sin datos todavía
+- `rebote-gelatina`: 0 semana(s), 0 vistas del juego, 0 de la ficha → sin datos todavía
 - `torre-gelatina`: 0 semana(s), 0 vistas del juego, 0 de la ficha → sin datos todavía
 
 Recomendación, en orden:
-1. `rebote` · Rebote (puzzle de física con gelatina) · puntaje 1.01 · riesgo de clon medio · costo medio
-   Beta: `rebote-gelatina` (prototipo que no se publica) · 6 escena(s) probadas con bots: 0 falla(s), 1 aviso(s)
-   Por qué: género «puzzle-fisico» no se ha probado; verbo «apuntar» no se ha probado; objetivo «llegar-a-la-meta» no se ha probado. Ya existe la beta; falta pulirla y promoverla a juego (publicarla sigue necesitando tu aprobación con la huella).
-2. `arena` · Arena (sandbox de materiales que caen) · puntaje 1.01 · riesgo de clon medio · costo medio
+1. `arena` · Arena (sandbox de materiales que caen) · puntaje 1.01 · riesgo de clon medio · costo medio
    Beta: `arena-gelatina` (prototipo que no se publica) · 1 escena(s) probadas con bots: sin banderas
    Por qué: género «sandbox-creativo» no se ha probado; verbo «dibujar» no se ha probado; objetivo «descubrir» no se ha probado. Ya existe la beta; falta pulirla y promoverla a juego (publicarla sigue necesitando tu aprobación con la huella).
-3. `colonia` · Colonia (incremental con decisiones) · puntaje 1.00 · riesgo de clon medio · costo medio
+2. `colonia` · Colonia (incremental con decisiones) · puntaje 1.00 · riesgo de clon medio · costo medio
    Por qué: género «idle-incremental» no se ha probado; verbo «elegir» no se ha probado; objetivo «construir-algo» no se ha probado. Crearla: `python3 fabrica.py nueva-plantilla NOMBRE --genero idle-incremental --verbo elegir --objetivo construir-algo`
+3. `canales` · Canales (trazado de caminos con gelatina) · puntaje 0.65 · riesgo de clon alto · costo alto
+   Por qué: género «gestion» no se ha probado; verbo «conectar» no se ha probado; objetivo «sobrevivir» no se ha probado. Crearla: `python3 fabrica.py nueva-plantilla NOMBRE --genero gestion --verbo conectar --objetivo sobrevivir`
 
 En espera (algo que solo una persona puede resolver):
 - `trazos`: Revisión del contenido en chino por una persona hablante nativa: sin ella el juego no debe salir.
 
-Excluidas: `compas` (detalle: `python3 fabrica.py rumbo --detalle`).
+Excluidas: `compas`, `rebote` (detalle: `python3 fabrica.py rumbo --detalle`).
 
 Recomendar no es lanzar: un juego nuevo sigue sujeto a la revisión de novedad, a la pausa entre lanzamientos y a tu aprobación con la huella.
 
@@ -59,6 +63,7 @@ Niveles: 1 Base · 2 Con sonido · 3 Con jugo y accesible · 4 Con música · 5 
 
 - compas-gelatina: nivel 5 (Con marca)
 - guerreros-gelatina: nivel 2 (Con sonido) — falta: Módulo «accesible»: menos movimiento, alto contraste y anuncios para lector de pantalla (declarado en «motor» y llamado por el código del juego).
+- rebote-gelatina: nivel 5 (Con marca)
 - torre-gelatina: nivel 2 (Con sonido) — falta: Módulo «accesible»: menos movimiento, alto contraste y anuncios para lector de pantalla (declarado en «motor» y llamado por el código del juego).
 
 Lo que sigue para el motor:

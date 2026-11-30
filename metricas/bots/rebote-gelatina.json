@@ -99,6 +99,274 @@
         "violaciones": []
       }
     },
+    "nivel-10": {
+      "aleatorio": {
+        "errores": [],
+        "exitos": 11,
+        "motivos": {
+          "nivel-ok": 11,
+          "sin-tiros": 49
+        },
+        "ms_simulados_p50": 14250.0,
+        "partidas": 60,
+        "pasos_p50": 57.0,
+        "puntaje_prom": 0.267,
+        "resumen": {
+          "nivel": {
+            "n": 60,
+            "p50": 9.0
+          },
+          "rebotes": {
+            "n": 60,
+            "p50": 4.0
+          },
+          "usados": {
+            "n": 60,
+            "p50": 5.0
+          }
+        },
+        "tasa": 0.1833,
+        "violaciones": []
+      },
+      "novato": {
+        "errores": [],
+        "exitos": 40,
+        "motivos": {
+          "nivel-ok": 40
+        },
+        "ms_simulados_p50": 1000.0,
+        "partidas": 40,
+        "pasos_p50": 4.0,
+        "puntaje_prom": 2.55,
+        "resumen": {
+          "nivel": {
+            "n": 40,
+            "p50": 9.0
+          },
+          "rebotes": {
+            "n": 40,
+            "p50": 1.0
+          },
+          "usados": {
+            "n": 40,
+            "p50": 1.0
+          }
+        },
+        "tasa": 1.0,
+        "violaciones": []
+      },
+      "oraculo": {
+        "errores": [],
+        "exitos": 1,
+        "info": {
+          "fraccion": 0.0302,
+          "robustez": 1,
+          "soluciones": 104
+        },
+        "motivos": {
+          "nivel-ok": 1
+        },
+        "ms_simulados_p50": 1000,
+        "partidas": 1,
+        "pasos_p50": 4,
+        "puntaje_prom": 3.0,
+        "resumen": {
+          "nivel": {
+            "n": 1,
+            "p50": 9
+          },
+          "rebotes": {
+            "n": 1,
+            "p50": 1
+          },
+          "usados": {
+            "n": 1,
+            "p50": 1
+          }
+        },
+        "tasa": 1.0,
+        "violaciones": []
+      }
+    },
+    "nivel-11": {
+      "aleatorio": {
+        "errores": [],
+        "exitos": 7,
+        "motivos": {
+          "nivel-ok": 7,
+          "sin-tiros": 53
+        },
+        "ms_simulados_p50": 4500.0,
+        "partidas": 60,
+        "pasos_p50": 18.0,
+        "puntaje_prom": 0.183,
+        "resumen": {
+          "nivel": {
+            "n": 60,
+            "p50": 10.0
+          },
+          "rebotes": {
+            "n": 60,
+            "p50": 0.0
+          },
+          "usados": {
+            "n": 60,
+            "p50": 5.0
+          }
+        },
+        "tasa": 0.1167,
+        "violaciones": []
+      },
+      "novato": {
+        "errores": [],
+        "exitos": 40,
+        "motivos": {
+          "nivel-ok": 40
+        },
+        "ms_simulados_p50": 2125.0,
+        "partidas": 40,
+        "pasos_p50": 8.5,
+        "puntaje_prom": 2.55,
+        "resumen": {
+          "nivel": {
+            "n": 40,
+            "p50": 10.0
+          },
+          "rebotes": {
+            "n": 40,
+            "p50": 1.0
+          },
+          "usados": {
+            "n": 40,
+            "p50": 1.0
+          }
+        },
+        "tasa": 1.0,
+        "violaciones": []
+      },
+      "oraculo": {
+        "errores": [],
+        "exitos": 1,
+        "info": {
+          "fraccion": 0.0206,
+          "robustez": 1,
+          "soluciones": 71
+        },
+        "motivos": {
+          "nivel-ok": 1
+        },
+        "ms_simulados_p50": 1250,
+        "partidas": 1,
+        "pasos_p50": 5,
+        "puntaje_prom": 3.0,
+        "resumen": {
+          "nivel": {
+            "n": 1,
+            "p50": 10
+          },
+          "rebotes": {
+            "n": 1,
+            "p50": 1
+          },
+          "usados": {
+            "n": 1,
+            "p50": 1
+          }
+        },
+        "tasa": 1.0,
+        "violaciones": []
+      }
+    },
+    "nivel-12": {
+      "aleatorio": {
+        "errores": [],
+        "exitos": 5,
+        "motivos": {
+          "nivel-ok": 5,
+          "sin-tiros": 55
+        },
+        "ms_simulados_p50": 12750.0,
+        "partidas": 60,
+        "pasos_p50": 51.0,
+        "puntaje_prom": 0.133,
+        "resumen": {
+          "nivel": {
+            "n": 60,
+            "p50": 11.0
+          },
+          "rebotes": {
+            "n": 60,
+            "p50": 3.0
+          },
+          "usados": {
+            "n": 60,
+            "p50": 5.0
+          }
+        },
+        "tasa": 0.0833,
+        "violaciones": []
+      },
+      "novato": {
+        "errores": [],
+        "exitos": 35,
+        "motivos": {
+          "nivel-ok": 35,
+          "sin-tiros": 5
+        },
+        "ms_simulados_p50": 4125.0,
+        "partidas": 40,
+        "pasos_p50": 16.5,
+        "puntaje_prom": 2.025,
+        "resumen": {
+          "nivel": {
+            "n": 40,
+            "p50": 11.0
+          },
+          "rebotes": {
+            "n": 40,
+            "p50": 2.0
+          },
+          "usados": {
+            "n": 40,
+            "p50": 2.0
+          }
+        },
+        "tasa": 0.875,
+        "violaciones": []
+      },
+      "oraculo": {
+        "errores": [],
+        "exitos": 1,
+        "info": {
+          "fraccion": 0.0195,
+          "robustez": 1,
+          "soluciones": 67
+        },
+        "motivos": {
+          "nivel-ok": 1
+        },
+        "ms_simulados_p50": 2000,
+        "partidas": 1,
+        "pasos_p50": 8,
+        "puntaje_prom": 3.0,
+        "resumen": {
+          "nivel": {
+            "n": 1,
+            "p50": 11
+          },
+          "rebotes": {
+            "n": 1,
+            "p50": 1
+          },
+          "usados": {
+            "n": 1,
+            "p50": 1
+          }
+        },
+        "tasa": 1.0,
+        "violaciones": []
+      }
+    },
     "nivel-2": {
       "aleatorio": {
         "errores": [],
@@ -546,10 +814,278 @@
         "tasa": 1.0,
         "violaciones": []
       }
+    },
+    "nivel-7": {
+      "aleatorio": {
+        "errores": [],
+        "exitos": 9,
+        "motivos": {
+          "nivel-ok": 9,
+          "sin-tiros": 51
+        },
+        "ms_simulados_p50": 6000.0,
+        "partidas": 60,
+        "pasos_p50": 24.0,
+        "puntaje_prom": 0.167,
+        "resumen": {
+          "nivel": {
+            "n": 60,
+            "p50": 6.0
+          },
+          "rebotes": {
+            "n": 60,
+            "p50": 1.0
+          },
+          "usados": {
+            "n": 60,
+            "p50": 5.0
+          }
+        },
+        "tasa": 0.15,
+        "violaciones": []
+      },
+      "novato": {
+        "errores": [],
+        "exitos": 40,
+        "motivos": {
+          "nivel-ok": 40
+        },
+        "ms_simulados_p50": 750.0,
+        "partidas": 40,
+        "pasos_p50": 3.0,
+        "puntaje_prom": 2.575,
+        "resumen": {
+          "nivel": {
+            "n": 40,
+            "p50": 6.0
+          },
+          "rebotes": {
+            "n": 40,
+            "p50": 1.0
+          },
+          "usados": {
+            "n": 40,
+            "p50": 1.0
+          }
+        },
+        "tasa": 1.0,
+        "violaciones": []
+      },
+      "oraculo": {
+        "errores": [],
+        "exitos": 1,
+        "info": {
+          "fraccion": 0.0427,
+          "robustez": 1,
+          "soluciones": 147
+        },
+        "motivos": {
+          "nivel-ok": 1
+        },
+        "ms_simulados_p50": 750,
+        "partidas": 1,
+        "pasos_p50": 3,
+        "puntaje_prom": 3.0,
+        "resumen": {
+          "nivel": {
+            "n": 1,
+            "p50": 6
+          },
+          "rebotes": {
+            "n": 1,
+            "p50": 1
+          },
+          "usados": {
+            "n": 1,
+            "p50": 1
+          }
+        },
+        "tasa": 1.0,
+        "violaciones": []
+      }
+    },
+    "nivel-8": {
+      "aleatorio": {
+        "errores": [],
+        "exitos": 8,
+        "motivos": {
+          "nivel-ok": 8,
+          "sin-tiros": 52
+        },
+        "ms_simulados_p50": 20500.0,
+        "partidas": 60,
+        "pasos_p50": 82.0,
+        "puntaje_prom": 0.25,
+        "resumen": {
+          "nivel": {
+            "n": 60,
+            "p50": 7.0
+          },
+          "rebotes": {
+            "n": 60,
+            "p50": 6.5
+          },
+          "usados": {
+            "n": 60,
+            "p50": 5.0
+          }
+        },
+        "tasa": 0.1333,
+        "violaciones": []
+      },
+      "novato": {
+        "errores": [],
+        "exitos": 35,
+        "motivos": {
+          "nivel-ok": 35,
+          "sin-tiros": 5
+        },
+        "ms_simulados_p50": 12125.0,
+        "partidas": 40,
+        "pasos_p50": 48.5,
+        "puntaje_prom": 1.55,
+        "resumen": {
+          "nivel": {
+            "n": 40,
+            "p50": 7.0
+          },
+          "rebotes": {
+            "n": 40,
+            "p50": 2.0
+          },
+          "usados": {
+            "n": 40,
+            "p50": 3.0
+          }
+        },
+        "tasa": 0.875,
+        "violaciones": []
+      },
+      "oraculo": {
+        "errores": [],
+        "exitos": 1,
+        "info": {
+          "fraccion": 0.0401,
+          "robustez": 1,
+          "soluciones": 138
+        },
+        "motivos": {
+          "nivel-ok": 1
+        },
+        "ms_simulados_p50": 2750,
+        "partidas": 1,
+        "pasos_p50": 11,
+        "puntaje_prom": 3.0,
+        "resumen": {
+          "nivel": {
+            "n": 1,
+            "p50": 7
+          },
+          "rebotes": {
+            "n": 1,
+            "p50": 2
+          },
+          "usados": {
+            "n": 1,
+            "p50": 1
+          }
+        },
+        "tasa": 1.0,
+        "violaciones": []
+      }
+    },
+    "nivel-9": {
+      "aleatorio": {
+        "errores": [],
+        "exitos": 5,
+        "motivos": {
+          "nivel-ok": 5,
+          "sin-tiros": 55
+        },
+        "ms_simulados_p50": 14750.0,
+        "partidas": 60,
+        "pasos_p50": 59.0,
+        "puntaje_prom": 0.15,
+        "resumen": {
+          "nivel": {
+            "n": 60,
+            "p50": 8.0
+          },
+          "rebotes": {
+            "n": 60,
+            "p50": 4.0
+          },
+          "usados": {
+            "n": 60,
+            "p50": 5.0
+          }
+        },
+        "tasa": 0.0833,
+        "violaciones": []
+      },
+      "novato": {
+        "errores": [],
+        "exitos": 40,
+        "motivos": {
+          "nivel-ok": 40
+        },
+        "ms_simulados_p50": 3125.0,
+        "partidas": 40,
+        "pasos_p50": 12.5,
+        "puntaje_prom": 2.65,
+        "resumen": {
+          "nivel": {
+            "n": 40,
+            "p50": 8.0
+          },
+          "rebotes": {
+            "n": 40,
+            "p50": 6.0
+          },
+          "usados": {
+            "n": 40,
+            "p50": 1.0
+          }
+        },
+        "tasa": 1.0,
+        "violaciones": []
+      },
+      "oraculo": {
+        "errores": [],
+        "exitos": 1,
+        "info": {
+          "fraccion": 0.0348,
+          "robustez": 1,
+          "soluciones": 120
+        },
+        "motivos": {
+          "nivel-ok": 1
+        },
+        "ms_simulados_p50": 3000,
+        "partidas": 1,
+        "pasos_p50": 12,
+        "puntaje_prom": 3.0,
+        "resumen": {
+          "nivel": {
+            "n": 1,
+            "p50": 8
+          },
+          "rebotes": {
+            "n": 1,
+            "p50": 6
+          },
+          "usados": {
+            "n": 1,
+            "p50": 1
+          }
+        },
+        "tasa": 1.0,
+        "violaciones": []
+      }
     }
   },
   "factor": 1,
-  "huella_html": "52ff89299411be7aa3c096b465df63ccc1a5b6a96e013bb61d0da8e7dce4d9c8",
+  "huella_html": "e04a8e2870244560e92886e1373e794ca8923e7bd4ae0e491dbff1ef4bafe8ff",
   "juego": "rebote-gelatina",
   "politicas": {
     "base": "aleatorio",
@@ -557,5 +1093,5 @@
     "solucionador": "oraculo"
   },
   "semilla_base": 1000,
-  "version": "0.1.0"
+  "version": "1.0.0"
 }

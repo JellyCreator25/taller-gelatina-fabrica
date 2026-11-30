@@ -1,7 +1,7 @@
 {
   "id": "rebote-gelatina",
   "plantilla": "rebote",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "idiomas": ["es", "en", "zh"],
   "paquetes": [],
   "fuentes": ["Fredoka", "Nunito Sans"],
@@ -64,6 +64,63 @@
           { "x": 330, "y": 360, "w": 80, "h": 10, "m": "resorte" },
           { "x": 520, "y": 230, "w": 120, "h": 20, "m": "suelo" }
         ]
+      },
+      {
+        "lanzador": { "x": 60, "y": 356 },
+        "meta": { "x": 540, "y": 340, "w": 70, "h": 30 },
+        "bloques": [
+          { "x": 0, "y": 370, "w": 640, "h": 30, "m": "suelo" },
+          { "x": 110, "y": 0, "w": 420, "h": 270, "m": "suelo" },
+          { "x": 260, "y": 362, "w": 160, "h": 8, "m": "pegajoso" }
+        ]
+      },
+      {
+        "lanzador": { "x": 60, "y": 356 },
+        "meta": { "x": 540, "y": 150, "w": 70, "h": 30 },
+        "bloques": [
+          { "x": 0, "y": 370, "w": 640, "h": 30, "m": "suelo" },
+          { "x": 190, "y": 360, "w": 70, "h": 10, "m": "resorte" },
+          { "x": 360, "y": 360, "w": 70, "h": 10, "m": "resorte" },
+          { "x": 500, "y": 180, "w": 140, "h": 20, "m": "suelo" }
+        ]
+      },
+      {
+        "lanzador": { "x": 60, "y": 356 },
+        "meta": { "x": 450, "y": 340, "w": 55, "h": 30 },
+        "bloques": [
+          { "x": 0, "y": 370, "w": 640, "h": 30, "m": "suelo" },
+          { "x": 330, "y": 180, "w": 24, "h": 190, "m": "suelo" },
+          { "x": 610, "y": 60, "w": 30, "h": 310, "m": "suelo" }
+        ]
+      },
+      {
+        "lanzador": { "x": 60, "y": 356 },
+        "meta": { "x": 530, "y": 220, "w": 70, "h": 30 },
+        "bloques": [
+          { "x": 0, "y": 370, "w": 640, "h": 30, "m": "suelo" },
+          { "x": 480, "y": 250, "w": 160, "h": 120, "m": "suelo" },
+          { "x": 300, "y": 290, "w": 24, "h": 80, "m": "suelo" }
+        ]
+      },
+      {
+        "lanzador": { "x": 60, "y": 356 },
+        "meta": { "x": 545, "y": 340, "w": 70, "h": 30 },
+        "bloques": [
+          { "x": 0, "y": 370, "w": 640, "h": 30, "m": "suelo" },
+          { "x": 170, "y": 362, "w": 290, "h": 8, "m": "pegajoso" },
+          { "x": 470, "y": 230, "w": 22, "h": 140, "m": "suelo" }
+        ]
+      },
+      {
+        "lanzador": { "x": 60, "y": 356 },
+        "meta": { "x": 555, "y": 180, "w": 60, "h": 30 },
+        "bloques": [
+          { "x": 0, "y": 370, "w": 640, "h": 30, "m": "suelo" },
+          { "x": 150, "y": 0, "w": 340, "h": 110, "m": "suelo" },
+          { "x": 290, "y": 360, "w": 80, "h": 10, "m": "resorte" },
+          { "x": 390, "y": 362, "w": 100, "h": 8, "m": "pegajoso" },
+          { "x": 520, "y": 210, "w": 120, "h": 20, "m": "suelo" }
+        ]
       }
     ]
   },
@@ -90,7 +147,13 @@
       "nivel_3": "Trampolín",
       "nivel_4": "Miel pegajosa",
       "nivel_5": "El pozo",
-      "nivel_6": "Doble rebote"
+      "nivel_6": "Doble rebote",
+      "nivel_7": "Techo bajo",
+      "nivel_8": "Doble trampolín",
+      "nivel_9": "Pared amiga",
+      "nivel_10": "La repisa",
+      "nivel_11": "Miel y muro",
+      "nivel_12": "Gran final"
     },
     "en": {
       "titulo": "Jelly Bounce",
@@ -114,7 +177,13 @@
       "nivel_3": "Trampoline",
       "nivel_4": "Sticky honey",
       "nivel_5": "The pit",
-      "nivel_6": "Double bounce"
+      "nivel_6": "Double bounce",
+      "nivel_7": "Low ceiling",
+      "nivel_8": "Double trampoline",
+      "nivel_9": "Friendly wall",
+      "nivel_10": "The ledge",
+      "nivel_11": "Honey and wall",
+      "nivel_12": "Grand finale"
     },
     "zh": {
       "titulo": "弹跳果冻",
@@ -138,62 +207,113 @@
       "nivel_3": "弹床",
       "nivel_4": "粘蜜",
       "nivel_5": "深坑",
-      "nivel_6": "双重弹跳"
+      "nivel_6": "双重弹跳",
+      "nivel_7": "低矮天花板",
+      "nivel_8": "双弹床",
+      "nivel_9": "好心的墙",
+      "nivel_10": "高台",
+      "nivel_11": "蜂蜜与墙",
+      "nivel_12": "终极关卡"
     }
   },
   "portada": {
     "color_a": "#2f6bdc",
     "color_b": "#e04a34",
-    "lema": { "es": "PENDIENTE", "en": "PENDIENTE", "zh": "PENDIENTE" },
+    "lema": { "es": "Apunta, rebota, llega.", "en": "Aim, bounce, land.", "zh": "瞄准，弹跳，到达。" },
     "selector": "#cv"
   },
   "ia": { "codigo": true, "graficos": true, "texto": true, "sonido": false },
   "precio": { "modo": "donar", "sugerido_usd": 2 },
-  "etiquetas": ["PENDIENTE"],
-  "clasificacion": "PENDIENTE",
+  "etiquetas": [
+    "Casual",
+    "Puzzle",
+    "Physics",
+    "Cute",
+    "Colorful",
+    "Singleplayer",
+    "2D",
+    "Short",
+    "Relaxing",
+    "Mouse"
+  ],
+  "clasificacion": "Apto para todo público: sin violencia, sin lenguaje fuerte, sin compras dentro del juego.",
   "ficha": {
-    "es": { "titulo": "PENDIENTE", "corta": "PENDIENTE", "larga": "PENDIENTE", "controles": "PENDIENTE" },
-    "en": { "titulo": "PENDIENTE", "corta": "PENDIENTE", "larga": "PENDIENTE", "controles": "PENDIENTE" },
-    "zh": { "titulo": "PENDIENTE", "corta": "PENDIENTE", "larga": "PENDIENTE", "controles": "PENDIENTE" }
+    "es": {
+      "titulo": "Rebote Gelatina",
+      "corta": "Lanza una gelatina que rebota y hazla llegar a la meta: trampolines, miel pegajosa y paredes en 12 niveles. Menos tiros, más estrellas.",
+      "controles": "Arrastra hacia atrás desde la gelatina para apuntar y suelta para lanzar (ratón o dedo). Con teclado: flechas arriba y abajo para el ángulo, izquierda y derecha para la potencia, y la barra espaciadora para lanzar.",
+      "larga": "Un puzzle de física que se juega directo en el navegador, sin descargas ni registro. Lanzas una gelatina como con una resortera y tienes que hacerla llegar a la meta, rebote tras rebote.\n\n**Cómo funciona**\n\n- 12 niveles, cada uno con 5 tiros.\n- Tres materiales: la gelatina firme rebota, el trampolín rosa la impulsa más fuerte y la miel la deja pegada en su sitio.\n- La vista previa muestra solo el primer tramo del tiro: el resto lo descubres probando.\n- Llegar en el primer tiro da 3 estrellas; en el segundo, 2; después, 1.\n- La física es exacta: el mismo tiro da siempre el mismo resultado, así que cada nivel se razona, no depende de la suerte.\n- Tus estrellas se guardan en tu propio dispositivo.\n\n**Detalles**\n\n- Funciona en celular y en computadora, con ratón, dedo o solo teclado.\n- Panel de accesibilidad (menos movimiento y alto contraste) y avisos para lector de pantalla.\n- Música tranquila que se compone en el navegador y sonido sintetizado que puedes silenciar con un botón.\n- Español, inglés y chino.\n- Sin anuncios, sin cuentas, sin compras dentro del juego."
+    },
+    "en": {
+      "titulo": "Jelly Bounce",
+      "corta": "Launch a bouncy jelly and get it to the goal: trampolines, sticky honey and walls across 12 levels. Fewer shots, more stars.",
+      "controles": "Drag back from the jelly to aim and let go to launch (mouse or finger). Keyboard: up and down arrows for the angle, left and right for the power, and the space bar to launch.",
+      "larga": "A physics puzzle you play right in your browser, with no download or sign-up. You launch a jelly like a slingshot and have to get it to the goal, one bounce at a time.\n\n**How it works**\n\n- 12 levels, each with 5 shots.\n- Three materials: firm jelly bounces, the pink trampoline throws you harder and honey stops you right where you land.\n- The aiming preview only shows the first stretch of the shot: you find out the rest by trying.\n- Reaching the goal on the first shot earns 3 stars; on the second, 2; after that, 1.\n- The physics is exact: the same shot always gives the same result, so every level is about thinking, not luck.\n- Your stars are saved on your own device.\n\n**Details**\n\n- Works on phones and computers, with mouse, finger or keyboard only.\n- Accessibility panel (reduced motion and high contrast) and screen reader announcements.\n- Calm music composed in the browser and synthesized sound you can mute with one button.\n- Spanish, English and Chinese.\n- No ads, no accounts, no in-game purchases."
+    },
+    "zh": {
+      "titulo": "弹跳果冻",
+      "corta": "发射一个会弹跳的果冻，让它到达终点：12个关卡里有弹床、粘蜜和高墙。次数越少，星星越多。",
+      "controles": "从果冻向后拖动来瞄准，松手发射（鼠标或手指）。键盘：上下键调角度，左右键调力度，空格键发射。",
+      "larga": "一款直接在浏览器里玩的物理解谜游戏，无需下载，无需注册。像弹弓一样发射果冻，一次次弹跳，让它到达终点。\n\n**玩法**\n\n- 12个关卡，每关5次机会。\n- 三种材料：结实的果冻会弹起，粉色弹床弹得更高，蜂蜜会把果冻粘住。\n- 瞄准时只显示前一段路线，其余的要你自己试出来。\n- 第一次就到达得3颗星，第二次得2颗，之后得1颗。\n- 物理完全确定：同样的发射总是同样的结果，每一关靠思考，不靠运气。\n- 星星保存在你自己的设备上。\n\n**细节**\n\n- 手机和电脑都能玩，可用鼠标、手指或只用键盘。\n- 无障碍面板（减少动画和高对比度）和读屏提示。\n- 在浏览器里生成的轻松音乐，合成音效可一键静音。\n- 西班牙语、英语和中文。\n- 没有广告，没有账号，没有游戏内购买。"
+    }
   },
   "difusion": {
     "es": {
-      "post_corto": "PENDIENTE",
-      "post_comunidad_titulo": "PENDIENTE",
-      "post_comunidad": "PENDIENTE",
-      "guion_video": ["PENDIENTE"],
-      "mensaje_clase": "PENDIENTE",
-      "devlog_titulo": "PENDIENTE",
-      "devlog": "PENDIENTE",
-      "descripcion_video": "PENDIENTE"
+      "post_corto": "Hicimos un puzzle de física con una gelatina que rebota: trampolines, miel pegajosa y 12 niveles. Gratis, en el navegador: {enlace} ¿Cuántas estrellas sacas? {ia}",
+      "post_comunidad_titulo": "Hice un puzzle de física con una gelatina que rebota (gratis, en el navegador)",
+      "post_comunidad": "Hola. Les comparto Rebote Gelatina, un puzzle de física para el navegador, sin descargas ni registro. Lanzas una gelatina como con una resortera y la haces llegar a la meta rebotando en gelatina firme, trampolines y miel que la deja pegada. Son 12 niveles con 5 tiros cada uno, y la física es exacta: el mismo tiro da siempre lo mismo.\n\nMe interesa saber: ¿en qué nivel se atoraron? ¿La vista previa del tiro ayuda lo justo o demasiado?\n\n{ia}\n\nJuego: {enlace}",
+      "guion_video": [
+        "0-2 s · Texto en pantalla: «Una gelatina, cinco tiros, una meta». Se ve la gelatina lista para lanzar.",
+        "2-10 s · Un tiro que rebota en un trampolín y cae justo en la meta; confeti y tres estrellas.",
+        "10-16 s · Un tiro que se queda pegado en la miel, y el siguiente que sí llega.",
+        "16-20 s · El nombre del juego con «Gratis en el navegador». Sin música con derechos: usar la propia música del juego."
+      ],
+      "mensaje_clase": "Les comparto otro juego que armé: Rebote Gelatina. Es un puzzle de física que se juega en el navegador sin descargar nada: lanzas una gelatina y la haces llegar a la meta rebotando. ¿Quién saca todas las estrellas? {enlace}",
+      "devlog_titulo": "Rebote Gelatina ya está disponible",
+      "devlog": "Rebote Gelatina ya se puede jugar. Es un puzzle de física para el navegador: lanzas una gelatina y la haces llegar a la meta con el menor número de tiros.\n\nTrae 12 niveles con tres materiales (gelatina firme, trampolín y miel pegajosa), estrellas según los tiros que uses, física exacta (el mismo tiro da siempre lo mismo), controles con ratón, dedo o teclado, panel de accesibilidad y música tranquila que se compone en el navegador. En español, inglés y chino.\n\nQué sigue: más niveles y materiales nuevos. Si tienes una idea, cuéntala en los comentarios.\n\n{ia}",
+      "descripcion_video": "Una gelatina, cinco tiros y una meta. Puzzle de física, gratis en el navegador. {ia}"
     },
     "en": {
-      "post_corto": "PENDIENTE",
-      "post_comunidad_titulo": "PENDIENTE",
-      "post_comunidad": "PENDIENTE",
-      "guion_video": ["PENDIENTE"],
-      "mensaje_clase": "PENDIENTE",
-      "devlog_titulo": "PENDIENTE",
-      "devlog": "PENDIENTE",
-      "descripcion_video": "PENDIENTE"
+      "post_corto": "We made a physics puzzle about a bouncy jelly: trampolines, sticky honey and 12 levels. Free in your browser: {enlace} How many stars can you get? {ia}",
+      "post_comunidad_titulo": "I made a physics puzzle about a bouncing jelly (free, in the browser)",
+      "post_comunidad": "Hi. Sharing Jelly Bounce, a browser physics puzzle with no download or sign-up. You launch a jelly like a slingshot and bounce it to the goal off firm jelly, trampolines and honey that makes it stick. There are 12 levels with 5 shots each, and the physics is exact: the same shot always does the same thing.\n\nI would love to know: which level got you stuck? Does the aiming preview help just enough or too much?\n\n{ia}\n\nGame: {enlace}",
+      "guion_video": [
+        "0-2 s · On-screen text: \"One jelly, five shots, one goal\". The jelly ready to launch.",
+        "2-10 s · A shot that bounces off a trampoline and lands right on the goal; confetti and three stars.",
+        "10-16 s · A shot that gets stuck in the honey, then the next one that makes it.",
+        "16-20 s · The game name with \"Free in your browser\". No licensed music: use the game's own music."
+      ],
+      "mensaje_clase": "Sharing another game I made: Jelly Bounce. It is a physics puzzle you play in the browser without downloading anything: launch a jelly and bounce it to the goal. Who can get every star? {enlace}",
+      "devlog_titulo": "Jelly Bounce is out",
+      "devlog": "Jelly Bounce is now playable. It is a browser physics puzzle: you launch a jelly and get it to the goal in as few shots as possible.\n\nIt has 12 levels with three materials (firm jelly, trampoline and sticky honey), stars based on how many shots you use, exact physics (the same shot always does the same thing), mouse, finger or keyboard controls, an accessibility panel and calm music composed in the browser. In Spanish, English and Chinese.\n\nWhat is next: more levels and new materials. If you have an idea, leave it in the comments.\n\n{ia}",
+      "descripcion_video": "One jelly, five shots, one goal. A physics puzzle, free in your browser. {ia}"
     },
     "zh": {
-      "post_corto": "PENDIENTE",
-      "post_comunidad_titulo": "PENDIENTE",
-      "post_comunidad": "PENDIENTE",
-      "guion_video": ["PENDIENTE"],
-      "mensaje_clase": "PENDIENTE",
-      "devlog_titulo": "PENDIENTE",
-      "devlog": "PENDIENTE",
-      "descripcion_video": "PENDIENTE"
+      "post_corto": "我们做了一款弹跳果冻的物理解谜游戏：弹床、粘蜜和12个关卡。浏览器里免费玩：{enlace} 你能拿到几颗星？{ia}",
+      "post_comunidad_titulo": "我做了一款弹跳果冻的物理解谜游戏（免费，浏览器里玩）",
+      "post_comunidad": "大家好。分享一下《弹跳果冻》，一款浏览器物理解谜游戏，无需下载，无需注册。像弹弓一样发射果冻，借助结实的果冻、弹床和会粘住的蜂蜜弹到终点。共12关，每关5次机会，物理完全确定：同样的发射总是同样的结果。\n\n想听听大家的意见：你在哪一关卡住了？瞄准预览的帮助是刚好还是太多？\n\n{ia}\n\n游戏：{enlace}",
+      "guion_video": [
+        "0-2 秒：屏幕文字：“一个果冻，五次机会，一个终点”。果冻准备发射。",
+        "2-10 秒：一次发射在弹床上弹起，正好落在终点；彩带和三颗星。",
+        "10-16 秒：一次发射粘在蜂蜜上，下一次成功到达。",
+        "16-20 秒：游戏名和“浏览器里免费玩”。不用有版权的音乐：使用游戏自己的音乐。"
+      ],
+      "mensaje_clase": "分享我做的另一个游戏：《弹跳果冻》。这是一款在浏览器里玩的物理解谜游戏，不用下载：发射果冻，让它弹到终点。谁能拿到所有星星？{enlace}",
+      "devlog_titulo": "《弹跳果冻》上线了",
+      "devlog": "《弹跳果冻》现在可以玩了。这是一款浏览器物理解谜游戏：发射果冻，用尽量少的次数让它到达终点。\n\n共有12个关卡和三种材料（结实的果冻、弹床和粘蜜），按使用次数得星，物理完全确定，支持鼠标、手指或键盘，有无障碍面板和在浏览器里生成的轻松音乐。支持西班牙语、英语和中文。\n\n接下来：更多关卡和新材料。如果你有想法，请在评论里告诉我们。\n\n{ia}",
+      "descripcion_video": "一个果冻，五次机会，一个终点。物理解谜游戏，浏览器里免费玩。{ia}"
     }
   },
   "lanzamiento": { "orden": 4, "despues_de": "compas-gelatina", "espera_semanas": "2 a 4" },
   "originalidad": {
     "riesgo_portales": "medio",
-    "referencias": [],
-    "motivo": "Beta: la mecánica de lanzar y rebotar se parece a juegos de lanzamiento conocidos; lo propio es la física blanda de la gelatina y los materiales del nivel.",
-    "diferenciador": { "es": "PENDIENTE", "en": "PENDIENTE", "zh": "PENDIENTE" }
+    "referencias": ["Angry Birds", "minigolf"],
+    "motivo": "Lanzar con resortera hacia un objetivo es una mecánica muy conocida, así que la base no es nueva. Lo propio es que no se derriba nada: se busca llegar a una meta rebotando en tres materiales (gelatina firme, trampolín y miel que detiene), con física determinista de paso fijo (el mismo tiro da siempre lo mismo, así que el puzzle se razona y se comparte), vista previa solo del primer tramo y la gelatina de la casa como proyectil. Es un diferenciador real pero moderado.",
+    "diferenciador": {
+      "es": "una gelatina que rebota en tres materiales (gelatina firme, trampolín y miel que la deja pegada) para llegar a una meta, con física exacta en la que el mismo tiro da siempre lo mismo, 12 niveles con estrellas por tiros, panel de accesibilidad, control solo con teclado y textos en español, inglés y chino.",
+      "en": "a jelly that bounces off three materials (firm jelly, trampoline and honey that makes it stick) to reach a goal, with exact physics where the same shot always does the same thing, 12 levels with stars for fewer shots, an accessibility panel, keyboard-only controls and text in Spanish, English and Chinese.",
+      "zh": "一个果冻在三种材料（结实的果冻、弹床和会粘住的蜂蜜）上弹跳到达终点；物理完全确定，同样的发射总是同样的结果；12个关卡按次数得星；有无障碍面板，可只用键盘操作；支持西班牙语、英语和中文。"
+    }
   },
   "mecanica": {
     "genero": "puzzle-fisico",
@@ -206,10 +326,23 @@
     "sistemas": []
   },
   "creacion": {
-    "herramientas": ["Claude (Anthropic): programación, gráficos y textos del juego, y sus pruebas automáticas."],
-    "decisiones_dueno": ["PENDIENTE"],
-    "decisiones_claude": ["PENDIENTE"]
+    "herramientas": [
+      "Claude (Anthropic): programación, gráficos, textos y música generativa del juego, y sus pruebas automáticas (incluidas las pruebas con bots que comprueban que cada nivel tiene solución)."
+    ],
+    "decisiones_dueno": [
+      "Autorizó el 18 de noviembre de 2026 que la fábrica construya, sin preguntar, el siguiente juego que recomiende el rumbo (y puede vetarlo). Todavía no hay decisiones de diseño suyas sobre este juego."
+    ],
+    "decisiones_claude": [
+      "El concepto (puzzle de física con una gelatina que rebota hasta una meta), los tres materiales, las reglas de estrellas, el diseño de los 12 niveles (comprobados con un simulador de la misma física para que todos tengan solución y la dificultad suba), los textos en tres idiomas, el estilo visual y la música."
+    ]
   },
   "prueba": { "escenario": "rebote" },
-  "estado": "beta"
+  "novedades": [
+    {
+      "version": "1.0.0",
+      "es": "Primera versión: 12 niveles con tres materiales (gelatina firme, trampolín y miel pegajosa), 5 tiros por nivel, estrellas según los tiros, física exacta, control con ratón, dedo o teclado, panel de accesibilidad y música tranquila. En español, inglés y chino.",
+      "en": "First version: 12 levels with three materials (firm jelly, trampoline and sticky honey), 5 shots per level, stars based on shots, exact physics, mouse, finger or keyboard controls, an accessibility panel and calm music. In Spanish, English and Chinese.",
+      "zh": "首个版本：12个关卡、三种材料（结实的果冻、弹床和粘蜜）、每关5次机会、按次数得星、完全确定的物理、鼠标手指或键盘操作、无障碍面板和轻松的音乐。支持西班牙语、英语和中文。"
+    }
+  ]
 }

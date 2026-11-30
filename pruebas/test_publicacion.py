@@ -2190,12 +2190,12 @@ class PruebasRumbo(BaseMetricas):
     def test_explorar_prefiere_lo_nuevo_barato_y_con_menos_riesgo_de_clon(self):
         self.ideas([idea('cara-y-arriesgada', *GENERO_SIN_CONSTRUIR, ['toque'], 'desbloqueos', riesgo='alto', costo='alto'),
                     idea('barata-y-segura', 'sandbox-creativo', 'dibujar', 'descubrir', ['arrastrar'], 'desbloqueos', riesgo='bajo', costo='bajo'),
-                    idea('media', 'puzzle-fisico', 'apuntar', 'resolver-nivel', ['apuntar-y-disparar'], 'niveles-fijos')])
+                    idea('media', 'cartas', 'combinar', 'resolver-nivel', ['clic'], 'campana')])
         self.assertEqual([c['id'] for c in self.recomendar()['ranking']], ['barata-y-segura', 'media', 'cara-y-arriesgada'])
 
     def test_explorar_prefiere_los_rasgos_que_la_fabrica_todavia_no_tiene(self):
         self.ideas([idea('repite-rasgos', 'tiro-arcade', 'colocar', 'sobrevivir', ['toque'], 'niveles-con-oro'),
-                    idea('rasgos-nuevos', 'tiro-arcade', 'apuntar', 'puntaje-maximo', ['apuntar-y-disparar'], 'niveles-fijos')])
+                    idea('rasgos-nuevos', 'tiro-arcade', 'esquivar', 'puntaje-maximo', ['inclinar'], 'oleadas')])
         orden = [c['id'] for c in self.recomendar()['ranking']]
         self.assertEqual(orden, ['rasgos-nuevos', 'repite-rasgos'])
 

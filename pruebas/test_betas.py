@@ -148,7 +148,7 @@ class Betas(unittest.TestCase):
 
     def test_las_betas_de_hoy_estan_declaradas_y_completas(self):
         b = novedad.betas(RAIZ)
-        self.assertIn('rebote-gelatina', b)
+        self.assertNotIn('rebote-gelatina', b)               # promovida a juego el 30 de noviembre de 2026
         self.assertIn('arena-gelatina', b)
         for i, s in b.items():
             self.assertIn('bots', s['motor'], i)
@@ -188,34 +188,34 @@ class Betas(unittest.TestCase):
     def test_una_idea_con_beta_se_queda_en_el_ranking_y_una_construida_no(self):
         r = rumbo.recomendar(RAIZ)
         ids = {c['id']: c for c in r['ranking']}
-        self.assertEqual(ids['rebote']['beta'], 'rebote-gelatina')
         self.assertEqual(ids['arena']['beta'], 'arena-gelatina')
-        self.assertIn('bots', ids['rebote'])
+        self.assertIn('bots', ids['arena'])
         self.assertNotIn('compas', ids)                      # compas es un juego real: ya está construida
-        self.assertNotIn('rebote-gelatina', r['datos'])      # las betas no son «juegos medibles» del rumbo
+        self.assertNotIn('rebote', ids)                      # rebote se promovió de beta a juego: ya está construida
+        self.assertNotIn('arena-gelatina', r['datos'])       # las betas no son «juegos medibles» del rumbo
 
     def test_los_bots_no_cambian_el_puntaje_del_ranking(self):
         antes = {c['id']: c['puntaje'] for c in rumbo.recomendar(self.tmp)['ranking']}
         carpeta = self.tmp / 'metricas' / 'bots'
         carpeta.mkdir(parents=True, exist_ok=True)
-        rep = bots.informe('rebote-gelatina', '0.1.0', 'x', resultado(partidas('n1', 'aleatorio', 0, 20) + partidas('n1', 'oraculo', 0, 1) + partidas('n1', 'novato', 0, 20)))
-        (carpeta / 'rebote-gelatina.json').write_text(json.dumps(rep), encoding='utf-8')
+        rep = bots.informe('arena-gelatina', '0.1.0', 'x', resultado(partidas('n1', 'aleatorio', 0, 20) + partidas('n1', 'oraculo', 0, 1) + partidas('n1', 'novato', 0, 20)))
+        (carpeta / 'arena-gelatina.json').write_text(json.dumps(rep), encoding='utf-8')
         despues = rumbo.recomendar(self.tmp)
-        self.assertIn('falla', {c['id']: c['bots'] for c in despues['ranking']}['rebote'])        # el ranking lo muestra…
+        self.assertIn('falla', {c['id']: c['bots'] for c in despues['ranking']}['arena'])        # el ranking lo muestra…
         self.assertEqual(antes, {c['id']: c['puntaje'] for c in despues['ranking']})               # …pero no lo usa para puntuar
 
     def test_el_informe_del_rumbo_muestra_la_beta(self):
         texto = '\n'.join(rumbo.informe(rumbo.recomendar(RAIZ), n=5))
-        self.assertIn('Beta: `rebote-gelatina`', texto)
+        self.assertIn('Beta: `arena-gelatina`', texto)
         self.assertIn('Ya existe la beta', texto)
 
     def test_ya_construida_una_plantilla_que_solo_usan_betas_no_lo_esta(self):
-        self.assertFalse(novedad.ya_construida(self.tmp, {'id': 'rebote'}))
-        ruta = self.tmp / 'juegos' / 'rebote-gelatina' / 'juego.json'
+        self.assertFalse(novedad.ya_construida(self.tmp, {'id': 'arena'}))
+        ruta = self.tmp / 'juegos' / 'arena-gelatina' / 'juego.json'
         s = json.loads(ruta.read_text(encoding='utf-8'))
         s.pop('estado')
         ruta.write_text(json.dumps(s, ensure_ascii=False), encoding='utf-8')
-        self.assertTrue(novedad.ya_construida(self.tmp, {'id': 'rebote'}))        # promovida: ahora sí es un juego construido
+        self.assertTrue(novedad.ya_construida(self.tmp, {'id': 'arena'}))         # promovida: ahora sí es un juego construido
 
     def test_nuevo_beta_declara_solo_el_modulo_de_bots_y_no_se_publica(self):
         d = andamio.nuevo_juego(self.tmp, 'mi-prueba', 'rebote', beta=True)
@@ -232,10 +232,10 @@ class Betas(unittest.TestCase):
 
     def test_kit_y_revisar_se_saltan_una_beta(self):
         for orden in ('kit', 'revisar'):
-            r = subprocess.run([sys.executable, '-I', str(RAIZ / 'fabrica.py'), orden, 'rebote-gelatina'], capture_output=True, text=True, cwd=str(RAIZ))
+            r = subprocess.run([sys.executable, '-I', str(RAIZ / 'fabrica.py'), orden, 'arena-gelatina'], capture_output=True, text=True, cwd=str(RAIZ))
             self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
             self.assertIn('es una beta', r.stdout)
-        self.assertFalse((RAIZ / 'salida' / 'rebote-gelatina' / 'kit').exists())
+        self.assertFalse((RAIZ / 'salida' / 'arena-gelatina' / 'kit').exists())
 
     def test_bots_se_niega_si_el_juego_no_declara_el_modulo_o_no_hay_politicas(self):
         ruta = self.tmp / 'juegos' / 'rebote-gelatina' / 'juego.json'
