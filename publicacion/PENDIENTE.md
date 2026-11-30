@@ -9,12 +9,14 @@ Lo escribe `python3 fabrica.py ciclo`. No contiene claves; las únicas fechas so
 ## compas-gelatina (v1.0.0)
 
 - Novedad: distinto
-- **Fuera del sitio.** Para lanzarlo: agrégalo a `publicacion/sitio.json` → `juegos`, corre `python3 fabrica.py ciclo` y vuelve a leer este archivo.
+- **Bloqueado:**
+  - ritmo: el último lanzamiento fue el 2026-11-17; la política pide al menos 14 días entre juegos nuevos
 
 ## guerreros-gelatina (v1.4.0)
 
 - Novedad: distinto
-- Al día: todo lo del plan ya salió.
+- **Listo para aprobar** (1 acciones pendientes: sitio-propio).
+  Lee el plan con `python3 fabrica.py publicar guerreros-gelatina` y, si está bien: `python3 fabrica.py publicar guerreros-gelatina --ejecutar --aprobar d90fd0679a3acc70`
 
 ## rebote-gelatina (v1.0.0)
 
@@ -85,7 +87,6 @@ Hoy no se muestra ningún anuncio ni se cobra nada: todas las rutas están apaga
 - Listo: módulo «anuncios» v1.0.0 con 25 pruebas del motor vigentes
 - Listo: juegos con anuncios en cortes naturales: compas-gelatina
 - Listo: analítica de visitas activa (Cloudflare Web Analytics)
-- Falta (fábrica): el sitio muestra 2 juego(s); con pocos juegos AdSense puede rechazarlo por contenido escaso
 - Falta (dueño): un dominio propio: hoy el sitio vive en taller-gelatina.pages.dev, y los reportes de editores indican que AdSense no aprueba subdominios gratuitos
 - Falta (dueño): cuenta de AdSense aprobada para ese dominio, la solicitud aparte de «H5 Games Ads» y el identificador pub-… en publicacion/sitio.json
 - Falta (dueño): configurar en la cuenta de AdSense el mensaje de consentimiento (obligatorio para tráfico del EEE, el Reino Unido y Suiza) y marcar consentimiento_listo en la política
@@ -110,6 +111,7 @@ Hoy no se muestra ningún anuncio ni se cobra nada: todas las rutas están apaga
 
 - **Contenido aprobado por salir:** nada. El calendario está detenido hasta que Max apruebe un lote.
 - Esperan su aprobación 38 publicación(es) del calendario (`python3 fabrica.py calendario` muestra la huella del lote).
+- Espera su aprobación el plan de «guerreros-gelatina» (huella d90fd0679a3acc70).
 - Pasos del ciclo que corren sin Max: 20 de 26 (77 %).
 - Toques de Max por mes (estimado del inventario, no medido): 3.8; de ellos evitables: 2. Con todas las reglas (las autorizadas y las propuestas) bajarían a 2.05; si solo se construye lo automatizable, a 3.8.
 - «f-metricas-cloudflare» no corre solo todavía: falta «u-token-analitica».
