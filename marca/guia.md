@@ -37,7 +37,7 @@ Un juego de ritmo, un puzzle o un juego de cartas pueden no tener ninguna gelati
 
 ## Dónde ya está y dónde falta
 
-**Ya está:** el emblema en cuatro versiones; el módulo `marca` del motor, con 16 pruebas en un navegador real (incluido que se salta, que respeta el silencio y que con menos movimiento no se anima); el ícono del sitio (ahora es la Gelatina); el avatar y el banner de las cuentas, que ya usaban esta misma Gelatina; el nivel 5 de la escalera de calidad, «Con marca».
+**Ya está:** el emblema en cuatro versiones; el módulo `marca` del motor, con 16 pruebas en un navegador real (incluido que se salta, que respeta el silencio y que con menos movimiento no se anima); el ícono del sitio (la Gelatina, en SVG, .ico, 180 px para iPhone y 192/512 px para Android, con manifiesto: `marca/icono.svg` y `marca/iconos/`, regenerados con `node herramientas/iconos.js`); el logo con el nombre en la cabecera del sitio y en la barra que envuelve cada juego, siempre arriba a la izquierda y enlazado al inicio; el avatar y el banner de las cuentas, que ya usaban esta misma Gelatina; el nivel 5 de la escalera de calidad, «Con marca».
 
 **Falta (en la cola del motor, `python3 fabrica.py motor`):**
 

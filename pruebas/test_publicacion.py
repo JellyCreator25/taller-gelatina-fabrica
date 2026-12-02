@@ -6,6 +6,7 @@ Lo que se comprueba (cada prueba nombra la regla que protege):
   · lo ya hecho no se repite; lo dudoso no se repite solo; el ritmo y las compuertas frenan
 Correr: python3 -I -m unittest discover -s pruebas   (desde la carpeta de la fábrica)"""
 import datetime
+import hashlib
 import json
 import pathlib
 import re
@@ -40,7 +41,7 @@ PLANTILLA_PROYECTO = None
 
 
 def _copiar_proyecto(destino):
-    for carpeta in ('juegos', 'plantillas', 'catalogo', 'ideas', 'difusion', 'herramientas', 'publicacion', 'metricas', 'contenido'):
+    for carpeta in ('juegos', 'plantillas', 'catalogo', 'ideas', 'difusion', 'herramientas', 'publicacion', 'metricas', 'contenido', 'marca'):
         shutil.copytree(RAIZ / carpeta, destino / carpeta, ignore=shutil.ignore_patterns('__pycache__', 'libro.jsonl'))
     shutil.copy(RAIZ / 'fabrica.py', destino / 'fabrica.py')
     shutil.copytree(RAIZ / 'motor', destino / 'motor')
@@ -1141,6 +1142,93 @@ class PruebasPaginasDeDifusion(Base):
         for l in ('es', 'en', 'zh'):
             self.assertIn('%s/novedades/index.html' % l, nombres)
             self.assertIn('%s/prensa/index.html' % l, nombres)
+
+
+class PruebasCabeceraIconosYMarco(Base):
+    """Lo básico de cualquier sitio: ícono en la pestaña, logo con el nombre que regresa al inicio en todas las páginas (también dentro del juego) y un menú corto."""
+
+    IDIOMAS = ('es', 'en', 'zh')
+
+    def leer(self, rel):
+        return (self.p.raiz / 'dist' / 'sitio' / rel).read_text(encoding='utf-8')
+
+    def paginas_del_sitio(self, l):
+        return ['%s/index.html' % l, '%s/privacidad/index.html' % l, '%s/novedades/index.html' % l, '%s/prensa/index.html' % l, '%s/juegos/%s/index.html' % (l, JUEGO)]
+
+    def test_toda_pagina_declara_los_iconos_y_el_color_del_navegador(self):
+        todas = ['index.html', '404.html', 'jugar/%s/index.html' % JUEGO] + [r for l in self.IDIOMAS for r in self.paginas_del_sitio(l)]
+        for rel in todas:
+            html = self.leer(rel)
+            for linea in gen.ICONOS_CAB:
+                self.assertIn(linea, html, rel)
+        self.assertIn('<link rel="icon" href="/favicon.ico" sizes="32x32">', gen.ICONOS_CAB, 'Safari no usa SVG en la pestaña: necesita el .ico')
+
+    def test_los_iconos_declarados_existen_son_los_de_marca_y_el_manifiesto_es_valido(self):
+        dist = self.p.raiz / 'dist' / 'sitio'
+        for ruta in ('favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'manifest.webmanifest'):
+            self.assertTrue((dist / ruta).is_file(), ruta)
+        for nombre in gen.ARCHIVOS_ICONO:
+            self.assertEqual((dist / nombre).read_bytes(), (self.p.raiz / 'marca' / 'iconos' / nombre).read_bytes(), nombre)
+        manifiesto = json.loads(self.leer('manifest.webmanifest'))
+        self.assertEqual((manifiesto['name'], manifiesto['start_url']), ('Taller Gelatina', '/'))
+        self.assertEqual({i['purpose'] for i in manifiesto['icons']}, {'any', 'maskable'})
+        for icono in manifiesto['icons']:
+            lado = int(icono['sizes'].split('x')[0])
+            self.assertEqual(gen.dimensiones(dist / icono['src'].lstrip('/')), (lado, lado), icono['src'])
+        self.assertEqual(gen.dimensiones(dist / 'apple-touch-icon.png'), (180, 180))
+
+    def test_las_paginas_tienen_logo_con_nombre_que_enlaza_al_inicio_y_menu_corto(self):
+        for l in self.IDIOMAS:
+            for rel in self.paginas_del_sitio(l):
+                with self.subTest(rel):
+                    html = self.leer(rel)
+                    cab = re.search(r'<header class="alto">.*?</header>', html, re.S).group(0)
+                    self.assertTrue(cab.startswith('<header class="alto"><a class="marca" href="/%s/"><svg' % l), cab[:120])
+                    self.assertIn('<span>Taller Gelatina</span></a>', cab)
+                    self.assertIn("aria-hidden='true'", cab)
+                    self.assertNotIn("role='img'", cab, 'el logo es decorativo: el nombre ya está escrito al lado')
+                    self.assertIn('<nav class="menu"', cab)
+                    self.assertIn('href="/%s/"' % l, cab)
+                    self.assertIn('href="/%s/novedades/"' % l, cab)
+        es_inicio, es_novedades = self.leer('es/index.html'), self.leer('es/novedades/index.html')
+        self.assertIn('<a href="/es/" aria-current="page">Juegos</a>', es_inicio)
+        self.assertNotIn('aria-current="page">Novedades', es_inicio)
+        self.assertIn('<a href="/es/novedades/" aria-current="page">Novedades</a>', es_novedades)
+        self.assertNotIn('aria-current="page">Juegos', es_novedades)
+
+    def test_la_pagina_404_tiene_logo_con_salida_al_inicio(self):
+        html = self.leer('404.html')
+        self.assertIn('<a class="marca" href="/es/"><svg', html)
+
+    def test_el_juego_se_sirve_intacto_en_su_ruta_y_dentro_de_un_marco_con_el_logo(self):
+        crudo = (self.p.raiz / 'dist' / 'sitio' / 'jugar' / JUEGO / 'juego' / 'index.html').read_bytes()
+        self.assertEqual(crudo, (self.p.raiz / 'salida' / JUEGO / 'index.html').read_bytes(), 'el juego sale byte por byte como lo construyó la fábrica')
+        marco = self.leer('jugar/%s/index.html' % JUEGO)
+        self.assertIn('<header class="barra"><a class="marca" id="marca" href="/es/"><svg', marco)
+        self.assertIn('id="todos" href="/es/">\u2190 Todos los juegos</a>', marco)
+        self.assertIn('<meta name="robots" content="noindex">', marco)
+        for l in self.IDIOMAS:
+            self.assertIn('"inicio": "/%s/"' % l, marco, 'la barra sabe volver al inicio en cada idioma')
+        self.assertIn("f.src='/jugar/'+id+'/juego/'+location.search", marco, 'el idioma pedido en la dirección le llega al juego')
+        self.assertIn('<noscript><iframe src="/jugar/%s/juego/"' % JUEGO, marco, 'sin JavaScript el juego se ve igual')
+        self.assertNotIn('GGX_CONFIG', marco, 'el marco no copia el juego: lo carga')
+        self.assertIn('class="jugando"', marco)
+
+    def test_la_ruta_que_cuenta_las_visitas_del_juego_sigue_siendo_la_del_marco(self):
+        import metricas
+        self.assertTrue(metricas._JUEGO_RE.match('/jugar/%s/' % JUEGO))
+        self.assertFalse(metricas._JUEGO_RE.match('/jugar/%s/juego/' % JUEGO), 'el juego dentro del marco no se cuenta dos veces')
+
+    def test_iconos_viejos_o_faltantes_detienen_el_sitio(self):
+        (self.p.raiz / 'marca' / 'iconos' / 'FUENTE.txt').write_text('0' * 64 + '\n', encoding='utf-8')
+        with self.assertRaises(gen.ErrorSitio) as e:
+            gen.generar(self.p.raiz)
+        self.assertIn('iconos', str(e.exception))
+        (self.p.raiz / 'marca' / 'iconos' / 'FUENTE.txt').write_text(hashlib.sha256((self.p.raiz / 'marca' / 'icono.svg').read_bytes()).hexdigest() + '\n', encoding='utf-8')
+        (self.p.raiz / 'marca' / 'iconos' / 'apple-touch-icon.png').unlink()
+        with self.assertRaises(gen.ErrorSitio) as e:
+            gen.generar(self.p.raiz)
+        self.assertIn('apple-touch-icon.png', str(e.exception))
 
 
 class PruebasPerfiles(Base):

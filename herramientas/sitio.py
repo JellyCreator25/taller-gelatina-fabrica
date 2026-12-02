@@ -4,7 +4,9 @@ Qué escribe (en dist/sitio/, listo para Cloudflare Pages) y por qué:
   /                       elige idioma (con JavaScript va solo al del navegador; sin JavaScript se ven los tres enlaces)
   /<idioma>/              portada del sitio con los juegos de sitio.json → juegos
   /<idioma>/juegos/<id>/  página de cada juego: descripción, controles, capturas, enlace «Jugar», datos para buscadores (hreflang, Open Graph, JSON-LD)
-  /jugar/<id>/            el juego tal como lo construyó la fábrica (salida/<id>/index.html) sin tocar; acepta ?lang=xx
+  /jugar/<id>/            el juego dentro de una barra delgada del sitio (logo y «Todos los juegos» para volver al inicio); acepta ?lang=xx y se lo pasa al juego
+  /jugar/<id>/juego/      el juego tal como lo construyó la fábrica (salida/<id>/index.html), byte por byte: la barra vive afuera, en un marco, y no lo toca
+  /favicon.ico, /favicon.svg, /apple-touch-icon.png, /icon-*.png, /manifest.webmanifest   los íconos (marca/iconos/, que sale de marca/icono.svg)
   /<idioma>/privacidad/   política de privacidad corta y veraz para este sitio
   /404.html               imprescindible: sin él Cloudflare Pages responde con la portada ante cualquier dirección que no exista
   sitemap.xml, robots.txt, _headers, <clave>.txt (IndexNow), ads.txt (solo si hay editor de AdSense en sitio.json)
@@ -108,9 +110,14 @@ body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 system-ui,-appl
 a{color:var(--link)}
 a:focus-visible,button:focus-visible{outline:3px solid var(--foco);outline-offset:2px;border-radius:4px}
 .envoltura{max-width:960px;margin:0 auto}
-header.alto{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding:20px 0 8px}
-.marca{font-weight:800;font-size:1.25rem;text-decoration:none;color:var(--marca);letter-spacing:.01em}
-.idiomas{display:flex;flex-wrap:wrap;gap:4px}
+header.alto{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;padding:16px 0 8px}
+.marca{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:800;font-size:1.25rem;text-decoration:none;color:var(--marca);letter-spacing:.01em}
+.marca svg{display:block;flex:none;width:40px;height:36px}
+.menu{display:flex;flex-wrap:wrap;gap:2px 6px}
+.menu a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;border-radius:10px;text-decoration:none;color:var(--fg);font-weight:700}
+.menu a:hover{background:var(--card)}
+.menu a[aria-current=page]{box-shadow:inset 0 -3px 0 var(--acc)}
+.idiomas{display:flex;flex-wrap:wrap;gap:4px;margin-left:auto}
 .idiomas a{display:inline-block;padding:6px 12px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--fg);font-size:.9rem;background:var(--card)}
 .idiomas a[aria-current=page]{background:var(--acc);border-color:var(--acc);color:var(--acc-fg);font-weight:700}
 main{padding:12px 0 40px}
@@ -146,6 +153,15 @@ footer.pie p{margin:4px 0}
 .novedad{margin:0 0 8px}
 .novedad h3{margin:16px 0 2px}
 .novedad p{margin:4px 0;max-width:44em}
+body.jugando{padding:0;height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;line-height:1.3}
+.barra{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:max(4px,env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) 4px max(14px,env(safe-area-inset-left,0px));background:var(--card);border-bottom:1px solid var(--line)}
+.barra .marca{min-height:40px;font-size:1.05rem}
+.barra .marca svg{width:32px;height:29px}
+.barra .todos{white-space:nowrap;font-weight:700;font-size:.95rem;text-decoration:none;padding:10px 0}
+.cajajuego{flex:1;min-height:0;display:flex;padding:0 env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+.cajajuego iframe{flex:1;width:100%;height:100%;border:0;display:block}
+@media (max-height:500px){.barra .marca{min-height:32px;font-size:.95rem}.barra .marca svg{width:26px;height:23px}.barra .todos{padding:6px 0}}
+@media (max-width:380px){.barra .marca{font-size:.95rem;gap:8px}.barra .todos{font-size:.85rem}}
 @media (max-width:480px){body{font-size:16px}.boton{display:block;text-align:center}.datos{grid-template-columns:1fr;gap:0}.datos dd{margin-bottom:8px}}
 """
 
@@ -153,7 +169,32 @@ footer.pie p{margin:4px 0}
 def favicon():
     """El ícono del sitio es la Gelatina de la casa (herramientas/marca.py): la misma que ve el jugador en el sello de cada juego."""
     import marca
-    return marca.emblema('verde', 'f') + '\n'
+    return marca.icono() + '\n'
+
+
+FONDO_CLARO, FONDO_OSCURO, COLOR_TEMA = '#fbf8f1', '#101912', '#15804f'     # los del sitio (CSS) y el verde de la casa
+# Lo mínimo que hoy piden todos los navegadores: .ico para Safari y los antiguos, SVG para los demás, PNG de 180 px para la pantalla de inicio de iOS y
+# el manifiesto para Android; el color de la barra del navegador sigue al tema claro u oscuro del visitante.
+ICONOS_CAB = ['<link rel="icon" href="/favicon.ico" sizes="32x32">', '<link rel="icon" href="/favicon.svg" type="image/svg+xml">',
+              '<link rel="apple-touch-icon" href="/apple-touch-icon.png">', '<link rel="manifest" href="/manifest.webmanifest">',
+              '<meta name="theme-color" content="%s" media="(prefers-color-scheme: light)">' % FONDO_CLARO,
+              '<meta name="theme-color" content="%s" media="(prefers-color-scheme: dark)">' % FONDO_OSCURO]
+ARCHIVOS_ICONO = ['favicon.ico', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png']
+
+
+def manifiesto_web(s):
+    return json.dumps({
+        'name': s.nombre, 'short_name': s.nombre, 'start_url': '/', 'display': 'browser', 'background_color': FONDO_CLARO, 'theme_color': COLOR_TEMA,
+        'icons': [{'src': '/icon-192.png', 'sizes': '192x192', 'type': 'image/png', 'purpose': 'any'},
+                  {'src': '/icon-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'any'},
+                  {'src': '/icon-maskable-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'}]},
+        ensure_ascii=False, sort_keys=True, indent=2) + '\n'
+
+
+def _emblema(id_):
+    """La Gelatina para el logo de la cabecera: decorativa (el nombre va escrito al lado, no se lee dos veces)."""
+    import marca
+    return marca.emblema('verde', id_).replace(" role='img' aria-label='Taller Gelatina'", " aria-hidden='true' focusable='false'")
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -181,6 +222,19 @@ class Sitio:
                 raise ErrorSitio('«%s» todavía no está construido: corre «python3 fabrica.py construir %s»' % (jid, jid))
             self.juegos.append({'id': jid, 'spec': json.loads(ruta.read_text(encoding='utf-8')), 'medios': self._medios(jid)})
         self.validar()
+
+    def iconos(self):
+        """{nombre: bytes} de los PNG y el .ico de marca/iconos/. Si no están o ya no corresponden al dibujo (marca/icono.svg), el sitio no se genera:
+        un ícono viejo en producción es un error difícil de ver."""
+        carpeta = self.raiz / 'marca' / 'iconos'
+        fuente = self.raiz / 'marca' / 'icono.svg'
+        huella = carpeta / 'FUENTE.txt'
+        if not fuente.exists() or not huella.exists() or huella.read_text(encoding='utf-8').strip() != hashlib.sha256(fuente.read_bytes()).hexdigest():
+            raise ErrorSitio('los íconos de marca/iconos/ no corresponden a marca/icono.svg: corre «python3 herramientas/marca.py» y «node herramientas/iconos.js»')
+        faltan = [n for n in ARCHIVOS_ICONO if not (carpeta / n).exists()]
+        if faltan:
+            raise ErrorSitio('faltan íconos en marca/iconos/: %s. Corre «node herramientas/iconos.js»' % ', '.join(faltan))
+        return {n: (carpeta / n).read_bytes() for n in ARCHIVOS_ICONO}
 
     def _medios(self, jid):
         carpeta = self.raiz / 'salida' / jid / 'medios'
@@ -300,6 +354,15 @@ def _pie(s, l):
     return '<footer class="pie">%s</footer>' % ''.join(partes)
 
 
+def _cabecera(s, l, ruta, selector=''):
+    """Lo habitual en un sitio: el logo con el nombre arriba a la izquierda (enlaza al inicio), un menú corto y el selector de idioma."""
+    t = s.textos[l]
+    menu = ''.join('<a href="%s"%s>%s</a>' % (r, ' aria-current="page"' if r == ruta else '', _e(t[k]))
+                   for k, r in (('juegos', s.ruta_inicio(l)), ('novedades', s.ruta_novedades(l))))
+    return ('<header class="alto"><a class="marca" href="%s">%s<span>%s</span></a><nav class="menu" aria-label="%s">%s</nav>%s</header>'
+            % (s.ruta_inicio(l), _emblema('h'), _e(s.nombre), _e(t['navegacion']), menu, selector))
+
+
 def _pagina(s, l, titulo, descripcion, ruta, rutas_idioma, cuerpo, imagen=None, alt_imagen='', json_ld=None, noindex=False, x_default=None):
     t = s.textos[l]
     rutas = dict(rutas_idioma)
@@ -316,11 +379,10 @@ def _pagina(s, l, titulo, descripcion, ruta, rutas_idioma, cuerpo, imagen=None, 
                 '<meta name="twitter:card" content="summary_large_image">']
     if noindex:
         cab.append('<meta name="robots" content="noindex">')
-    cab += ['<link rel="icon" href="/favicon.svg" type="image/svg+xml">', '<link rel="stylesheet" href="/sitio.css">']
+    cab += ICONOS_CAB + ['<link rel="stylesheet" href="/sitio.css">']
     if json_ld:
         cab.append('<script type="application/ld+json">%s</script>' % _json_ld(json_ld))
-    alto = ('<header class="alto"><a class="marca" href="%s">%s</a>%s</header>'
-            % (s.ruta_inicio(l), _e(s.nombre), _selector(s, l, {x: rutas_idioma[x] for x in s.idiomas})))
+    alto = _cabecera(s, l, ruta, _selector(s, l, {x: rutas_idioma[x] for x in s.idiomas}))
     return ('<!doctype html>\n<html lang="%s">\n<head>\n%s\n</head>\n<body>\n<div class="envoltura">\n%s\n<main>\n%s\n</main>\n%s\n</div>\n</body>\n</html>\n'
             % (etiqueta(l), '\n'.join(cab), alto, cuerpo, _pie(s, l)))
 
@@ -470,9 +532,9 @@ def pagina_raiz(s):
     alternativas = _alternativas(s, dict({l: s.ruta_inicio(l) for l in s.idiomas}, **{'x-default': '/'}))
     return ('<!doctype html>\n<html lang="%s">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n'
             '<title>%s</title>\n<meta name="description" content="%s">\n<link rel="canonical" href="%s/">\n%s\n'
-            '<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n<link rel="stylesheet" href="/sitio.css">\n</head>\n<body>\n<div class="envoltura">\n<main>\n'
+            '%s\n<link rel="stylesheet" href="/sitio.css">\n</head>\n<body>\n<div class="envoltura">\n<main>\n'
             '<h1>%s</h1>\n<ul class="eleccion">%s</ul>\n</main>\n</div>\n<script>%s</script>\n</body>\n</html>\n'
-            % (etiqueta(s.cfg['idioma_inicial']), _e(s.nombre), _e(s.cfg['lema'][s.cfg['idioma_inicial']]), s.base, alternativas, _e(s.nombre), enlaces, script))
+            % (etiqueta(s.cfg['idioma_inicial']), _e(s.nombre), _e(s.cfg['lema'][s.cfg['idioma_inicial']]), s.base, alternativas, '\n'.join(ICONOS_CAB), _e(s.nombre), enlaces, script))
 
 
 def pagina_404(s):
@@ -480,10 +542,47 @@ def pagina_404(s):
     t = s.textos[destino]
     enlaces = ''.join('<li><a href="%s" lang="%s">%s</a></li>' % (s.ruta_inicio(l), etiqueta(l), _e(s.textos[l]['idioma_nombre'])) for l in s.idiomas)
     return ('<!doctype html>\n<html lang="%s">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n'
-            '<title>%s — %s</title>\n<meta name="robots" content="noindex">\n<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n<link rel="stylesheet" href="/sitio.css">\n</head>\n'
-            '<body>\n<div class="envoltura">\n<main>\n<h1>%s</h1>\n<p class="lema">%s</p>\n<ul class="eleccion">%s</ul>\n</main>\n</div>\n</body>\n</html>\n'
-            % (etiqueta(destino), _e(t['no_encontrado_titulo']), _e(s.nombre), _e(t['no_encontrado_titulo']),
+            '<title>%s — %s</title>\n<meta name="robots" content="noindex">\n%s\n<link rel="stylesheet" href="/sitio.css">\n</head>\n'
+            '<body>\n<div class="envoltura">\n%s\n<main>\n<h1>%s</h1>\n<p class="lema">%s</p>\n<ul class="eleccion">%s</ul>\n</main>\n</div>\n</body>\n</html>\n'
+            % (etiqueta(destino), _e(t['no_encontrado_titulo']), _e(s.nombre), '\n'.join(ICONOS_CAB), _cabecera(s, destino, ''), _e(t['no_encontrado_titulo']),
                ' / '.join(_e(s.textos[l]['no_encontrado_texto']) for l in s.idiomas), enlaces))
+
+
+JS_JUGAR = """(function(){
+var D=%s,id=%s,ini=%s,langs=Object.keys(D),lang=null,q=null;
+function elegir(){
+  try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+  if(langs.indexOf(q)>=0)return q;
+  try{var g=JSON.parse(localStorage.getItem(id+':lang'));if(langs.indexOf(g)>=0)return g}catch(e){}
+  var p=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language];
+  for(var i=0;i<p.length;i++){var c=String(p[i]||'').slice(0,2).toLowerCase();if(langs.indexOf(c)>=0)return c}
+  return langs.indexOf('en')>=0?'en':ini;
+}
+var m=document.getElementById('marca'),t=document.getElementById('todos'),f=document.createElement('iframe');
+function poner(l){var d=D[l];document.documentElement.lang=d.tag;document.title=d.doc;m.href=t.href=d.inicio;t.textContent='\\u2190 '+d.todos;f.title=d.titulo}
+lang=elegir();poner(lang);
+f.setAttribute('allow','autoplay; fullscreen');f.setAttribute('allowfullscreen','');
+f.addEventListener('load',function(){try{f.contentWindow.focus()}catch(e){}});
+f.src='/jugar/'+id+'/juego/'+location.search;
+document.getElementById('caja').appendChild(f);
+window.addEventListener('storage',function(e){if(e.key===id+':lang'){try{var n=JSON.parse(e.newValue);if(langs.indexOf(n)>=0)poner(n)}catch(x){}}});
+})();"""
+
+
+def pagina_jugar(s, j):
+    """/jugar/<id>/: el juego en un marco bajo una barra del sitio con el logo y «Todos los juegos». Así el juego sigue siendo exactamente el que construyó la fábrica
+    (/jugar/<id>/juego/) y el jugador siempre tiene a un toque el camino de vuelta. El idioma sale de ?lang, del que eligió dentro del juego o del navegador, igual que el juego."""
+    jid, spec = j['id'], j['spec']
+    datos = {l: {'tag': etiqueta(l), 'inicio': s.ruta_inicio(l), 'todos': s.textos[l]['todos'], 'titulo': spec['ficha'][l]['titulo'],
+                 'doc': '%s — %s' % (spec['ficha'][l]['titulo'], s.nombre)} for l in s.idiomas}
+    l0 = s.cfg['idioma_inicial']
+    d0 = datos[l0]
+    guion = JS_JUGAR % (json.dumps(datos, ensure_ascii=False, sort_keys=True).replace('</', '<\\/'), json.dumps(jid), json.dumps(l0))
+    return ('<!doctype html>\n<html lang="%s">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n'
+            '<title>%s</title>\n<meta name="robots" content="noindex">\n%s\n<link rel="stylesheet" href="/sitio.css">\n</head>\n<body class="jugando">\n'
+            '<header class="barra"><a class="marca" id="marca" href="%s">%s<span>%s</span></a><a class="todos" id="todos" href="%s">\u2190 %s</a></header>\n'
+            '<div class="cajajuego" id="caja"><noscript><iframe src="/jugar/%s/juego/" title="%s"></iframe></noscript></div>\n<script>%s</script>\n</body>\n</html>\n'
+            % (d0['tag'], _e(d0['doc']), '\n'.join(ICONOS_CAB), d0['inicio'], _emblema('b'), _e(s.nombre), d0['inicio'], _e(d0['todos']), jid, _e(d0['titulo']), guion))
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -522,6 +621,9 @@ def construir(s):
         A[ruta] = texto.encode('utf-8') if isinstance(texto, str) else texto
     poner('sitio.css', CSS)
     poner('favicon.svg', favicon())
+    for nombre, datos in sorted(s.iconos().items()):
+        poner(nombre, datos)
+    poner('manifest.webmanifest', manifiesto_web(s))
     poner('index.html', pagina_raiz(s))
     poner('404.html', pagina_404(s))
     paginas = []
@@ -539,7 +641,8 @@ def construir(s):
         for l in s.idiomas:
             poner('%s/juegos/%s/index.html' % (l, jid), pagina_juego(s, l, j))
         paginas.append({l: s.ruta_juego(l, jid) for l in s.idiomas})
-        poner('jugar/%s/index.html' % jid, (s.raiz / 'salida' / jid / 'index.html').read_bytes())
+        poner('jugar/%s/index.html' % jid, pagina_jugar(s, j))
+        poner('jugar/%s/juego/index.html' % jid, (s.raiz / 'salida' / jid / 'index.html').read_bytes())
         origen = s.raiz / 'salida' / jid / 'medios'
         usados = sorted({n for n in (j['medios']['portada'], j['medios']['tarjeta']) if n} | set(j['medios']['capturas']))
         for n in usados:

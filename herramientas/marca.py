@@ -16,6 +16,7 @@ COLORES = {                      # (claro, oscuro, cachete)
     'amarilla': ('#ffd36b', '#e39a00', '#ff9f80'),
 }
 VISTA = '-118 -98 236 208'      # el domo sin sombra: cabe justo, y el emblema se ve igual en 16 px que en 800
+VISTA_ICONO = '-108 -103 216 216'   # la misma Gelatina en un cuadrado: pestañas, pantalla de inicio y todo lo que exige un lienzo cuadrado
 TINTA = '#14251b'
 
 
@@ -23,7 +24,7 @@ def _cuerpo(relleno, tinta=TINTA):
     return ("<path d='M-102 62 C-114 -22 -72 -92 0 -92 C72 -92 114 -22 102 62 C99 88 70 102 0 102 C-70 102 -99 88 -102 62 Z' fill='%s'/>" % relleno)
 
 
-def emblema(color='verde', id_='e'):
+def emblema(color='verde', id_='e', vista=VISTA):
     """SVG autónomo (con xmlns) del emblema a color. `id_` evita que dos emblemas en la misma página compartan el degradado. Sin comillas dobles."""
     claro, oscuro, cachete = COLORES[color]
     return (
@@ -38,7 +39,12 @@ def emblema(color='verde', id_='e'):
         "<circle cx='-27' cy='6' r='3' fill='#fff'/><circle cx='39' cy='6' r='3' fill='#fff'/>"
         "<ellipse cx='-58' cy='38' rx='11' ry='7' fill='%s' opacity='.8'/><ellipse cx='58' cy='38' rx='11' ry='7' fill='%s' opacity='.8'/>"
         "<path d='M-15 42 Q0 56 15 42' fill='none' stroke='%s' stroke-width='5' stroke-linecap='round'/>"
-        "</svg>" % (VISTA, id_, claro, oscuro, _cuerpo('url(#g%s)' % id_), TINTA, TINTA, TINTA, cachete, cachete, TINTA))
+        "</svg>" % (vista, id_, claro, oscuro, _cuerpo('url(#g%s)' % id_), TINTA, TINTA, TINTA, cachete, cachete, TINTA))
+
+
+def icono(id_='f'):
+    """El ícono del sitio: la Gelatina verde en un lienzo cuadrado. De aquí salen favicon.svg y, con `node herramientas/iconos.js`, los PNG y el .ico."""
+    return emblema('verde', id_, VISTA_ICONO)
 
 
 def emblema_mono(id_='m'):
@@ -61,7 +67,8 @@ def escribir(raiz):
     """Regenera los archivos de marca/ a partir del dibujo. Devuelve las rutas."""
     destino = pathlib.Path(raiz) / 'marca'
     destino.mkdir(exist_ok=True)
-    archivos = {'emblema.svg': emblema('verde'), 'emblema-rosa.svg': emblema('rosa'), 'emblema-amarilla.svg': emblema('amarilla'), 'emblema-mono.svg': emblema_mono()}
+    archivos = {'emblema.svg': emblema('verde'), 'emblema-rosa.svg': emblema('rosa'), 'emblema-amarilla.svg': emblema('amarilla'), 'emblema-mono.svg': emblema_mono(),
+                'icono.svg': icono()}
     for nombre, svg in archivos.items():
         (destino / nombre).write_text(svg + '\n', encoding='utf-8')
     return sorted(destino / n for n in archivos)

@@ -124,7 +124,8 @@ class PruebasDeMarca(unittest.TestCase):
     def test_los_archivos_de_marca_estan_al_dia_y_son_svg_validos(self):
         import marca
         import xml.etree.ElementTree as ET
-        esperado = {'emblema.svg': marca.emblema('verde'), 'emblema-rosa.svg': marca.emblema('rosa'), 'emblema-amarilla.svg': marca.emblema('amarilla'), 'emblema-mono.svg': marca.emblema_mono()}
+        esperado = {'emblema.svg': marca.emblema('verde'), 'emblema-rosa.svg': marca.emblema('rosa'), 'emblema-amarilla.svg': marca.emblema('amarilla'), 'emblema-mono.svg': marca.emblema_mono(),
+                    'icono.svg': marca.icono()}
         for nombre, svg in esperado.items():
             with self.subTest(nombre):
                 texto = (RAIZ / 'marca' / nombre).read_text(encoding='utf-8')
@@ -143,6 +144,31 @@ class PruebasDeMarca(unittest.TestCase):
         import sitio
         self.assertIn('Taller Gelatina', sitio.favicon())
         self.assertIn('linearGradient', sitio.favicon())
+        import marca
+        self.assertIn("viewBox='%s'" % marca.VISTA_ICONO, sitio.favicon(), 'el ícono es un cuadrado: es lo que piden pestañas y pantallas de inicio')
+
+    def test_los_iconos_del_sitio_corresponden_al_dibujo_y_tienen_las_medidas_que_piden_los_sistemas(self):
+        import hashlib
+        import struct
+        import sitio
+        carpeta = RAIZ / 'marca' / 'iconos'
+        self.assertEqual((carpeta / 'FUENTE.txt').read_text(encoding='utf-8').strip(), hashlib.sha256((RAIZ / 'marca' / 'icono.svg').read_bytes()).hexdigest(),
+                         'el dibujo cambió: regenera con `python3 herramientas/marca.py` y `node herramientas/iconos.js`')
+        medidas = {'favicon-16.png': 16, 'favicon-32.png': 32, 'favicon-48.png': 48, 'apple-touch-icon.png': 180, 'icon-192.png': 192, 'icon-512.png': 512, 'icon-maskable-512.png': 512}
+        for nombre, lado in medidas.items():
+            with self.subTest(nombre):
+                self.assertEqual(sitio.dimensiones(carpeta / nombre), (lado, lado))
+        for nombre in ('apple-touch-icon.png', 'icon-maskable-512.png'):    # iOS ennegrece lo transparente y Android recorta: llevan fondo, es decir, sin canal alfa (tipo de color PNG 2 = RGB)
+            self.assertEqual((carpeta / nombre).read_bytes()[25], 2, nombre)
+        ico = (carpeta / 'favicon.ico').read_bytes()
+        self.assertEqual(struct.unpack('<HHH', ico[:6]), (0, 1, 3), 'cabecera de .ico con tres tamaños')
+        lados = []
+        for i in range(3):
+            ancho, alto, _, _, _, _, tam, pos = struct.unpack('<BBBBHHII', ico[6 + 16 * i:22 + 16 * i])
+            lados.append((ancho, alto))
+            self.assertEqual(ico[pos:pos + 8], b'\x89PNG\r\n\x1a\n')
+            self.assertEqual(ico[pos:pos + tam], (carpeta / ('favicon-%d.png' % ancho)).read_bytes(), 'cada fotograma es el PNG de su tamaño')
+        self.assertEqual(lados, [(16, 16), (32, 32), (48, 48)])
 
     def test_el_modulo_esta_en_el_manifiesto_y_la_escalera_lo_pide(self):
         man = motor.manifiesto(RAIZ)
