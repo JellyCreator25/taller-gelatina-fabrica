@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Íconos del sitio a partir de la Gelatina de la casa (marca/icono.svg, que sale de herramientas/marca.py).
+// Íconos del sitio a partir de la mascota (marca/icono.svg para pestañas y marca/icono-grande.svg para pantallas de inicio; salen de herramientas/marca.py).
 //   node herramientas/iconos.js            → escribe marca/iconos/*.png, favicon.ico y FUENTE.txt
 //   node herramientas/iconos.js --verificar → no dibuja nada: dice si lo escrito corresponde al dibujo actual (la prueba lo exige)
 // Por qué hace falta más que un SVG: Safari no muestra SVG en la pestaña, iOS pide un PNG de 180 px para la pantalla de inicio y Android pide 192 y 512 px
@@ -9,20 +9,21 @@ const path = require('path');
 const crypto = require('crypto');
 
 const RAIZ = path.resolve(__dirname, '..');
-const FUENTE = path.join(RAIZ, 'marca', 'icono.svg');
+const FUENTES = { chico: path.join(RAIZ, 'marca', 'icono.svg'), grande: path.join(RAIZ, 'marca', 'icono-grande.svg') };
 const SALIDA = path.join(RAIZ, 'marca', 'iconos');
-const CREMA = '#fbf8f1';                       // el fondo del sitio: donde el sistema no admite transparencia (iOS) o recorta el icono (Android)
-const huella = () => crypto.createHash('sha256').update(fs.readFileSync(FUENTE)).digest('hex');
+const AMARILLO = '#FFD95E';                    // el amarillo del ícono: relleno donde el sistema no admite transparencia (iOS) o recorta el icono (Android)
+// la huella cubre los dos dibujos, en este orden; el generador del sitio la calcula igual (herramientas/sitio.py → Sitio.iconos)
+const huella = () => crypto.createHash('sha256').update(Buffer.concat([fs.readFileSync(FUENTES.chico), fs.readFileSync(FUENTES.grande)])).digest('hex');
 
-// nombre → { lado en px, fondo (null = transparente), escala de la Gelatina dentro del lienzo }
+// nombre → { dibujo, lado en px, fondo (siempre opaco: iOS ennegrece lo transparente), escala del dibujo dentro del lienzo }
 const PNG = {
-  'favicon-16.png': { lado: 16, fondo: null, escala: 1 },
-  'favicon-32.png': { lado: 32, fondo: null, escala: 1 },
-  'favicon-48.png': { lado: 48, fondo: null, escala: 1 },
-  'apple-touch-icon.png': { lado: 180, fondo: CREMA, escala: 0.78 },
-  'icon-192.png': { lado: 192, fondo: null, escala: 1 },
-  'icon-512.png': { lado: 512, fondo: null, escala: 1 },
-  'icon-maskable-512.png': { lado: 512, fondo: CREMA, escala: 0.6 },   // Android recorta en círculo, gota o cuadrado: lo importante queda en el 80 % central
+  'favicon-16.png': { dibujo: 'chico', lado: 16, fondo: null, escala: 1 },
+  'favicon-32.png': { dibujo: 'chico', lado: 32, fondo: null, escala: 1 },
+  'favicon-48.png': { dibujo: 'chico', lado: 48, fondo: null, escala: 1 },
+  'apple-touch-icon.png': { dibujo: 'grande', lado: 180, fondo: AMARILLO, escala: 1 },
+  'icon-192.png': { dibujo: 'grande', lado: 192, fondo: AMARILLO, escala: 1 },
+  'icon-512.png': { dibujo: 'grande', lado: 512, fondo: AMARILLO, escala: 1 },
+  'icon-maskable-512.png': { dibujo: 'grande', lado: 512, fondo: AMARILLO, escala: 0.72 },   // Android recorta en círculo, gota o cuadrado: lo importante queda en el 80 % central
 };
 const ICO = ['favicon-16.png', 'favicon-32.png', 'favicon-48.png'];
 
@@ -41,8 +42,8 @@ function empaquetarIco(imagenes) {
 }
 
 async function dibujar() {
-  const svg = fs.readFileSync(FUENTE, 'utf8');
-  const url = 'data:image/svg+xml;base64,' + Buffer.from(svg).toString('base64');
+  const urls = {};
+  for (const [n, f] of Object.entries(FUENTES)) urls[n] = 'data:image/svg+xml;base64,' + fs.readFileSync(f).toString('base64');
   const { chromium } = require('playwright');
   const browser = await chromium.launch();
   const hecho = {};
@@ -51,7 +52,7 @@ async function dibujar() {
       const page = await browser.newPage({ viewport: { width: o.lado, height: o.lado }, deviceScaleFactor: 1 });
       const lado = Math.round(o.lado * o.escala);
       await page.setContent('<!doctype html><body style="margin:0;background:' + (o.fondo || 'transparent') + '"><div style="width:' + o.lado + 'px;height:' + o.lado +
-        'px;display:flex;align-items:center;justify-content:center"><img id="i" src="' + url + '" style="width:' + lado + 'px;height:' + lado + 'px;display:block"></div>');
+        'px;display:flex;align-items:center;justify-content:center"><img id="i" src="' + urls[o.dibujo] + '" style="width:' + lado + 'px;height:' + lado + 'px;display:block"></div>');
       await page.waitForFunction(() => document.getElementById('i').complete && document.getElementById('i').naturalWidth > 0);
       hecho[nombre] = await page.screenshot({ type: 'png', omitBackground: !o.fondo });
       await page.close();

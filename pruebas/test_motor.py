@@ -125,7 +125,7 @@ class PruebasDeMarca(unittest.TestCase):
         import marca
         import xml.etree.ElementTree as ET
         esperado = {'emblema.svg': marca.emblema('verde'), 'emblema-rosa.svg': marca.emblema('rosa'), 'emblema-amarilla.svg': marca.emblema('amarilla'), 'emblema-mono.svg': marca.emblema_mono(),
-                    'icono.svg': marca.icono()}
+                    'mascota.svg': marca.mascota(), 'icono.svg': marca.icono(), 'icono-grande.svg': marca.icono_grande()}
         for nombre, svg in esperado.items():
             with self.subTest(nombre):
                 texto = (RAIZ / 'marca' / nombre).read_text(encoding='utf-8')
@@ -140,19 +140,33 @@ class PruebasDeMarca(unittest.TestCase):
         self.assertNotEqual(marca.emblema('verde', 'a'), marca.emblema('verde', 'b'))
         self.assertIn("id='ga'", marca.emblema('verde', 'a'))
 
-    def test_el_icono_del_sitio_es_la_gelatina(self):
-        import sitio
-        self.assertIn('Taller Gelatina', sitio.favicon())
-        self.assertIn('linearGradient', sitio.favicon())
+    def test_el_icono_del_sitio_es_la_mascota_sobre_amarillo(self):
         import marca
-        self.assertIn("viewBox='%s'" % marca.VISTA_ICONO, sitio.favicon(), 'el ícono es un cuadrado: es lo que piden pestañas y pantallas de inicio')
+        import mascota
+        import sitio
+        icono = sitio.favicon()
+        self.assertIn('Taller Gelatina', icono)
+        self.assertIn("viewBox='%s'" % marca.VISTA_ICONO, icono, 'el ícono es un cuadrado: es lo que piden pestañas y pantallas de inicio')
+        self.assertIn("fill='%s'" % mascota.FONDO_ICONO, icono, 'sobre amarillo, para distinguirse en pestañas claras y oscuras')
+        self.assertIn(mascota.AMBAR, icono, 'lleva la corona')
+        self.assertIn(mascota.ROSA, icono, 'lleva la capa')
+        self.assertNotIn('<filter', icono, 'sin filtros de SVG: a 16 px solo estorban')
+
+    def test_el_logo_de_la_cabecera_es_la_mascota_sin_fondo_y_dos_logos_no_chocan(self):
+        import marca
+        a, b = marca.mascota('a'), marca.mascota('b')
+        self.assertNotEqual(a, b)
+        self.assertIn("<clipPath id='cpa'>", a)
+        self.assertIn("viewBox='%s'" % marca.VISTA_MASCOTA, a)
+        self.assertNotIn('<rect x=\'-198\'', a, 'el logo no lleva el cuadrado amarillo del ícono')
 
     def test_los_iconos_del_sitio_corresponden_al_dibujo_y_tienen_las_medidas_que_piden_los_sistemas(self):
         import hashlib
         import struct
         import sitio
         carpeta = RAIZ / 'marca' / 'iconos'
-        self.assertEqual((carpeta / 'FUENTE.txt').read_text(encoding='utf-8').strip(), hashlib.sha256((RAIZ / 'marca' / 'icono.svg').read_bytes()).hexdigest(),
+        dibujos = (RAIZ / 'marca' / 'icono.svg').read_bytes() + (RAIZ / 'marca' / 'icono-grande.svg').read_bytes()
+        self.assertEqual((carpeta / 'FUENTE.txt').read_text(encoding='utf-8').strip(), hashlib.sha256(dibujos).hexdigest(),
                          'el dibujo cambió: regenera con `python3 herramientas/marca.py` y `node herramientas/iconos.js`')
         medidas = {'favicon-16.png': 16, 'favicon-32.png': 32, 'favicon-48.png': 48, 'apple-touch-icon.png': 180, 'icon-192.png': 192, 'icon-512.png': 512, 'icon-maskable-512.png': 512}
         for nombre, lado in medidas.items():

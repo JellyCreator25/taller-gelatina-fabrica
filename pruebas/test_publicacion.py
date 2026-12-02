@@ -1186,6 +1186,7 @@ class PruebasCabeceraIconosYMarco(Base):
                     self.assertTrue(cab.startswith('<header class="alto"><a class="marca" href="/%s/"><svg' % l), cab[:120])
                     self.assertIn('<span>Taller Gelatina</span></a>', cab)
                     self.assertIn("aria-hidden='true'", cab)
+                    self.assertIn("<clipPath id='cph'>", cab, 'el logo es la mascota (corona y capa), no la gelatina simple')
                     self.assertNotIn("role='img'", cab, 'el logo es decorativo: el nombre ya está escrito al lado')
                     self.assertIn('<nav class="menu"', cab)
                     self.assertIn('href="/%s/"' % l, cab)
@@ -1224,7 +1225,8 @@ class PruebasCabeceraIconosYMarco(Base):
         with self.assertRaises(gen.ErrorSitio) as e:
             gen.generar(self.p.raiz)
         self.assertIn('iconos', str(e.exception))
-        (self.p.raiz / 'marca' / 'iconos' / 'FUENTE.txt').write_text(hashlib.sha256((self.p.raiz / 'marca' / 'icono.svg').read_bytes()).hexdigest() + '\n', encoding='utf-8')
+        dibujos = (self.p.raiz / 'marca' / 'icono.svg').read_bytes() + (self.p.raiz / 'marca' / 'icono-grande.svg').read_bytes()
+        (self.p.raiz / 'marca' / 'iconos' / 'FUENTE.txt').write_text(hashlib.sha256(dibujos).hexdigest() + '\n', encoding='utf-8')
         (self.p.raiz / 'marca' / 'iconos' / 'apple-touch-icon.png').unlink()
         with self.assertRaises(gen.ErrorSitio) as e:
             gen.generar(self.p.raiz)

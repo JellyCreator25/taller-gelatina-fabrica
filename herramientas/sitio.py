@@ -6,7 +6,7 @@ Qué escribe (en dist/sitio/, listo para Cloudflare Pages) y por qué:
   /<idioma>/juegos/<id>/  página de cada juego: descripción, controles, capturas, enlace «Jugar», datos para buscadores (hreflang, Open Graph, JSON-LD)
   /jugar/<id>/            el juego dentro de una barra delgada del sitio (logo y «Todos los juegos» para volver al inicio); acepta ?lang=xx y se lo pasa al juego
   /jugar/<id>/juego/      el juego tal como lo construyó la fábrica (salida/<id>/index.html), byte por byte: la barra vive afuera, en un marco, y no lo toca
-  /favicon.ico, /favicon.svg, /apple-touch-icon.png, /icon-*.png, /manifest.webmanifest   los íconos (marca/iconos/, que sale de marca/icono.svg)
+  /favicon.ico, /favicon.svg, /apple-touch-icon.png, /icon-*.png, /manifest.webmanifest   los íconos de la mascota (marca/iconos/, que sale de marca/icono*.svg)
   /<idioma>/privacidad/   política de privacidad corta y veraz para este sitio
   /404.html               imprescindible: sin él Cloudflare Pages responde con la portada ante cualquier dirección que no exista
   sitemap.xml, robots.txt, _headers, <clave>.txt (IndexNow), ads.txt (solo si hay editor de AdSense en sitio.json)
@@ -112,7 +112,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--foco);outline-offse
 .envoltura{max-width:960px;margin:0 auto}
 header.alto{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;padding:16px 0 8px}
 .marca{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:800;font-size:1.25rem;text-decoration:none;color:var(--marca);letter-spacing:.01em}
-.marca svg{display:block;flex:none;width:40px;height:36px}
+.marca svg{display:block;flex:none;width:66px;height:51px}
 .menu{display:flex;flex-wrap:wrap;gap:2px 6px}
 .menu a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;border-radius:10px;text-decoration:none;color:var(--fg);font-weight:700}
 .menu a:hover{background:var(--card)}
@@ -155,12 +155,12 @@ footer.pie p{margin:4px 0}
 .novedad p{margin:4px 0;max-width:44em}
 body.jugando{padding:0;height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;line-height:1.3}
 .barra{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:max(4px,env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) 4px max(14px,env(safe-area-inset-left,0px));background:var(--card);border-bottom:1px solid var(--line)}
-.barra .marca{min-height:40px;font-size:1.05rem}
-.barra .marca svg{width:32px;height:29px}
+.barra .marca{min-height:44px;font-size:1.05rem}
+.barra .marca svg{width:49px;height:38px}
 .barra .todos{white-space:nowrap;font-weight:700;font-size:.95rem;text-decoration:none;padding:10px 0}
 .cajajuego{flex:1;min-height:0;display:flex;padding:0 env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
 .cajajuego iframe{flex:1;width:100%;height:100%;border:0;display:block}
-@media (max-height:500px){.barra .marca{min-height:32px;font-size:.95rem}.barra .marca svg{width:26px;height:23px}.barra .todos{padding:6px 0}}
+@media (max-height:500px){.barra .marca{min-height:32px;font-size:.95rem}.barra .marca svg{width:36px;height:28px}.barra .todos{padding:6px 0}}
 @media (max-width:380px){.barra .marca{font-size:.95rem;gap:8px}.barra .todos{font-size:.85rem}}
 @media (max-width:480px){body{font-size:16px}.boton{display:block;text-align:center}.datos{grid-template-columns:1fr;gap:0}.datos dd{margin-bottom:8px}}
 """
@@ -172,7 +172,7 @@ def favicon():
     return marca.icono() + '\n'
 
 
-FONDO_CLARO, FONDO_OSCURO, COLOR_TEMA = '#fbf8f1', '#101912', '#15804f'     # los del sitio (CSS) y el verde de la casa
+FONDO_CLARO, FONDO_OSCURO, FONDO_ICONO = '#fbf8f1', '#101912', '#FFD95E'     # fondos del sitio (CSS) y amarillo del ícono (herramientas/mascota.py)
 # Lo mínimo que hoy piden todos los navegadores: .ico para Safari y los antiguos, SVG para los demás, PNG de 180 px para la pantalla de inicio de iOS y
 # el manifiesto para Android; el color de la barra del navegador sigue al tema claro u oscuro del visitante.
 ICONOS_CAB = ['<link rel="icon" href="/favicon.ico" sizes="32x32">', '<link rel="icon" href="/favicon.svg" type="image/svg+xml">',
@@ -184,7 +184,7 @@ ARCHIVOS_ICONO = ['favicon.ico', 'apple-touch-icon.png', 'icon-192.png', 'icon-5
 
 def manifiesto_web(s):
     return json.dumps({
-        'name': s.nombre, 'short_name': s.nombre, 'start_url': '/', 'display': 'browser', 'background_color': FONDO_CLARO, 'theme_color': COLOR_TEMA,
+        'name': s.nombre, 'short_name': s.nombre, 'start_url': '/', 'display': 'browser', 'background_color': FONDO_ICONO, 'theme_color': FONDO_CLARO,
         'icons': [{'src': '/icon-192.png', 'sizes': '192x192', 'type': 'image/png', 'purpose': 'any'},
                   {'src': '/icon-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'any'},
                   {'src': '/icon-maskable-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'}]},
@@ -192,9 +192,9 @@ def manifiesto_web(s):
 
 
 def _emblema(id_):
-    """La Gelatina para el logo de la cabecera: decorativa (el nombre va escrito al lado, no se lee dos veces)."""
+    """La mascota para el logo de la cabecera: decorativa (el nombre va escrito al lado, no se lee dos veces)."""
     import marca
-    return marca.emblema('verde', id_).replace(" role='img' aria-label='Taller Gelatina'", " aria-hidden='true' focusable='false'")
+    return marca.mascota(id_).replace(" role='img' aria-label='Taller Gelatina'", " aria-hidden='true' focusable='false'")
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -227,10 +227,10 @@ class Sitio:
         """{nombre: bytes} de los PNG y el .ico de marca/iconos/. Si no están o ya no corresponden al dibujo (marca/icono.svg), el sitio no se genera:
         un ícono viejo en producción es un error difícil de ver."""
         carpeta = self.raiz / 'marca' / 'iconos'
-        fuente = self.raiz / 'marca' / 'icono.svg'
+        fuentes = [self.raiz / 'marca' / 'icono.svg', self.raiz / 'marca' / 'icono-grande.svg']
         huella = carpeta / 'FUENTE.txt'
-        if not fuente.exists() or not huella.exists() or huella.read_text(encoding='utf-8').strip() != hashlib.sha256(fuente.read_bytes()).hexdigest():
-            raise ErrorSitio('los íconos de marca/iconos/ no corresponden a marca/icono.svg: corre «python3 herramientas/marca.py» y «node herramientas/iconos.js»')
+        if not all(f.exists() for f in fuentes) or not huella.exists() or huella.read_text(encoding='utf-8').strip() != hashlib.sha256(b''.join(f.read_bytes() for f in fuentes)).hexdigest():
+            raise ErrorSitio('los íconos de marca/iconos/ no corresponden a marca/icono.svg y marca/icono-grande.svg: corre «python3 herramientas/marca.py» y «node herramientas/iconos.js»')
         faltan = [n for n in ARCHIVOS_ICONO if not (carpeta / n).exists()]
         if faltan:
             raise ErrorSitio('faltan íconos en marca/iconos/: %s. Corre «node herramientas/iconos.js»' % ', '.join(faltan))
