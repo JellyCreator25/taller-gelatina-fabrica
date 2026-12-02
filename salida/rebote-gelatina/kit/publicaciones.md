@@ -28,7 +28,9 @@ Les comparto otro juego que armé: Rebote Gelatina. Es un puzzle de física que 
 
 ### Post corto (X, Threads, Bluesky, Mastodon, Telegram, Discord, Facebook)
 
-Hicimos un puzzle de física con una gelatina que rebota: trampolines, miel pegajosa y 12 niveles. Gratis, en el navegador: [ENLACE DEL JUEGO] ¿Cuántas estrellas sacas? Hecho con ayuda de IA (código, gráficos y texto).
+Un robot diseñó 12 niveles de gelatina rebotona y otro robot comprobó que todos tienen solución. A ti te toca lo difícil: apuntar. Rebote Gelatina, gratis:
+[ENLACE DEL JUEGO]
+Hecho con ayuda de IA (código, gráficos y texto).
 
 ### Post para comunidades que permitan compartir proyectos (sirve también para el tablero Release announcements de itch.io)
 
