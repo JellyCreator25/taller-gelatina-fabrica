@@ -259,7 +259,7 @@
   },
   "difusion": {
     "es": {
-      "post_corto": "Hicimos un puzzle de física con una gelatina que rebota: trampolines, miel pegajosa y 12 niveles. Gratis, en el navegador: {enlace} ¿Cuántas estrellas sacas? {ia}",
+      "post_corto": "Un robot diseñó 12 niveles de gelatina rebotona y otro robot comprobó que todos tienen solución. A ti te toca lo difícil: apuntar. Rebote Gelatina, gratis:\n{enlace}\n{ia}",
       "post_comunidad_titulo": "Hice un puzzle de física con una gelatina que rebota (gratis, en el navegador)",
       "post_comunidad": "Hola. Les comparto Rebote Gelatina, un puzzle de física para el navegador, sin descargas ni registro. Lanzas una gelatina como con una resortera y la haces llegar a la meta rebotando en gelatina firme, trampolines y miel que la deja pegada. Son 12 niveles con 5 tiros cada uno, y la física es exacta: el mismo tiro da siempre lo mismo.\n\nMe interesa saber: ¿en qué nivel se atoraron? ¿La vista previa del tiro ayuda lo justo o demasiado?\n\n{ia}\n\nJuego: {enlace}",
       "guion_video": [
