@@ -3,10 +3,6 @@ __pycache__/
 dist/
 *.pyc
 
-# Betas: prototipos que no se publican; sus medios y su informe de pruebas se regeneran (quitar estas líneas al promover una beta a juego)
-salida/arena-gelatina/medios/
-salida/arena-gelatina/informe-pruebas.txt
-
 # Laboratorio de betas: lo medido son tiempos reales de esta computadora (ruido); lo determinista sí se guarda
 metricas/laboratorio/*.medido.json
 metricas/laboratorio/*.previo.medido.json
