@@ -88,3 +88,7 @@ diga PENDIENTE), correr `todo` y pedir la aprobación de siempre con la huella.
 Necesita una **dirección a la que pueda llegar** (y, si no puede añadir `?bot=1`, la variable `window.__GGX_BOT__`). Publicar una beta en una dirección pública es
 publicar: lo decide Max con su aprobación y su huella, igual que cualquier otra cosa pública. Mientras tanto la fábrica corre estas mismas pruebas en su propio
 Chromium, sin red.
+
+## Bots con personalidad (cuando los corre el mundo sim)
+
+`mundo` (ver `motor/MUNDO.md`) también juega estas políticas, y entonces `ctx.perfil` trae además `habilidad`, `atencion`, `planificacion` y `punteria` (0 a 1; ver el mundo). Cada habitante alterna, en rachas, entre las tres políticas de la plantilla según su `habilidad`: la débil (`base`, habilidad 0), la humana (`humano`, 0.5) y la solucionadora (1). Por eso una plantilla con adaptador de bots debe tener esas **tres** políticas y la humana debe parecer una persona imprecisa (si es demasiado torpe o demasiado lista, todo el mundo se desplaza con ella). Los juegos por niveles exponen sus niveles como `escenas`: el habitante juega el siguiente cuando gana.

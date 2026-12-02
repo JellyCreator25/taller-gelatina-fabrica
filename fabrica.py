@@ -26,6 +26,7 @@ Uso:
   python3 fabrica.py metricas cloudflare [--dias N] [--opcional]   (importa las vistas de Cloudflare Web Analytics; --opcional: sin claves, se omite)
   python3 fabrica.py bots [ID|todos] [--partidas F] [--semilla N] [--politica P] [--sin-fallar]   (hace jugar a los juegos con bots y guarda metricas/bots/ID.json; no publica nada)
   python3 fabrica.py laboratorio [listar|perfiles|validar [ID|todos]|correr ID [--partidas F] [--semilla N] [--perfil a,b] [--prueba a,b] [--sin-fallar] [--sin-guardar]|comparar ID [--con RUTA]]   (el laboratorio de betas: contextos aislados, perfiles de persona, A/B y versiones comparables; metricas/laboratorio/ID.json; no publica nada; ver motor/LABORATORIO.md)
+  python3 fabrica.py mundo [crear [--semilla N] [--poblacion N]|vivir [N] [--paralelo P] [--juegos a,b]|informe|arquetipos|linaje ID|reiniciar --si]   (el mundo sim: bots con personalidad que viven, juegan tus juegos, se reproducen y dejan retroalimentación; mundo/estado.json y metricas/mundo/INFORME.md; no publica nada; ver motor/MUNDO.md)
   python3 fabrica.py rumbo [--detalle]        (qué construir después, según las métricas; con pocos datos explora; no construye ni publica nada)
   python3 fabrica.py huella ID [--solo canal,canal]       (la huella del plan de publicación, para aprobarlo)
   python3 fabrica.py publicar ID [--solo canal,canal]     (muestra el plan y las compuertas; no publica nada)
@@ -424,6 +425,86 @@ def laboratorio_cmd(args):
             sys.exit('[laboratorio] subcomandos: listar, perfiles, validar, correr, comparar')
     except laboratorio.ErrorLaboratorio as e:
         sys.exit('[laboratorio] %s' % e)
+
+
+def mundo_cmd(args):
+    """mundo [crear|vivir|informe|arquetipos|linaje|reiniciar]: el mundo sim (herramientas/mundo.py; contrato en motor/MUNDO.md). No publica nada ni toca ningún juego."""
+    sys.path.insert(0, str(RAIZ / 'herramientas'))
+    import mundo
+    sub = args[0] if args and not args[0].startswith('--') else 'estado'
+    resto = args[1:] if args and not args[0].startswith('--') else args
+    cfg = mundo.cargar_config(RAIZ)
+    solo = set(_opcion('--juegos').split(',')) if _opcion('--juegos') else None
+    try:
+        if sub == 'crear':
+            if mundo.ruta_estado(RAIZ).exists() and '--si' not in resto:
+                sys.exit('[mundo] ya existe un mundo (día %d). Para empezar de cero: «mundo reiniciar --si»; para seguir: «mundo vivir».' % mundo.cargar(RAIZ)['dia'])
+            e = mundo.crear(RAIZ, _opcion('--semilla'), _opcion('--poblacion'))
+            print('[mundo] mundo creado con %d habitantes (semilla %s):' % (len(e['agentes']), e['semilla']))
+            for a in e['agentes']:
+                print('  %-8s %s' % (a['nombre'], a['arquetipo']))
+        elif sub == 'vivir':
+            n = int(next((a for a in resto if a.isdigit()), '1'))
+            e = mundo.cargar(RAIZ) if mundo.ruta_estado(RAIZ).exists() else mundo.crear(RAIZ, _opcion('--semilla'), _opcion('--poblacion'))
+            juegos, ciegos = mundo.juegos_jugables(RAIZ, cfg, solo)
+            if not juegos:
+                sys.exit('[mundo] no hay juegos con adaptador de bots construidos en salida/ (corre «construir» primero)')
+            print('[mundo] juegos que el mundo ve: %s%s' % (', '.join(j['id'] for j in juegos), ('  ·  sin adaptador (no entran): ' + ', '.join(ciegos)) if ciegos else ''))
+            paralelo = int(_opcion('--paralelo', '2'))
+            for _ in range(n):
+                r = mundo.vivir_dia(RAIZ, e, cfg, juegos, paralelo=paralelo, avisar=print)
+                mundo.guardar(RAIZ, e)
+                print('[mundo] día %d: %d sesiones · %d vivos · %d nacidos · %d retirados · %d abandonos de juego · %d rabias%s' % (
+                    r['dia'], r['sesiones'], r['vivos'], r['nacidos'], r['retirados'], r['abandonos'], r['rabias'], ' · ERRORES DE PÁGINA: %s' % r['errores_de_pagina'] if r['errores_de_pagina'] else ''))
+            datos = mundo.informe(RAIZ, e, juegos, ciegos, cfg)
+            print('[mundo] informe en %s' % mundo.guardar_informe(RAIZ, datos).relative_to(RAIZ))
+        elif sub == 'informe':
+            e = mundo.cargar(RAIZ)
+            juegos, ciegos = mundo.juegos_jugables(RAIZ, cfg, solo)
+            datos = mundo.informe(RAIZ, e, juegos, ciegos, cfg)
+            print(mundo.texto(datos))
+            print('[mundo] guardado en %s' % mundo.guardar_informe(RAIZ, datos).relative_to(RAIZ))
+        elif sub == 'arquetipos':
+            e = mundo.cargar(RAIZ)
+            print('[mundo] %d celdas de personalidad con una élite (de %d posibles); arquetipos que viven hoy:' % (len(e['archivo']), 4 * 4 * 4 * 3))
+            for c in mundo.arquetipos_activos(e, 30):
+                print('  %-34s %2d vivos (%d en total)' % (c['arquetipo'], c['vivos'], c['agentes']))
+            print('élites del archivo (las que más información dieron por celda):')
+            for c, el in sorted(e['archivo'].items(), key=lambda kv: -kv[1]['utilidad'])[:12]:
+                print('  %s  %-8s %-30s utilidad %.2f (día %d)' % (c, el['nombre'], el['arquetipo'], el['utilidad'], el['dia']))
+        elif sub == 'linaje':
+            e = mundo.cargar(RAIZ)
+            objetivo = resto[0] if resto else None
+            por = {a['id']: a for a in e['agentes']}
+            por.update({a['nombre']: a for a in e['agentes']})
+            if objetivo not in por:
+                sys.exit('[mundo] uso: mundo linaje ID|NOMBRE')
+            def sube(a, nivel=0):
+                print('  ' * nivel + '%s (%s) · %s · gen. %d · nació el día %d%s' % (a['nombre'], a['id'], a['arquetipo'], a['generacion'], a['nacio'], '' if a['vive'] else ' · retirado el día %s' % a['retirado']))
+                for pid in a['padres']:
+                    if pid in por:
+                        sube(por[pid], nivel + 1)
+                    else:
+                        print('  ' * (nivel + 1) + '%s (élite del archivo)' % pid)
+            sube(por[objetivo])
+        elif sub == 'reiniciar':
+            if '--si' not in resto:
+                sys.exit('[mundo] borra al mundo entero (mundo/estado.json); confirma con «mundo reiniciar --si»')
+            ruta = mundo.ruta_estado(RAIZ)
+            if ruta.exists():
+                ruta.unlink()
+            print('[mundo] reiniciado: ya no hay mundo (crea otro con «mundo crear»)')
+        else:
+            if not mundo.ruta_estado(RAIZ).exists():
+                print('[mundo] todavía no hay mundo: «python3 fabrica.py mundo crear» (o «mundo vivir 5», que lo crea).')
+            else:
+                e = mundo.cargar(RAIZ)
+                vivos = [a for a in e['agentes'] if a['vive']]
+                print('[mundo] día %d · generación %d · %d vivos de %d · %d celdas de personalidad con una élite' % (e['dia'], e['generacion'], len(vivos), len(e['agentes']), len(e['archivo'])))
+                for d in e['diario'][-5:]:
+                    print('  día %-3d %3d sesiones · %2d vivos · +%d −%d' % (d['dia'], d['sesiones'], d['vivos'], d['nacidos'], d['retirados']))
+    except mundo.ErrorMundo as e:
+        sys.exit('[mundo] %s' % e)
 
 
 def _opcion(nombre, defecto=None):
@@ -1034,6 +1115,8 @@ if __name__ == '__main__':
         bots_cmd(sys.argv[2:])
     elif orden == 'laboratorio':
         laboratorio_cmd(sys.argv[2:])
+    elif orden == 'mundo':
+        mundo_cmd(sys.argv[2:])
     elif orden == 'ciclo':
         ciclo()
     elif orden == 'perfiles':

@@ -134,6 +134,19 @@ python3 fabrica.py laboratorio comparar ID [--con RUTA]
 - **Informe**: `metricas/laboratorio/ID.json` es determinista y se guarda en el repositorio; `ID.medido.json` (tiempos reales de esta computadora) es local y nunca decide una falla.
 - **Hoy**: `rebote-primer-minuto` y `arena-primer-minuto`, con una variante cada uno. Una beta puede usar el laboratorio sin publicarse: el laboratorio solo abre archivos locales y no envía nada a ninguna plataforma.
 
+## El mundo sim
+
+Una caja de arena donde **viven bots con personalidad**: cada día sim juegan de verdad los juegos con adaptador de bots, se encariñan o se aburren, abandonan y vuelven, **se reproducen** (cruce y mutación de personalidad) y así el mundo inventa arquetipos que nadie escribió (los rasgos son continuos: los arquetipos no tienen tope). Un archivo de élites por zonas de personalidad evita que se queden todos del mismo tipo. De todo sale una retroalimentación por juego (retención, abandono, reto, mecánicas que nadie usa, fricción, quién lo ama y quién lo odia) con las reglas y los números que la dispararon. El contrato completo, el modelo de disfrute y sus sesgos están en `motor/MUNDO.md`.
+
+```
+python3 fabrica.py mundo crear [--semilla N] [--poblacion N]
+python3 fabrica.py mundo vivir [N] [--paralelo P] [--juegos a,b]
+python3 fabrica.py mundo informe | arquetipos | linaje ID|NOMBRE | reiniciar --si
+```
+
+- **Qué da**: `metricas/mundo/INFORME.md` y `.json`, y `mundo/estado.json` (determinista: misma semilla, mismo mundo).
+- **Qué no da**: si a una persona le va a gustar. El disfrute es un modelo declarado (no ve ilustraciones, humor ni animaciones) y **no cambia el puntaje de `rumbo`**: señala dónde mirar. No publica nada ni toca ningún juego.
+
 ## Autonomía y el administrador del motor
 
 Objetivo secundario del motor (después de la calidad): que la fábrica necesite cada vez menos de Max sin cruzar sus límites.
