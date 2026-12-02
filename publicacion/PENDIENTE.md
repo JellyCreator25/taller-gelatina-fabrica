@@ -9,25 +9,26 @@ Lo escribe `python3 fabrica.py ciclo`. No contiene claves; las únicas fechas so
 ## compas-gelatina (v1.0.0)
 
 - Novedad: distinto
-- **Bloqueado:**
-  - ritmo: el último lanzamiento fue el 2026-11-17; la política pide al menos 14 días entre juegos nuevos
+- **Listo para aprobar** (1 acciones pendientes: sitio-propio).
+  Lee el plan con `python3 fabrica.py publicar compas-gelatina` y, si está bien: `python3 fabrica.py publicar compas-gelatina --ejecutar --aprobar 0ebe42bc76dc65bc`
 
 ## guerreros-gelatina (v1.4.0)
 
 - Novedad: distinto
 - **Listo para aprobar** (1 acciones pendientes: sitio-propio).
-  Lee el plan con `python3 fabrica.py publicar guerreros-gelatina` y, si está bien: `python3 fabrica.py publicar guerreros-gelatina --ejecutar --aprobar d90fd0679a3acc70`
+  Lee el plan con `python3 fabrica.py publicar guerreros-gelatina` y, si está bien: `python3 fabrica.py publicar guerreros-gelatina --ejecutar --aprobar 3d412abef3ca6139`
 
 ## rebote-gelatina (v1.0.0)
 
 - Novedad: distinto
-- **Fuera del sitio.** Para lanzarlo: agrégalo a `publicacion/sitio.json` → `juegos`, corre `python3 fabrica.py ciclo` y vuelve a leer este archivo.
+- **Listo para aprobar** (3 acciones pendientes: bluesky, indexnow, sitio-propio).
+  Lee el plan con `python3 fabrica.py publicar rebote-gelatina` y, si está bien: `python3 fabrica.py publicar rebote-gelatina --ejecutar --aprobar cd597a1fa73a9cc3`
 
 ## torre-gelatina (v1.1.0)
 
 - Novedad: distinto — Riesgo «alto» de ser visto como clon de un juego de fuera (Stack): no se envía a portales.
 - **Bloqueado:**
-  - ritmo: el último lanzamiento fue el 2026-11-17; la política pide al menos 14 días entre juegos nuevos
+  - ritmo: el último lanzamiento fue el 2026-12-01; la política pide al menos 14 días entre juegos nuevos
 
 ## Qué construir después
 
@@ -59,7 +60,7 @@ Recomendar no es lanzar: un juego nuevo sigue sujeto a la revisión de novedad, 
 
 ## Motor: calidad y qué sigue
 
-Techo del motor hoy: nivel 5 de 5. Mejor juego publicado: nivel 2. Pruebas del motor: al día.
+Techo del motor hoy: nivel 5 de 5. Mejor juego publicado: nivel 5. Pruebas del motor: al día.
 
 Niveles: 1 Base · 2 Con sonido · 3 Con jugo y accesible · 4 Con música · 5 Con marca
 
@@ -69,7 +70,8 @@ Niveles: 1 Base · 2 Con sonido · 3 Con jugo y accesible · 4 Con música · 5 
 - torre-gelatina: nivel 2 (Con sonido) — falta: Módulo «accesible»: menos movimiento, alto contraste y anuncios para lector de pantalla (declarado en «motor» y llamado por el código del juego).
 
 Lo que sigue para el motor:
-1. Actualizar «guerreros-gelatina» del nivel 2 al 5 — Una versión nueva con lo que le falta (accesible, efectos, musica, marca) mejora el juego y da una novedad que anunciar.
+1. Abrir el nivel 6: construir «retos» — El mejor juego publicado ya está en el techo (5); el siguiente no tendría cómo mejorar. Da una razón para volver mañana y un resultado que se puede publicar sin cuenta ni servidor (GGX.rng ya existe).
+2. Actualizar «guerreros-gelatina» del nivel 2 al 5 — Una versión nueva con lo que le falta (accesible, efectos, musica, marca) mejora el juego y da una novedad que anunciar.
 
 ## Monetización: qué falta para cobrar
 
@@ -109,9 +111,11 @@ Hoy no se muestra ningún anuncio ni se cobra nada: todas las rutas están apaga
 
 ## Autonomía: cuánto corre la fábrica sin Max
 
-- **Contenido aprobado por salir:** hasta el 2027-01-06 (37 días). Cuando se acabe, el calendario se detiene hasta que Max apruebe un lote nuevo.
+- **Contenido aprobado por salir:** hasta el 2027-01-07 (36 días). Cuando se acabe, el calendario se detiene hasta que Max apruebe un lote nuevo.
 - La reserva perenne aprobada tiene 24 publicación(es); ya cuentan en los días de arriba.
-- Espera su aprobación el plan de «guerreros-gelatina» (huella d90fd0679a3acc70).
+- Espera su aprobación el plan de «compas-gelatina» (huella 0ebe42bc76dc65bc).
+- Espera su aprobación el plan de «guerreros-gelatina» (huella 3d412abef3ca6139).
+- Espera su aprobación el plan de «rebote-gelatina» (huella cd597a1fa73a9cc3).
 - Pasos del ciclo que corren sin Max: 20 de 26 (77 %).
 - Toques de Max por mes (estimado del inventario, no medido): 3.8; de ellos evitables: 2. Con todas las reglas (las autorizadas y las propuestas) bajarían a 2.05; si solo se construye lo automatizable, a 3.8.
 - «f-metricas-cloudflare» no corre solo todavía: falta «u-token-analitica».

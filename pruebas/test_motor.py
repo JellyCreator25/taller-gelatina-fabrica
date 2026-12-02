@@ -31,6 +31,8 @@ class Proyecto(unittest.TestCase):
         for carpeta in ('motor', 'juegos', 'plantillas', 'herramientas', 'catalogo'):
             shutil.copytree(RAIZ / carpeta, self.tmp / carpeta, ignore=shutil.ignore_patterns('__pycache__'))
         shutil.copy(RAIZ / 'fabrica.py', self.tmp / 'fabrica.py')
+        # El piso real sube con cada lanzamiento (`ciclo` lo escribe desde el libro); estas pruebas parten de uno fijo para no depender de qué salió ya.
+        self.escribir('motor/piso.json', {'heredados': ['guerreros-gelatina', 'torre-gelatina'], 'niveles': {'guerreros-gelatina': 2}})
 
     def usar(self, *modulos):
         """El código de la plantilla (en la copia) llama a los módulos: la escalera solo cuenta lo que se usa, no lo que se declara."""

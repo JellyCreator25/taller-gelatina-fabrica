@@ -283,7 +283,12 @@ def compuertas(ctx, plan, plan_problemas, ahora):
         if not (en_plan or antes):
             p.append('los textos de redes enlazan al sitio propio, pero este juego todavía no está publicado ahí: activa «sitio-propio» en politica.json')
     if ctx.tipo == 'lanzamiento':
-        dias = (ctx.politica.get('ritmo') or {}).get('min_dias_entre_lanzamientos', 0)
+        ritmo = ctx.politica.get('ritmo') or {}
+        dias = ritmo.get('min_dias_entre_lanzamientos', 0)
+        # Excepción del dueño: solo para los juegos que nombra (y con su origen anotado); para cualquier otro la pausa sigue igual.
+        excepcion = ritmo.get('excepcion') or {}
+        if str(excepcion.get('origen', '')).strip() and ctx.id in (excepcion.get('juegos') or []):
+            dias = 0
         otros = [e for e in ctx.libro.entradas() if e.get('lanzamiento') and e.get('resultado') == 'ok' and e.get('juego') != ctx.id and e.get('tipo') == 'desplegar']
         if dias and otros:
             ult = max(_hora(e['ts']) for e in otros)

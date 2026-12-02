@@ -450,6 +450,24 @@ class PruebasCompuertas(Base):
         self.p.reloj.avanzar(days=15)
         self.assertEqual(nucleo.compuertas(ctx, plan, problemas, self.p.reloj()), [])
 
+    def test_la_excepcion_de_ritmo_solo_vale_para_los_juegos_que_nombra_y_con_su_origen(self):
+        self.p.editar('publicacion/sitio.json', lambda d: d['juegos'].append('torre-gelatina'))
+        informe, ok = self.p.ejecutar()
+        self.assertTrue(ok, informe)
+        self.p.regenerar_sitio()
+
+        def razones():
+            ctx, plan, problemas = self.p.plan('torre-gelatina', solo={'sitio-propio'})
+            self.assertEqual(problemas, [])
+            return nucleo.compuertas(ctx, plan, problemas, self.p.reloj())
+        self.assertTrue(any('ritmo' in x for x in razones()))
+        self.p.politica(lambda d: d['ritmo'].update(excepcion={'juegos': ['otro-juego'], 'origen': 'Max, prueba'}))
+        self.assertTrue(any('ritmo' in x for x in razones()), 'una excepción para otro juego no debe abrir la pausa de este')
+        self.p.politica(lambda d: d['ritmo'].update(excepcion={'juegos': ['torre-gelatina'], 'origen': ''}))
+        self.assertTrue(any('ritmo' in x for x in razones()), 'una excepción sin origen anotado no vale')
+        self.p.politica(lambda d: d['ritmo'].update(excepcion={'juegos': ['torre-gelatina'], 'origen': 'Max, prueba'}))
+        self.assertEqual(razones(), [])
+
     def test_ejecutar_se_niega_si_hay_razones(self):
         self.p.editar('publicacion/sitio.json', lambda d: d.update(contacto=''))
         self.p.regenerar_sitio()
@@ -1162,10 +1180,12 @@ class PruebasCabeceraIconosYMarco(Base):
             for linea in gen.ICONOS_CAB:
                 self.assertIn(linea, html, rel)
         self.assertIn('<link rel="icon" href="/favicon.ico" sizes="32x32">', gen.ICONOS_CAB, 'Safari no usa SVG en la pestaña: necesita el .ico')
+        self.assertIn('<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">', gen.ICONOS_CAB, 'y un PNG de 32 px, lo más seguro en la pestaña de Safari')
+        self.assertIn('<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">', gen.ICONOS_CAB)
 
     def test_los_iconos_declarados_existen_son_los_de_marca_y_el_manifiesto_es_valido(self):
         dist = self.p.raiz / 'dist' / 'sitio'
-        for ruta in ('favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'manifest.webmanifest'):
+        for ruta in ('favicon.ico', 'favicon-16.png', 'favicon-32.png', 'favicon.svg', 'apple-touch-icon.png', 'manifest.webmanifest'):
             self.assertTrue((dist / ruta).is_file(), ruta)
         for nombre in gen.ARCHIVOS_ICONO:
             self.assertEqual((dist / nombre).read_bytes(), (self.p.raiz / 'marca' / 'iconos' / nombre).read_bytes(), nombre)
@@ -1176,6 +1196,7 @@ class PruebasCabeceraIconosYMarco(Base):
             lado = int(icono['sizes'].split('x')[0])
             self.assertEqual(gen.dimensiones(dist / icono['src'].lstrip('/')), (lado, lado), icono['src'])
         self.assertEqual(gen.dimensiones(dist / 'apple-touch-icon.png'), (180, 180))
+        self.assertEqual((gen.dimensiones(dist / 'favicon-16.png'), gen.dimensiones(dist / 'favicon-32.png')), ((16, 16), (32, 32)))
 
     def test_las_paginas_tienen_logo_con_nombre_que_enlaza_al_inicio_y_menu_corto(self):
         for l in self.IDIOMAS:
@@ -1206,7 +1227,10 @@ class PruebasCabeceraIconosYMarco(Base):
         self.assertEqual(crudo, (self.p.raiz / 'salida' / JUEGO / 'index.html').read_bytes(), 'el juego sale byte por byte como lo construyó la fábrica')
         marco = self.leer('jugar/%s/index.html' % JUEGO)
         self.assertIn('<header class="barra"><a class="marca" id="marca" href="/es/"><svg', marco)
-        self.assertIn('id="todos" href="/es/">\u2190 Todos los juegos</a>', marco)
+        self.assertIn('id="todos" href="/es/" title="Todos los juegos" aria-label="Cerrar el juego y volver a todos los juegos">', marco)
+        self.assertIn('<span id="cerrar">Cerrar</span></a></header>', marco, 'el botón de salida dice Cerrar y se ve como botón (✕), no solo como un enlace discreto')
+        self.assertIn('"cerrar": "Close"', marco)
+        self.assertIn('"cerrar": "关闭"', marco)
         self.assertIn('<meta name="robots" content="noindex">', marco)
         for l in self.IDIOMAS:
             self.assertIn('"inicio": "/%s/"' % l, marco, 'la barra sabe volver al inicio en cada idioma')

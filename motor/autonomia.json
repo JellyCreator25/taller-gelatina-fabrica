@@ -63,6 +63,24 @@
       "origen": "Max eligió «Reserva perenne» al preguntarle qué reglas autorizaba (18 de noviembre de 2026, en el chat)"
     },
     {
+      "id": "romper-pausa-primer-lote",
+      "fecha": "2026-12-01",
+      "texto": "Por esta vez, sacar varios juegos seguidos sin esperar la pausa de 14 días ni los datos del anterior, y subirlos al nivel de los demás sobre la marcha. Vale solo para los juegos nombrados en publicacion/politica.json → ritmo.excepcion; cada uno sigue necesitando su huella aprobada.",
+      "origen": "Max en el chat, 1 de diciembre de 2026: «por esta vez rompamos la regla, publiquemos los juegos y sobre la marcha ve poniéndolos a la calidad y estándar de los otros»"
+    },
+    {
+      "id": "variedad-como-regla",
+      "fecha": "2026-12-01",
+      "texto": "El motor busca siempre incursionar en estilos de juego, animaciones y dinámicas distintos; la línea de juguetes web tipo neal.fun es una más, no la única.",
+      "origen": "Max en el chat, 1 de diciembre de 2026: «quiero un poco de todo y que el motor siempre esté tratando de incursionar en estilos de juego diferentes, animaciones diferentes, dinámicas diferentes, etc.»"
+    },
+    {
+      "id": "submotor-por-juego",
+      "fecha": "2026-12-01",
+      "texto": "Otra área del motor da a cada juego un submotor que vigila de forma activa qué mejorar de ese juego con el paso del tiempo.",
+      "origen": "Max en el chat, 1 de diciembre de 2026: «quiero que otra área del motor se encargue de que cada juego tenga un submotor viendo de manera activa qué mejorar de cada juego con el paso del tiempo»"
+    },
+    {
       "id": "autorizo-construir-siguiente",
       "propuesta": "construir-el-siguiente-recomendado",
       "fecha": "2026-11-18",

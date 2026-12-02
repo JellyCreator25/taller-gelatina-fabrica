@@ -4,9 +4,9 @@ Qué escribe (en dist/sitio/, listo para Cloudflare Pages) y por qué:
   /                       elige idioma (con JavaScript va solo al del navegador; sin JavaScript se ven los tres enlaces)
   /<idioma>/              portada del sitio con los juegos de sitio.json → juegos
   /<idioma>/juegos/<id>/  página de cada juego: descripción, controles, capturas, enlace «Jugar», datos para buscadores (hreflang, Open Graph, JSON-LD)
-  /jugar/<id>/            el juego dentro de una barra delgada del sitio (logo y «Todos los juegos» para volver al inicio); acepta ?lang=xx y se lo pasa al juego
+  /jugar/<id>/            el juego dentro de una barra delgada del sitio (logo y botón ✕ Cerrar para volver al inicio); acepta ?lang=xx y se lo pasa al juego
   /jugar/<id>/juego/      el juego tal como lo construyó la fábrica (salida/<id>/index.html), byte por byte: la barra vive afuera, en un marco, y no lo toca
-  /favicon.ico, /favicon.svg, /apple-touch-icon.png, /icon-*.png, /manifest.webmanifest   los íconos de la mascota (marca/iconos/, que sale de marca/icono*.svg)
+  /favicon.ico, /favicon-16.png, /favicon-32.png, /favicon.svg, /apple-touch-icon.png, /icon-*.png, /manifest.webmanifest   los íconos de la mascota (marca/iconos/, que sale de marca/icono*.svg)
   /<idioma>/privacidad/   política de privacidad corta y veraz para este sitio
   /404.html               imprescindible: sin él Cloudflare Pages responde con la portada ante cualquier dirección que no exista
   sitemap.xml, robots.txt, _headers, <clave>.txt (IndexNow), ads.txt (solo si hay editor de AdSense en sitio.json)
@@ -157,10 +157,12 @@ body.jugando{padding:0;height:100vh;height:100dvh;display:flex;flex-direction:co
 .barra{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:max(4px,env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) 4px max(14px,env(safe-area-inset-left,0px));background:var(--card);border-bottom:1px solid var(--line)}
 .barra .marca{min-height:44px;font-size:1.05rem}
 .barra .marca svg{width:49px;height:38px}
-.barra .todos{white-space:nowrap;font-weight:700;font-size:.95rem;text-decoration:none;padding:10px 0}
+.barra .todos{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;font-weight:800;font-size:.95rem;text-decoration:none;min-height:40px;padding:0 16px 0 12px;border:2px solid currentColor;border-radius:999px}
+.barra .todos svg{width:16px;height:16px;flex:none}
+.barra .todos:hover{background:var(--line)}
 .cajajuego{flex:1;min-height:0;display:flex;padding:0 env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
 .cajajuego iframe{flex:1;width:100%;height:100%;border:0;display:block}
-@media (max-height:500px){.barra .marca{min-height:32px;font-size:.95rem}.barra .marca svg{width:36px;height:28px}.barra .todos{padding:6px 0}}
+@media (max-height:500px){.barra .marca{min-height:32px;font-size:.95rem}.barra .marca svg{width:36px;height:28px}.barra .todos{min-height:32px;padding:0 12px 0 9px}}
 @media (max-width:380px){.barra .marca{font-size:.95rem;gap:8px}.barra .todos{font-size:.85rem}}
 @media (max-width:480px){body{font-size:16px}.boton{display:block;text-align:center}.datos{grid-template-columns:1fr;gap:0}.datos dd{margin-bottom:8px}}
 """
@@ -173,13 +175,14 @@ def favicon():
 
 
 FONDO_CLARO, FONDO_OSCURO, FONDO_ICONO = '#fbf8f1', '#101912', '#FFD95E'     # fondos del sitio (CSS) y amarillo del ícono (herramientas/mascota.py)
-# Lo mínimo que hoy piden todos los navegadores: .ico para Safari y los antiguos, SVG para los demás, PNG de 180 px para la pantalla de inicio de iOS y
+# Lo mínimo que hoy piden todos los navegadores: PNG de 16 y 32 px (lo más seguro en la pestaña de Safari) y .ico para los antiguos, SVG para los demás, PNG de 180 px para la pantalla de inicio de iOS y
 # el manifiesto para Android; el color de la barra del navegador sigue al tema claro u oscuro del visitante.
-ICONOS_CAB = ['<link rel="icon" href="/favicon.ico" sizes="32x32">', '<link rel="icon" href="/favicon.svg" type="image/svg+xml">',
+ICONOS_CAB = ['<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">', '<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">',
+              '<link rel="icon" href="/favicon.ico" sizes="32x32">', '<link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">',
               '<link rel="apple-touch-icon" href="/apple-touch-icon.png">', '<link rel="manifest" href="/manifest.webmanifest">',
               '<meta name="theme-color" content="%s" media="(prefers-color-scheme: light)">' % FONDO_CLARO,
               '<meta name="theme-color" content="%s" media="(prefers-color-scheme: dark)">' % FONDO_OSCURO]
-ARCHIVOS_ICONO = ['favicon.ico', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png']
+ARCHIVOS_ICONO = ['favicon-16.png', 'favicon-32.png', 'favicon.ico', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png']
 
 
 def manifiesto_web(s):
@@ -558,8 +561,8 @@ function elegir(){
   for(var i=0;i<p.length;i++){var c=String(p[i]||'').slice(0,2).toLowerCase();if(langs.indexOf(c)>=0)return c}
   return langs.indexOf('en')>=0?'en':ini;
 }
-var m=document.getElementById('marca'),t=document.getElementById('todos'),f=document.createElement('iframe');
-function poner(l){var d=D[l];document.documentElement.lang=d.tag;document.title=d.doc;m.href=t.href=d.inicio;t.textContent='\\u2190 '+d.todos;f.title=d.titulo}
+var m=document.getElementById('marca'),t=document.getElementById('todos'),x=document.getElementById('cerrar'),f=document.createElement('iframe');
+function poner(l){var d=D[l];document.documentElement.lang=d.tag;document.title=d.doc;m.href=t.href=d.inicio;x.textContent=d.cerrar;t.title=d.todos;t.setAttribute('aria-label',d.volver);f.title=d.titulo}
 lang=elegir();poner(lang);
 f.setAttribute('allow','autoplay; fullscreen');f.setAttribute('allowfullscreen','');
 f.addEventListener('load',function(){try{f.contentWindow.focus()}catch(e){}});
@@ -573,16 +576,16 @@ def pagina_jugar(s, j):
     """/jugar/<id>/: el juego en un marco bajo una barra del sitio con el logo y «Todos los juegos». Así el juego sigue siendo exactamente el que construyó la fábrica
     (/jugar/<id>/juego/) y el jugador siempre tiene a un toque el camino de vuelta. El idioma sale de ?lang, del que eligió dentro del juego o del navegador, igual que el juego."""
     jid, spec = j['id'], j['spec']
-    datos = {l: {'tag': etiqueta(l), 'inicio': s.ruta_inicio(l), 'todos': s.textos[l]['todos'], 'titulo': spec['ficha'][l]['titulo'],
+    datos = {l: {'tag': etiqueta(l), 'inicio': s.ruta_inicio(l), 'todos': s.textos[l]['todos'], 'cerrar': s.textos[l]['cerrar'], 'volver': s.textos[l]['cerrar_volver'], 'titulo': spec['ficha'][l]['titulo'],
                  'doc': '%s — %s' % (spec['ficha'][l]['titulo'], s.nombre)} for l in s.idiomas}
     l0 = s.cfg['idioma_inicial']
     d0 = datos[l0]
     guion = JS_JUGAR % (json.dumps(datos, ensure_ascii=False, sort_keys=True).replace('</', '<\\/'), json.dumps(jid), json.dumps(l0))
     return ('<!doctype html>\n<html lang="%s">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">\n'
             '<title>%s</title>\n<meta name="robots" content="noindex">\n%s\n<link rel="stylesheet" href="/sitio.css">\n</head>\n<body class="jugando">\n'
-            '<header class="barra"><a class="marca" id="marca" href="%s">%s<span>%s</span></a><a class="todos" id="todos" href="%s">\u2190 %s</a></header>\n'
+            '<header class="barra"><a class="marca" id="marca" href="%s">%s<span>%s</span></a><a class="todos" id="todos" href="%s" title="%s" aria-label="%s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></svg><span id="cerrar">%s</span></a></header>\n'
             '<div class="cajajuego" id="caja"><noscript><iframe src="/jugar/%s/juego/" title="%s"></iframe></noscript></div>\n<script>%s</script>\n</body>\n</html>\n'
-            % (d0['tag'], _e(d0['doc']), '\n'.join(ICONOS_CAB), d0['inicio'], _emblema('b'), _e(s.nombre), d0['inicio'], _e(d0['todos']), jid, _e(d0['titulo']), guion))
+            % (d0['tag'], _e(d0['doc']), '\n'.join(ICONOS_CAB), d0['inicio'], _emblema('b'), _e(s.nombre), d0['inicio'], _e(d0['todos']), _e(d0['volver']), _e(d0['cerrar']), jid, _e(d0['titulo']), guion))
 
 
 # ---------------------------------------------------------------------------------------------------------------------

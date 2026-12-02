@@ -5,6 +5,7 @@
   "torre-gelatina"
  ],
  "niveles": {
+  "compas-gelatina": 5,
   "guerreros-gelatina": 2
  }
 }

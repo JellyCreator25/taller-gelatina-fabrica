@@ -11,6 +11,11 @@
   "avisar_parches": false,
   "ritmo": {
     "min_dias_entre_lanzamientos": 14,
+    "excepcion": {
+      "nota": "Excepción única que autorizó Max: estos juegos pueden salir sin esperar la pausa de arriba. Para cualquier otro juego la pausa sigue igual. Se quita cuando salgan.",
+      "origen": "Max, chat del 1 de diciembre de 2026: «por esta vez rompamos la regla, publiquemos los juegos»",
+      "juegos": ["rebote-gelatina"]
+    },
     "canales": {
       "bluesky": {"max_por_dia": 2, "min_horas_entre": 6},
       "mastodon": {"max_por_dia": 2, "min_horas_entre": 6},
