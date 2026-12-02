@@ -1,0 +1,13 @@
+{
+  "juego": "rebote-gelatina",
+  "nota": "Pedidos y opiniones del dueño sobre este juego, con sus palabras y la fecha. Los lee el submotor del juego (mejoras) junto con lo que mide solo; un pedido sigue abierto hasta que una versión publicada lo cumple.",
+  "pedidos": [
+    {
+      "id": "mas-niveles-y-mas-variados",
+      "fecha": "2026-12-01",
+      "estado": "abierto",
+      "dueno": "Max, en el chat: «El único nivel que es diferente y que no se siente igual que el primero de Rebote es el 12, de ahí en fuera todos los demás se sienten de lo mismo, son muy pocos niveles; agrega mínimo unos 50 niveles más».",
+      "pedido": "Agregar al menos 50 niveles nuevos. Los niveles 1 a 11 se sienten como el primero: hacen falta elementos y dinámicas nuevas, no solo cambiar posiciones. Cada nivel debe tener solución comprobada y la dificultad debe subir."
+    }
+  ]
+}

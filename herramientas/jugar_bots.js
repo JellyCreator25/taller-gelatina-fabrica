@@ -1,6 +1,6 @@
 // Pruebas con bots de un juego, en un Chromium real: el juego se abre con ?bot=1 y cada política juega episodios enteros DENTRO de la página, con tiempo simulado.
 // Uso: node herramientas/jugar_bots.js <index.html> <plantillas/NOMBRE/bots.js> <config.json>
-//   config.json: {"semilla_base": 1000, "factor": 1, "politicas": ["aleatorio", …] | null}
+//   config.json: {"semilla_base": 1000, "factor": 1, "minimo": 300, "politicas": ["aleatorio", …] | null}
 // Imprime una sola línea JSON: {config, info, episodios: […], deterministas: […], errores_de_pagina: […]}. La lee herramientas/bots.py.
 const { chromium } = require('playwright');
 const path = require('path');
@@ -17,11 +17,13 @@ const limpiar = (x) => { const y = Object.assign({}, x); delete y.ms_reales; ret
   const browser = await chromium.launch();
   const escenas = def.escenas && def.escenas.length ? def.escenas : [{ nombre: 'unica', opciones: {} }];
   const salida = { config: { descripcion: def.descripcion || '', base: def.base || null, solucionador: def.solucionador || null, humano: def.humano || null,
-    escenas: escenas.map((e) => e.nombre), partidas: def.partidas || {}, semilla_base: cfg.semilla_base, factor: cfg.factor || 1 },
+    escenas: escenas.map((e) => e.nombre), partidas: def.partidas || {}, semilla_base: cfg.semilla_base, factor: cfg.factor || 1, minimo: cfg.minimo || 0 },
     info: null, episodios: [], deterministas: [], errores_de_pagina: [] };
   for (const nombre of Object.keys(def.politicas)) {
     if (cfg.politicas && !cfg.politicas.includes(nombre)) continue;
-    const n = Math.max(1, Math.round(((def.partidas && def.partidas[nombre]) || 10) * (cfg.factor || 1)));
+    let n = Math.max(1, Math.round(((def.partidas && def.partidas[nombre]) || 10) * (cfg.factor || 1)));
+    // Escala mínima (la pide el dueño): cada política que no sea la solucionadora juega cientos de partidas en total (y al menos 20 por escena).
+    if (cfg.minimo > 0 && nombre !== def.solucionador) n = Math.max(n, Math.ceil(cfg.minimo / escenas.length), 20);
     const ctx = await browser.newContext({ viewport: { width: 800, height: 600 }, locale: 'es-MX' });
     const page = await ctx.newPage();
     page.on('pageerror', (e) => salida.errores_de_pagina.push('pageerror: ' + e.message));

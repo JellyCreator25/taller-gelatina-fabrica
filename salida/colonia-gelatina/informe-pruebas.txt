@@ -1,0 +1,38 @@
+Informe de pruebas · colonia-gelatina v0.1.0
+
+— escritorio 1280×800
+ok     · el motor común (GGX) está cargado
+ok     · tipografías incrustadas: 3 en uso, 0 con error
+ok     · sin desplazamiento horizontal al abrir (0 px de más)
+  batir: botón, espacio y toque → 3 de jalea
+  compras: botón y tecla 1 → 2 cucharones, jalea 6.2
+  decreto 1 → «A» (batida ×5.0)
+  guardado → la partida vuelve al recargar (1 decreto, 9/0/0/0 edificios)
+  coronación → «Reinado Equilibrista» a los 687.8 s de juego, decretos abab
+  reiniciar → pide confirmar y luego borra
+ok     · escenario completo {"segundos":0}
+ok     · sin desplazamiento horizontal al terminar (0 px de más)
+ok     · sin errores de consola ni de página
+ok     · sin conexiones externas
+— celular 390×844
+ok     · el motor común (GGX) está cargado
+ok     · tipografías incrustadas: 3 en uso, 0 con error
+ok     · sin desplazamiento horizontal al abrir (0 px de más)
+  batir: botón, espacio y toque → 3 de jalea
+  compras: botón y tecla 1 → 2 cucharones, jalea 6.2
+  decreto 1 → «A» (batida ×5.0)
+  guardado → la partida vuelve al recargar (1 decreto, 9/0/0/0 edificios)
+  coronación → «Reinado Equilibrista» a los 695.9 s de juego, decretos abab
+  reiniciar → pide confirmar y luego borra
+ok     · escenario completo {"segundos":0}
+ok     · sin desplazamiento horizontal al terminar (0 px de más)
+ok     · sin errores de consola ni de página
+ok     · sin conexiones externas
+— portada
+ok     · portada.png generada (1260×1000)
+— clip principal 960×600
+ok     · clip.mp4 generado (13.7 s, 254 KB) y clip.gif (599 KB)
+— clip vertical (Shorts, Reels, TikTok)
+ok     · clip-vertical.mp4 generado (12.8 s, 269 KB)
+
+Todo en orden

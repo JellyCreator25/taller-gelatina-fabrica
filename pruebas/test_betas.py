@@ -133,6 +133,65 @@ class Resumen(unittest.TestCase):
         self.assertIsNone(bots.resumen_corto(None))
 
 
+class CompuertaDeBots(unittest.TestCase):
+    """Todo juego nuevo debe pasar por la máquina de bots, a escala (cientos de partidas por política) y sin fallas: lo pidió el dueño."""
+
+    def setUp(self):
+        import hashlib
+        self.hashlib = hashlib
+        self.tmp = pathlib.Path(tempfile.mkdtemp(prefix='ggx-compuerta-bots-'))
+        self.addCleanup(shutil.rmtree, self.tmp, True)
+        (self.tmp / 'plantillas' / 'p').mkdir(parents=True)
+        (self.tmp / 'plantillas' / 'p' / 'bots.js').write_text('module.exports = {};', encoding='utf-8')
+        (self.tmp / 'salida' / 'j').mkdir(parents=True)
+        (self.tmp / 'salida' / 'j' / 'index.html').write_text('<html>j</html>', encoding='utf-8')
+        self.spec = {'id': 'j', 'plantilla': 'p'}
+
+    def guardar(self, n=300, fallas=False, huella=None):
+        eps = partidas('n1', 'aleatorio', 30, n) + partidas('n1', 'oraculo', 1, 1) + partidas('n1', 'novato', n // 2, n) if not fallas else partidas('n1', 'aleatorio', 0, n) + partidas('n1', 'oraculo', 0, 1) + partidas('n1', 'novato', 0, n)
+        h = huella or self.hashlib.sha256(b'<html>j</html>').hexdigest()
+        bots.guardar(self.tmp, bots.informe('j', '1.0.0', h, resultado(eps)))
+
+    def test_pasa_con_resultado_vigente_a_escala_y_sin_fallas(self):
+        self.guardar()
+        self.assertEqual(bots.compuerta(self.tmp, self.spec), [])
+
+    def test_sin_plantilla_con_bots_no_pasa(self):
+        r = bots.compuerta(self.tmp, {'id': 'j', 'plantilla': 'otra'})
+        self.assertTrue(len(r) == 1 and 'bots.js' in r[0], r)
+
+    def test_si_nunca_corrio_no_pasa(self):
+        r = bots.compuerta(self.tmp, self.spec)
+        self.assertTrue(len(r) == 1 and 'nunca pasó' in r[0], r)
+
+    def test_con_pocas_partidas_no_pasa_aunque_todo_salga_bien(self):
+        self.guardar(n=12)
+        r = bots.compuerta(self.tmp, self.spec)
+        self.assertTrue(any('jugó solo 12 partidas' in x and '300' in x for x in r), r)
+
+    def test_si_el_juego_cambio_despues_de_correr_los_bots_no_pasa(self):
+        self.guardar(huella='0' * 64)
+        self.assertTrue(any('otra versión' in x for x in bots.compuerta(self.tmp, self.spec)))
+
+    def test_con_fallas_no_pasa(self):
+        self.guardar(fallas=True)
+        self.assertTrue(any('falla' in x for x in bots.compuerta(self.tmp, self.spec)))
+
+    def test_con_muchas_escenas_pide_al_menos_veinte_por_escena(self):
+        eps = []
+        for k in range(12):
+            e = 'n%d' % k
+            eps += partidas(e, 'aleatorio', 1, 25) + partidas(e, 'oraculo', 1, 1) + partidas(e, 'novato', 12, 25)
+        bots.guardar(self.tmp, bots.informe('j', '1.0.0', self.hashlib.sha256(b'<html>j</html>').hexdigest(), resultado(eps)))
+        self.assertEqual(bots.compuerta(self.tmp, self.spec), [])                       # 12 × 25 = 300 en total
+        eps = []
+        for k in range(12):
+            e = 'n%d' % k
+            eps += partidas(e, 'aleatorio', 1, 10) + partidas(e, 'oraculo', 1, 1) + partidas(e, 'novato', 5, 10)
+        bots.guardar(self.tmp, bots.informe('j', '1.0.0', self.hashlib.sha256(b'<html>j</html>').hexdigest(), resultado(eps)))
+        self.assertTrue(bots.compuerta(self.tmp, self.spec))
+
+
 class Betas(unittest.TestCase):
     def setUp(self):
         self.tmp = pathlib.Path(tempfile.mkdtemp(prefix='ggx-betas-'))
@@ -146,10 +205,17 @@ class Betas(unittest.TestCase):
                 if f.name in ('plantilla.json', 'bots.js'):
                     shutil.copy(f, self.tmp / 'plantillas' / p.name / f.name)
 
+    def arena_beta(self):
+        """Arena se promovió a juego el 1 de diciembre de 2026 (salida en crudo); estas pruebas necesitan una beta, así que la vuelven a marcar en la copia."""
+        ruta = self.tmp / 'juegos' / 'arena-gelatina' / 'juego.json'
+        s = json.loads(ruta.read_text(encoding='utf-8'))
+        s['estado'] = 'beta'
+        ruta.write_text(json.dumps(s, ensure_ascii=False), encoding='utf-8')
+
     def test_las_betas_de_hoy_estan_declaradas_y_completas(self):
         b = novedad.betas(RAIZ)
         self.assertNotIn('rebote-gelatina', b)               # promovida a juego el 30 de noviembre de 2026
-        self.assertIn('arena-gelatina', b)
+        self.assertNotIn('arena-gelatina', b)                # promovida a juego el 1 de diciembre de 2026
         for i, s in b.items():
             self.assertIn('bots', s['motor'], i)
             self.assertTrue((RAIZ / 'plantillas' / s['plantilla'] / 'bots.js').exists(), i)
@@ -186,7 +252,8 @@ class Betas(unittest.TestCase):
         self.assertEqual(novedad.evaluar(self.tmp, 'guerreros-gelatina')['veredicto'], 'distinto')
 
     def test_una_idea_con_beta_se_queda_en_el_ranking_y_una_construida_no(self):
-        r = rumbo.recomendar(RAIZ)
+        self.arena_beta()
+        r = rumbo.recomendar(self.tmp)
         ids = {c['id']: c for c in r['ranking']}
         self.assertEqual(ids['arena']['beta'], 'arena-gelatina')
         self.assertIn('bots', ids['arena'])
@@ -195,6 +262,7 @@ class Betas(unittest.TestCase):
         self.assertNotIn('arena-gelatina', r['datos'])       # las betas no son «juegos medibles» del rumbo
 
     def test_los_bots_no_cambian_el_puntaje_del_ranking(self):
+        self.arena_beta()
         antes = {c['id']: c['puntaje'] for c in rumbo.recomendar(self.tmp)['ranking']}
         carpeta = self.tmp / 'metricas' / 'bots'
         carpeta.mkdir(parents=True, exist_ok=True)
@@ -205,11 +273,13 @@ class Betas(unittest.TestCase):
         self.assertEqual(antes, {c['id']: c['puntaje'] for c in despues['ranking']})               # …pero no lo usa para puntuar
 
     def test_el_informe_del_rumbo_muestra_la_beta(self):
-        texto = '\n'.join(rumbo.informe(rumbo.recomendar(RAIZ), n=5))
+        self.arena_beta()
+        texto = '\n'.join(rumbo.informe(rumbo.recomendar(self.tmp), n=5))
         self.assertIn('Beta: `arena-gelatina`', texto)
         self.assertIn('Ya existe la beta', texto)
 
     def test_ya_construida_una_plantilla_que_solo_usan_betas_no_lo_esta(self):
+        self.arena_beta()
         self.assertFalse(novedad.ya_construida(self.tmp, {'id': 'arena'}))
         ruta = self.tmp / 'juegos' / 'arena-gelatina' / 'juego.json'
         s = json.loads(ruta.read_text(encoding='utf-8'))
@@ -231,11 +301,14 @@ class Betas(unittest.TestCase):
         self.assertNotIn('bots', json.loads((sin / 'juego.json').read_text(encoding='utf-8'))['motor'])
 
     def test_kit_y_revisar_se_saltan_una_beta(self):
+        andamio.nuevo_juego(RAIZ, 'beta-de-prueba', 'rebote', beta=True)         # una beta de mentira, que se borra al terminar
+        self.addCleanup(shutil.rmtree, RAIZ / 'juegos' / 'beta-de-prueba', True)
+        self.addCleanup(shutil.rmtree, RAIZ / 'salida' / 'beta-de-prueba', True)
         for orden in ('kit', 'revisar'):
-            r = subprocess.run([sys.executable, '-I', str(RAIZ / 'fabrica.py'), orden, 'arena-gelatina'], capture_output=True, text=True, cwd=str(RAIZ))
+            r = subprocess.run([sys.executable, '-I', str(RAIZ / 'fabrica.py'), orden, 'beta-de-prueba'], capture_output=True, text=True, cwd=str(RAIZ))
             self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
             self.assertIn('es una beta', r.stdout)
-        self.assertFalse((RAIZ / 'salida' / 'arena-gelatina' / 'kit').exists())
+        self.assertFalse((RAIZ / 'salida' / 'beta-de-prueba' / 'kit').exists())
 
     def test_bots_se_niega_si_el_juego_no_declara_el_modulo_o_no_hay_politicas(self):
         ruta = self.tmp / 'juegos' / 'rebote-gelatina' / 'juego.json'

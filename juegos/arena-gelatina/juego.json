@@ -100,56 +100,105 @@
   "portada": {
     "color_a": "#2f6bdc",
     "color_b": "#e04a34",
-    "lema": { "es": "PENDIENTE", "en": "PENDIENTE", "zh": "PENDIENTE" },
+    "lema": { "es": "Vierte. Mezcla. Descubre.", "en": "Pour. Mix. Discover.", "zh": "倒下，混合，发现。" },
     "selector": "#cv"
   },
   "ia": { "codigo": true, "graficos": true, "texto": true, "sonido": false },
   "precio": { "modo": "donar", "sugerido_usd": 2 },
-  "etiquetas": ["PENDIENTE"],
-  "clasificacion": "PENDIENTE",
+  "etiquetas": [
+    "Casual",
+    "Simulation",
+    "Sandbox",
+    "Relaxing",
+    "Cute",
+    "Colorful",
+    "Singleplayer",
+    "2D",
+    "Mouse",
+    "Experimental"
+  ],
+  "clasificacion": "Apto para todo público: sin violencia, sin lenguaje fuerte, sin compras dentro del juego.",
   "ficha": {
-    "es": { "titulo": "PENDIENTE", "corta": "PENDIENTE", "larga": "PENDIENTE", "controles": "PENDIENTE" },
-    "en": { "titulo": "PENDIENTE", "corta": "PENDIENTE", "larga": "PENDIENTE", "controles": "PENDIENTE" },
-    "zh": { "titulo": "PENDIENTE", "corta": "PENDIENTE", "larga": "PENDIENTE", "controles": "PENDIENTE" }
+    "es": {
+      "titulo": "Arena Gelatina",
+      "corta": "Vierte arena, agua, piedra y gelatina, mira cómo caen y se mezclan, y descubre qué sale al combinarlas.",
+      "controles": "Arrastra sobre el lienzo para verter el material elegido (ratón o dedo). Con teclado: flechas para mover el cursor, barra espaciadora para empezar o parar de verter y teclas 1 a 4 para elegir material.",
+      "larga": "Un sandbox de materiales que se juega directo en el navegador, sin descargas ni registro. Viertes arena, agua, piedra y gelatina sobre un lienzo y miras cómo caen, se apilan, se mezclan y flotan.\n\n**Cómo funciona**\n\n- Empiezas solo con arena. Cada descubrimiento desbloquea un material nuevo.\n- Hay cuatro descubrimientos: montaña de arena, barro, estanque e isla de gelatina. Cada uno trae una pista para el siguiente.\n- La gelatina flota sobre el agua: lo propio de la casa.\n- No se puede perder: puedes borrar, limpiar todo y probar otra vez.\n- La simulación es determinista: verter en el mismo orden da siempre el mismo resultado.\n\n**Detalles**\n\n- Funciona en celular y en computadora, con ratón, dedo o solo teclado.\n- Español, inglés y chino.\n- Sin anuncios, sin cuentas, sin compras dentro del juego.\n\n**Versión inicial**\n\nEs una primera versión, en crudo: todavía le faltan música, efectos y más materiales. La seguimos mejorando."
+    },
+    "en": {
+      "titulo": "Jelly Sandbox",
+      "corta": "Pour sand, water, stone and jelly, watch them fall and mix, and discover what comes out of combining them.",
+      "controles": "Drag over the canvas to pour the chosen material (mouse or finger). Keyboard: arrows move the cursor, space starts or stops pouring and keys 1 to 4 choose a material.",
+      "larga": "A materials sandbox you play right in the browser, with no downloads or sign-up. You pour sand, water, stone and jelly onto a canvas and watch them fall, pile up, mix and float.\n\n**How it works**\n\n- You start with sand only. Each discovery unlocks a new material.\n- There are four discoveries: sand mountain, mud, pond and jelly island. Each one comes with a hint for the next.\n- Jelly floats on water: the house signature.\n- You cannot lose: you can erase, clear everything and try again.\n- The simulation is deterministic: pouring in the same order always gives the same result.\n\n**Details**\n\n- Works on phones and computers, with mouse, finger or keyboard only.\n- Spanish, English and Chinese.\n- No ads, no accounts, no in-game purchases.\n\n**Early version**\n\nThis is a first, rough version: it still lacks music, effects and more materials. We keep improving it."
+    },
+    "zh": {
+      "titulo": "果冻沙盘",
+      "corta": "倒下沙子、水、石头和果冻，看它们落下、混合，发现组合后会出现什么。",
+      "controles": "在画布上拖动来倒下所选材料（鼠标或手指）。键盘：方向键移动光标，空格键开始或停止倒下，数字键1到4选择材料。",
+      "larga": "一款直接在浏览器里玩的材料沙盘，无需下载，无需注册。把沙子、水、石头和果冻倒在画布上，看它们落下、堆积、混合和漂浮。\n\n**玩法**\n\n- 一开始只有沙子。每个发现都会解锁一种新材料。\n- 共有四个发现：沙山、泥浆、池塘和果冻岛。每个发现都带有下一个的提示。\n- 果冻会漂在水面上：这是我们的标志。\n- 不会输：可以擦除、清空，再试一次。\n- 模拟是确定的：按同样的顺序倒下，结果总是一样。\n\n**细节**\n\n- 手机和电脑都能玩，可用鼠标、手指或只用键盘。\n- 西班牙语、英语和中文。\n- 没有广告，没有账号，没有游戏内购买。\n\n**初始版本**\n\n这是第一个粗糙的版本：还缺少音乐、音效和更多材料。我们会继续改进。"
+    }
   },
   "difusion": {
     "es": {
-      "post_corto": "PENDIENTE",
-      "post_comunidad_titulo": "PENDIENTE",
-      "post_comunidad": "PENDIENTE",
-      "guion_video": ["PENDIENTE"],
-      "mensaje_clase": "PENDIENTE",
-      "devlog_titulo": "PENDIENTE",
-      "devlog": "PENDIENTE",
-      "descripcion_video": "PENDIENTE"
+      "post_corto": "Una IA programó la física de este lienzo y, la verdad, la gelatina flota mejor que mi motivación. ¿Cuál descubrimiento te costó más? Gratis, en el navegador:\n{enlace}\n{ia}",
+      "post_comunidad_titulo": "Hice un sandbox donde caen arena, agua, piedra y gelatina (gratis, en el navegador)",
+      "post_comunidad": "Hola. Les comparto Arena Gelatina, un sandbox de materiales para el navegador, sin descargas ni registro. Vierten arena, agua, piedra y gelatina, y cada combinación puede desbloquear un material nuevo: montaña de arena, barro, estanque, isla de gelatina. Es una versión inicial, en crudo, y la vamos a ir mejorando. La física la programó una IA, así que cualquier gelatina que flote de más es culpa suya.\n\nMe interesa saber: ¿cuál descubrimiento les costó más? ¿Qué material o mezcla les gustaría ver después?\n\n{ia}\n\nJuego: {enlace}",
+      "guion_video": [
+        "0-2 s · Texto en pantalla: «Vierte. Mezcla. Descubre.». El lienzo vacío.",
+        "2-10 s · Se vierte arena hasta formar una montaña; llega el aviso del primer descubrimiento.",
+        "10-16 s · Agua sobre la arena: se hace barro y se desbloquea un material nuevo.",
+        "16-20 s · El nombre del juego con «Gratis en el navegador». Sin música con derechos."
+      ],
+      "mensaje_clase": "Les comparto otro juego que armé: Arena Gelatina. Un sandbox de materiales para el navegador, sin descargas ni registro. Pruébalo: {enlace}",
+      "devlog_titulo": "Arena Gelatina ya está disponible",
+      "devlog": "Arena Gelatina ya se puede jugar. Un sandbox de materiales para el navegador, sin descargas ni registro.\n\nPrimera versión, en crudo: cuatro materiales (arena, agua, piedra y gelatina), cuatro descubrimientos con pistas, control con ratón, dedo o teclado y simulación determinista. En español, inglés y chino.\n\nQué sigue: lo seguiremos mejorando. Si tienes una idea, cuéntala en los comentarios.\n\n{ia}",
+      "descripcion_video": "Una IA programó la física de este lienzo y, la verdad, la gelatina flota mejor que mi motivación. Gratis en el navegador. {ia}"
     },
     "en": {
-      "post_corto": "PENDIENTE",
-      "post_comunidad_titulo": "PENDIENTE",
-      "post_comunidad": "PENDIENTE",
-      "guion_video": ["PENDIENTE"],
-      "mensaje_clase": "PENDIENTE",
-      "devlog_titulo": "PENDIENTE",
-      "devlog": "PENDIENTE",
-      "descripcion_video": "PENDIENTE"
+      "post_corto": "An AI wrote the physics of this canvas and, honestly, the jelly floats better than my motivation. Which discovery took you longest? Free, in your browser:\n{enlace}\n{ia}",
+      "post_comunidad_titulo": "I made a sandbox where sand, water, stone and jelly fall (free, in the browser)",
+      "post_comunidad": "Hi. Sharing Jelly Sandbox, a materials sandbox for the browser, with no downloads or sign-up. You pour sand, water, stone and jelly, and each combination can unlock a new material: sand mountain, mud, pond, jelly island. It is an early, rough version and we will keep improving it. An AI wrote the physics, so any jelly that floats too much is its fault.\n\nI would love to know: which discovery took you longest? What material or mix would you like to see next?\n\n{ia}\n\nGame: {enlace}",
+      "guion_video": [
+        "0-2 s · On-screen text: «Pour. Mix. Discover.». The empty canvas.",
+        "2-10 s · Sand is poured into a mountain; the first discovery notice appears.",
+        "10-16 s · Water on the sand: it turns to mud and a new material unlocks.",
+        "16-20 s · The game name with «Free in the browser». No licensed music."
+      ],
+      "mensaje_clase": "Sharing another game I made: Jelly Sandbox. A materials sandbox for the browser, with no downloads or sign-up. Try it: {enlace}",
+      "devlog_titulo": "Jelly Sandbox is out",
+      "devlog": "Jelly Sandbox is now playable. A materials sandbox for the browser, with no downloads or sign-up.\n\nFirst, rough version: four materials (sand, water, stone and jelly), four discoveries with hints, mouse, finger or keyboard controls and a deterministic simulation. In Spanish, English and Chinese.\n\nWhat is next: we will keep improving it. If you have an idea, tell us in the comments.\n\n{ia}",
+      "descripcion_video": "An AI wrote the physics of this canvas and, honestly, the jelly floats better than my motivation. Free in the browser. {ia}"
     },
     "zh": {
-      "post_corto": "PENDIENTE",
-      "post_comunidad_titulo": "PENDIENTE",
-      "post_comunidad": "PENDIENTE",
-      "guion_video": ["PENDIENTE"],
-      "mensaje_clase": "PENDIENTE",
-      "devlog_titulo": "PENDIENTE",
-      "devlog": "PENDIENTE",
-      "descripcion_video": "PENDIENTE"
+      "post_corto": "这个画布的物理是AI写的，说实话，果冻漂得比我的干劲还稳。 哪个发现最难？ 浏览器里免费玩：\n{enlace}\n{ia}",
+      "post_comunidad_titulo": "我做了一个可以倒下沙子、水、石头和果冻的沙盘（免费，浏览器里玩）",
+      "post_comunidad": "大家好。分享一下《果冻沙盘》，一款在浏览器里玩的材料沙盘，无需下载，无需注册。你可以倒下沙子、水、石头和果冻，每种组合都可能解锁新材料：沙山、泥浆、池塘、果冻岛。这是一个粗糙的初始版本，我们会继续改进。物理是AI写的，所以果冻漂得太多都是它的错。\n\n想听听大家的意见：哪个发现最难？你们接下来想看到什么材料或组合？\n\n{ia}\n\n游戏：{enlace}",
+      "guion_video": [
+        "0-2 秒：屏幕文字：“倒下，混合，发现”。空画布。",
+        "2-10 秒：倒下沙子堆成沙山；出现第一个发现的提示。",
+        "10-16 秒：在沙子上倒水：变成泥浆，解锁新材料。",
+        "16-20 秒：游戏名和“浏览器里免费玩”。不用有版权的音乐。"
+      ],
+      "mensaje_clase": "分享我做的另一个游戏：《果冻沙盘》。一款在浏览器里玩的材料沙盘，无需下载，无需注册。试试看：{enlace}",
+      "devlog_titulo": "《果冻沙盘》上线了",
+      "devlog": "《果冻沙盘》现在可以玩了。一款在浏览器里玩的材料沙盘，无需下载，无需注册。\n\n初始版本（粗糙）：四种材料（沙子、水、石头和果冻）、四个带提示的发现、支持鼠标、手指或键盘，模拟完全确定。支持西班牙语、英语和中文。\n\n接下来：我们会继续改进。如果你有想法，请在评论里告诉我们。\n\n{ia}",
+      "descripcion_video": "这个画布的物理是AI写的，说实话，果冻漂得比我的干劲还稳。 浏览器里免费玩。{ia}"
     }
   },
-  "lanzamiento": { "orden": 5, "despues_de": "rebote-gelatina", "espera_semanas": "2 a 4" },
+  "lanzamiento": {
+    "orden": 5,
+    "despues_de": "rebote-gelatina",
+    "espera_semanas": "0 (salida en crudo autorizada por Max el 1 de diciembre de 2026)"
+  },
   "originalidad": {
     "riesgo_portales": "medio",
-    "referencias": [],
-    "motivo": "Beta: los sandbox de materiales que caen son un género conocido; lo propio es la progresión de descubrimientos y la gelatina que flota.",
-    "diferenciador": { "es": "PENDIENTE", "en": "PENDIENTE", "zh": "PENDIENTE" }
+    "referencias": ["The Powder Toy", "Sandspiel"],
+    "motivo": "Los sandbox de materiales que caen son un género conocido, así que la base no es nueva. Lo propio es el hilo corto de descubrimientos con pistas y desbloqueos (cada uno abre un material), la gelatina que flota sobre el agua y una simulación determinista (el mismo orden de vertido da el mismo resultado). Es un diferenciador moderado.",
+    "diferenciador": {
+      "es": "un sandbox de materiales con un hilo corto de descubrimientos con pistas (montaña de arena, barro, estanque, isla de gelatina), una gelatina que flota sobre el agua, simulación determinista, control solo con teclado y textos en español, inglés y chino.",
+      "en": "a materials sandbox with a short thread of discoveries with hints (sand mountain, mud, pond, jelly island), a jelly that floats on water, a deterministic simulation, keyboard-only control and text in Spanish, English and Chinese.",
+      "zh": "一款材料沙盘，有一条带提示的简短发现线索（沙山、泥浆、池塘、果冻岛）；果冻会漂在水面上；模拟完全确定；可只用键盘操作；支持西班牙语、英语和中文。"
+    }
   },
   "mecanica": {
     "genero": "sandbox-creativo",
@@ -162,10 +211,23 @@
     "sistemas": []
   },
   "creacion": {
-    "herramientas": ["Claude (Anthropic): programación, gráficos y textos del juego, y sus pruebas automáticas."],
-    "decisiones_dueno": ["PENDIENTE"],
-    "decisiones_claude": ["PENDIENTE"]
+    "herramientas": [
+      "Claude (Anthropic): programación, gráficos y textos del juego, y sus pruebas automáticas (incluidas las pruebas con bots que comprueban que se puede descubrir todo)."
+    ],
+    "decisiones_dueno": [
+      "Autorizó el 18 de noviembre de 2026 que la fábrica construya, sin preguntar, el siguiente juego que recomiende el rumbo (y puede vetarlo). El 1 de diciembre de 2026 pidió sacar este juego en crudo y mejorarlo sobre la marcha."
+    ],
+    "decisiones_claude": [
+      "El concepto (sandbox con descubrimientos y pistas), los cuatro materiales y sus reglas, los umbrales de cada descubrimiento, los textos en tres idiomas y el estilo visual."
+    ]
   },
   "prueba": { "escenario": "arena" },
-  "estado": "beta"
+  "novedades": [
+    {
+      "version": "0.1.0",
+      "es": "Primera versión, en crudo: cuatro materiales (arena, agua, piedra y gelatina), cuatro descubrimientos con pistas, control con ratón, dedo o teclado y simulación determinista. En español, inglés y chino.",
+      "en": "First, rough version: four materials (sand, water, stone and jelly), four discoveries with hints, mouse, finger or keyboard controls and a deterministic simulation. In Spanish, English and Chinese.",
+      "zh": "初始版本（粗糙）：四种材料（沙子、水、石头和果冻）、四个带提示的发现、支持鼠标、手指或键盘，模拟完全确定。支持西班牙语、英语和中文。"
+    }
+  ]
 }

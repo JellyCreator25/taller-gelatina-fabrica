@@ -1087,6 +1087,7 @@
   "factor": 1,
   "huella_html": "e04a8e2870244560e92886e1373e794ca8923e7bd4ae0e491dbff1ef4bafe8ff",
   "juego": "rebote-gelatina",
+  "minimo": 300,
   "politicas": {
     "base": "aleatorio",
     "humano": "novato",

@@ -26,6 +26,7 @@ import subprocess
 UMBRAL_TRIVIAL = 0.9
 UMBRAL_DIFICIL = 0.2
 UMBRAL_CORTE = 0.25
+ESCALA_MINIMA = 300      # partidas por política (sin contar a la solucionadora) para que un juego cuente como «pasó por los bots»; la pidió el dueño: cientos o miles, no 12
 FALLAS = ('no-determinista', 'fallas-de-pagina', 'errores-del-juego', 'violaciones', 'imposible')
 
 
@@ -134,7 +135,7 @@ def resumir(resultado):
 def informe(juego_id, version, huella_html, resultado):
     escenas, banderas = resumir(resultado)
     cfg = resultado.get('config') or {}
-    return {'juego': juego_id, 'version': version, 'huella_html': huella_html, 'semilla_base': cfg.get('semilla_base'), 'factor': cfg.get('factor'),
+    return {'juego': juego_id, 'version': version, 'huella_html': huella_html, 'semilla_base': cfg.get('semilla_base'), 'factor': cfg.get('factor'), 'minimo': cfg.get('minimo', 0),
             'descripcion': cfg.get('descripcion', ''), 'politicas': {'base': cfg.get('base'), 'solucionador': cfg.get('solucionador'), 'humano': cfg.get('humano')},
             'determinista': not any(b['codigo'] == 'no-determinista' for b in banderas), 'escenas': escenas, 'banderas': banderas}
 
@@ -165,7 +166,7 @@ def texto(rep):
     return L
 
 
-def correr(raiz, juego_id, factor=1.0, semilla_base=1000, politicas=None):
+def correr(raiz, juego_id, factor=1.0, semilla_base=1000, politicas=None, minimo=0):
     """Juega el juego construido con las políticas de su plantilla y devuelve (informe, líneas_de_texto). No escribe nada."""
     raiz = pathlib.Path(raiz)
     ficha = json.loads((raiz / 'juegos' / juego_id / 'juego.json').read_text(encoding='utf-8'))
@@ -180,8 +181,8 @@ def correr(raiz, juego_id, factor=1.0, semilla_base=1000, politicas=None):
     import tempfile
     with tempfile.TemporaryDirectory() as tmp:
         cfg = pathlib.Path(tmp) / 'config.json'
-        cfg.write_text(json.dumps({'semilla_base': semilla_base, 'factor': factor, 'politicas': politicas}), encoding='utf-8')
-        r = subprocess.run(['node', str(raiz / 'herramientas' / 'jugar_bots.js'), str(html), str(pol), str(cfg)], cwd=str(raiz), capture_output=True, text=True, timeout=900)
+        cfg.write_text(json.dumps({'semilla_base': semilla_base, 'factor': factor, 'minimo': minimo, 'politicas': politicas}), encoding='utf-8')
+        r = subprocess.run(['node', str(raiz / 'herramientas' / 'jugar_bots.js'), str(html), str(pol), str(cfg)], cwd=str(raiz), capture_output=True, text=True, timeout=14400)
     if r.returncode != 0 or not r.stdout.strip():
         raise ErrorBots('las pruebas con bots no devolvieron resultado (¿están node y playwright?):\n%s' % (r.stderr or r.stdout)[-600:])
     try:
@@ -191,6 +192,32 @@ def correr(raiz, juego_id, factor=1.0, semilla_base=1000, politicas=None):
     huella = hashlib.sha256(html.read_bytes()).hexdigest()
     rep = informe(juego_id, ficha.get('version', ''), huella, resultado)
     return rep, texto(rep)
+
+
+def compuerta(raiz, spec):
+    """Razones por las que este juego NO ha pasado por la máquina de bots como pide el dueño: con su plantilla, sobre la versión que se va a publicar, a escala y sin fallas.
+    Lista vacía = pasó. Es lo que lee la compuerta de lanzamiento (publicacion/nucleo.py)."""
+    raiz = pathlib.Path(raiz)
+    jid = spec['id']
+    if not politicas_de(raiz, spec.get('plantilla', '')).exists():
+        return ['bots: su plantilla «%s» no tiene pruebas con bots (falta plantillas/%s/bots.js); todo juego nuevo debe pasar por la máquina de bots' % (spec.get('plantilla'), spec.get('plantilla'))]
+    rep = leer(raiz, jid)
+    if not rep:
+        return ['bots: nunca pasó por la máquina de bots; corre «python3 fabrica.py bots %s»' % jid]
+    razones = []
+    html = raiz / 'salida' / jid / 'index.html'
+    if html.exists() and rep.get('huella_html') != hashlib.sha256(html.read_bytes()).hexdigest():
+        razones.append('bots: el resultado es de otra versión del juego; vuelve a correr «python3 fabrica.py bots %s»' % jid)
+    sol = (rep.get('politicas') or {}).get('solucionador')
+    for esc, ps in (rep.get('escenas') or {}).items():
+        pide = max(-(-ESCALA_MINIMA // max(1, len(rep.get('escenas') or {}))), 20)
+        for pol, f in ps.items():
+            if pol != sol and f.get('partidas', 0) < pide:
+                razones.append('bots: «%s» jugó solo %d partidas en «%s» y se piden al menos %d (corre «python3 fabrica.py bots %s» sin --partidas)' % (pol, f.get('partidas', 0), esc, pide, jid))
+    fallas = [b for b in rep.get('banderas', []) if b.get('nivel') == 'falla']
+    if fallas:
+        razones.append('bots: %d falla(s): %s' % (len(fallas), '; '.join(b['texto'] for b in fallas[:2])))
+    return razones
 
 
 def guardar(raiz, rep):

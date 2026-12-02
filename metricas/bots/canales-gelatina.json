@@ -1,0 +1,165 @@
+{
+  "banderas": [],
+  "descripcion": "Trazo de canales: ¿se puede llegar al día final con los moldes y platos que van apareciendo?, ¿cuánto aguanta quien traza a ciegas y quien se distrae?, ¿la rejilla y la gelatina de canal se mantienen consistentes?",
+  "determinista": true,
+  "escenas": {
+    "mapa": {
+      "aleatorio": {
+        "errores": [],
+        "exitos": 25,
+        "motivos": {
+          "mapa-completado": 25,
+          "molde:0": 60,
+          "molde:1": 118,
+          "molde:2": 61,
+          "molde:3": 34,
+          "plato:0": 2
+        },
+        "ms_simulados_p50": 151750.0,
+        "partidas": 300,
+        "pasos_p50": 607.0,
+        "puntaje_prom": 96.197,
+        "resumen": {
+          "canales": {
+            "n": 300,
+            "p50": 3.0
+          },
+          "completado": {
+            "n": 300,
+            "p50": 0.0
+          },
+          "dias": {
+            "n": 300,
+            "p50": 7.0
+          },
+          "entregas": {
+            "n": 300,
+            "p50": 67.0
+          },
+          "gelatina": {
+            "n": 300,
+            "p50": 30.0
+          },
+          "moldes": {
+            "n": 300,
+            "p50": 4.0
+          },
+          "platos": {
+            "n": 300,
+            "p50": 6.0
+          }
+        },
+        "tasa": 0.0833,
+        "violaciones": []
+      },
+      "cartografo": {
+        "errores": [],
+        "exitos": 31,
+        "motivos": {
+          "mapa-completado": 31,
+          "molde:1": 1,
+          "molde:2": 2,
+          "molde:3": 5,
+          "plato:1": 1
+        },
+        "ms_simulados_p50": 300000.0,
+        "partidas": 40,
+        "pasos_p50": 1200.0,
+        "puntaje_prom": 265.925,
+        "resumen": {
+          "canales": {
+            "n": 40,
+            "p50": 6.0
+          },
+          "completado": {
+            "n": 40,
+            "p50": 1.0
+          },
+          "dias": {
+            "n": 40,
+            "p50": 13.0
+          },
+          "entregas": {
+            "n": 40,
+            "p50": 288.0
+          },
+          "gelatina": {
+            "n": 40,
+            "p50": 30.0
+          },
+          "moldes": {
+            "n": 40,
+            "p50": 6.0
+          },
+          "platos": {
+            "n": 40,
+            "p50": 8.0
+          }
+        },
+        "tasa": 0.775,
+        "violaciones": []
+      },
+      "distraido": {
+        "errores": [],
+        "exitos": 168,
+        "motivos": {
+          "mapa-completado": 168,
+          "molde:0": 6,
+          "molde:1": 9,
+          "molde:2": 26,
+          "molde:3": 37,
+          "plato:0": 40,
+          "plato:1": 13,
+          "plato:2": 1
+        },
+        "ms_simulados_p50": 300000.0,
+        "partidas": 300,
+        "pasos_p50": 1200.0,
+        "puntaje_prom": 229.507,
+        "resumen": {
+          "canales": {
+            "n": 300,
+            "p50": 6.0
+          },
+          "completado": {
+            "n": 300,
+            "p50": 1.0
+          },
+          "dias": {
+            "n": 300,
+            "p50": 13.0
+          },
+          "entregas": {
+            "n": 300,
+            "p50": 286.0
+          },
+          "gelatina": {
+            "n": 300,
+            "p50": 30.0
+          },
+          "moldes": {
+            "n": 300,
+            "p50": 6.0
+          },
+          "platos": {
+            "n": 300,
+            "p50": 8.0
+          }
+        },
+        "tasa": 0.56,
+        "violaciones": []
+      }
+    }
+  },
+  "factor": 1,
+  "huella_html": "eeb468b3fc8e627c56b71b2f7ae8d465e39b578dacdbffeb1167d85d424d2351",
+  "juego": "canales-gelatina",
+  "minimo": 300,
+  "politicas": {
+    "base": "aleatorio",
+    "humano": "distraido",
+    "solucionador": "cartografo"
+  },
+  "semilla_base": 1000,
+  "version": "0.1.0"
+}

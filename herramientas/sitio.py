@@ -177,9 +177,19 @@ def favicon():
 FONDO_CLARO, FONDO_OSCURO, FONDO_ICONO = '#fbf8f1', '#101912', '#FFD95E'     # fondos del sitio (CSS) y amarillo del ícono (herramientas/mascota.py)
 # Lo mínimo que hoy piden todos los navegadores: PNG de 16 y 32 px (lo más seguro en la pestaña de Safari) y .ico para los antiguos, SVG para los demás, PNG de 180 px para la pantalla de inicio de iOS y
 # el manifiesto para Android; el color de la barra del navegador sigue al tema claro u oscuro del visitante.
-ICONOS_CAB = ['<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">', '<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">',
-              '<link rel="icon" href="/favicon.ico" sizes="32x32">', '<link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any">',
-              '<link rel="apple-touch-icon" href="/apple-touch-icon.png">', '<link rel="manifest" href="/manifest.webmanifest">',
+def _version_iconos():
+    """Ocho caracteres que cambian solo cuando cambia el dibujo del ícono (marca/iconos/FUENTE.txt). Van como «?v=» en cada enlace de ícono: Safari guarda lo que
+    encontró (o que no había nada) por página, y con una dirección nueva vuelve a pedir el ícono en vez de quedarse con la «T» de antes."""
+    try:
+        return (pathlib.Path(__file__).resolve().parent.parent / 'marca' / 'iconos' / 'FUENTE.txt').read_text(encoding='utf-8').strip()[:8] or '1'
+    except OSError:
+        return '1'
+
+
+ICONOS_V = _version_iconos()
+ICONOS_CAB = ['<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=%s">' % ICONOS_V, '<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=%s">' % ICONOS_V,
+              '<link rel="icon" href="/favicon.ico?v=%s" sizes="32x32">' % ICONOS_V, '<link rel="icon" href="/favicon.svg?v=%s" type="image/svg+xml" sizes="any">' % ICONOS_V,
+              '<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=%s">' % ICONOS_V, '<link rel="manifest" href="/manifest.webmanifest">',
               '<meta name="theme-color" content="%s" media="(prefers-color-scheme: light)">' % FONDO_CLARO,
               '<meta name="theme-color" content="%s" media="(prefers-color-scheme: dark)">' % FONDO_OSCURO]
 ARCHIVOS_ICONO = ['favicon-16.png', 'favicon-32.png', 'favicon.ico', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png']

@@ -1,0 +1,449 @@
+<style>
+/* Plantilla «colonia» (idle con final): batir da jalea, la jalea compra edificios que la producen sola, y en cuatro momentos de la partida el Consejo pide un
+   DECRETO: dos opciones que se excluyen entre sí y no se pueden deshacer. La partida acaba en la Coronación; según cuántas veces elegiste el camino atrevido,
+   reinas de una manera u otra (cinco reinados que se van coleccionando).
+   Lo que conserva del andamio:
+   · colores como variables, con tema claro y oscuro (el fondo del body siempre explícito)
+   · todo texto visible sale de X.t('clave') y se rellena de nuevo con X.onLang (los textos viven en juego.json → textos, en cada idioma)
+   · números con X.num; fuente del lienzo con FONT() (trae la tipografía china del sistema)
+   · el estado para las pruebas se expone en window.__colonia; los bots juegan con el adaptador de GGX.bots (tiempo simulado, determinista)
+   · sin conexiones externas, sin Google Fonts: la fábrica incrusta las tipografías */
+:root {
+  --bg: #f1f5ff; --surface: #ffffff; --ink: #15203b; --ink-soft: #4a5a7e; --line: #cfd9f0; --accent: #2f6bdc; --accent-ink: #ffffff; --focus: #1b5fe0; --ok: #1f8f50; --warn: #b4531a; --card: #f7f9ff;
+  --cjk: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", "WenQuanYi Micro Hei";
+  --font-display: 'Fredoka', var(--cjk), 'Trebuchet MS', system-ui, sans-serif;
+  --font-body: 'Nunito Sans', var(--cjk), system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #0b1020; --surface: #141b33; --ink: #e6ecff; --ink-soft: #9fb0d9; --line: #29345c; --focus: #8db0ff; --ok: #5fd08f; --warn: #ffb27a; --card: #101730; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #0b1020; --surface: #141b33; --ink: #e6ecff; --ink-soft: #9fb0d9; --line: #29345c; --focus: #8db0ff; --ok: #5fd08f; --warn: #ffb27a; --card: #101730; color-scheme: dark; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); min-height: 100vh; }
+.app { box-sizing: border-box; max-width: 760px; margin: 0 auto; padding-block: 12px 22px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+h1 { margin: 0; font: 700 1.5rem/1.1 var(--font-display); text-wrap: balance; }
+h2 { margin: 0; font: 700 1.1rem/1.2 var(--font-display); text-wrap: balance; }
+.tools { display: flex; gap: 8px; }
+canvas { display: block; width: 100%; height: auto; margin-top: 12px; border-radius: 18px; background: var(--surface); border: 2px solid var(--line); touch-action: manipulation; cursor: pointer; }
+.cifras { display: flex; align-items: baseline; justify-content: space-between; gap: 6px 16px; flex-wrap: wrap; margin-top: 10px; }
+.jalea { margin: 0; font: 700 1.9rem/1 var(--font-display); }
+.tasa { margin: 0; color: var(--ink-soft); font-weight: 700; }
+.meta { margin-top: 8px; }
+.meta .texto { display: flex; justify-content: space-between; gap: 10px; color: var(--ink-soft); font-size: .9rem; }
+.barra { height: 12px; border-radius: 99px; background: var(--line); overflow: hidden; margin-top: 4px; }
+.barra > i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #4ad58a, #2f6bdc); border-radius: 99px; transition: width .25s ease; }
+@media (prefers-reduced-motion: reduce) { .barra > i { transition: none; } }
+.btn { font: 700 1.05rem var(--font-display); border: 0; border-radius: 14px; padding: .7em 1.5em; background: var(--accent); color: var(--accent-ink); cursor: pointer; min-height: 44px; }
+.btn.grande { width: 100%; margin-top: 10px; font-size: 1.25rem; padding: .8em 1em; background: #1f8f50; }
+.btn.suave { background: transparent; color: var(--ink-soft); border: 2px solid var(--line); font-size: .9rem; padding: .45em 1em; min-height: 40px; }
+.btn:focus-visible, .edif:focus-visible, .op:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.edificios { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+@media (max-width: 480px) { .edificios { grid-template-columns: minmax(0, 1fr); } }
+.edif { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; text-align: left; border: 2px solid var(--line); border-radius: 14px; padding: .55em .8em; background: var(--card); color: var(--ink); cursor: pointer; font: inherit; min-height: 44px; }
+.edif .n { font: 700 1rem var(--font-display); }
+.edif .c { font: 700 1.2rem var(--font-display); text-align: right; }
+.edif .s { color: var(--ink-soft); font-size: .85rem; }
+.edif[aria-disabled="true"] { opacity: .55; cursor: not-allowed; }
+.edif[aria-disabled="false"] { border-color: var(--ok); }
+.decreto { margin-top: 12px; padding: 12px; border: 2px solid var(--warn); border-radius: 16px; background: var(--card); }
+.decreto p { margin: 4px 0 8px; color: var(--ink-soft); }
+.opciones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+@media (max-width: 480px) { .opciones { grid-template-columns: minmax(0, 1fr); } }
+.op { display: flex; flex-direction: column; gap: 4px; text-align: left; border: 2px solid var(--line); border-radius: 14px; padding: .65em .8em; background: var(--surface); color: var(--ink); cursor: pointer; font: inherit; min-height: 44px; }
+.op strong { font: 700 1.05rem var(--font-display); }
+.op em { color: var(--ink-soft); font-size: .9rem; }
+.op .ef { color: var(--ok); font-weight: 700; font-size: .9rem; }
+.op .ef.mal { color: var(--warn); }
+.elegidos { margin: 10px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+.elegidos li { font-size: .85rem; padding: .25em .7em; border-radius: 99px; background: var(--card); border: 1px solid var(--line); color: var(--ink-soft); }
+.fin { margin-top: 12px; padding: 14px; border: 2px solid var(--ok); border-radius: 16px; background: var(--card); text-align: center; }
+.fin p { margin: 6px 0; }
+.fin .reino { font: 700 1.5rem/1.1 var(--font-display); }
+.pie { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+.ayuda { margin: 10px 0 0; color: var(--ink-soft); font-size: .85rem; line-height: 1.35; }
+.sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+[hidden] { display: none !important; }
+</style>
+
+<div class="app">
+  <header>
+    <h1 id="titulo"></h1>
+    <div class="tools" id="tools"></div>
+  </header>
+  <canvas id="cv" width="640" height="340" role="img"></canvas>
+  <div class="cifras">
+    <p class="jalea" id="jalea"></p>
+    <p class="tasa" id="tasa"></p>
+  </div>
+  <div class="meta">
+    <div class="texto"><span id="metaTxt"></span><span id="metaPct"></span></div>
+    <div class="barra" role="progressbar" id="metaBarra" aria-valuemin="0" aria-valuemax="100"><i id="metaRelleno"></i></div>
+  </div>
+  <button class="btn grande" id="btnBatir" type="button"></button>
+  <div class="edificios" id="edificios"></div>
+  <section class="decreto" id="decreto" aria-labelledby="decTitulo" hidden>
+    <h2 id="decTitulo"></h2>
+    <p id="decPista"></p>
+    <div class="opciones" id="opciones"></div>
+  </section>
+  <ul class="elegidos" id="elegidos"></ul>
+  <section class="fin" id="fin" aria-labelledby="finTitulo" hidden>
+    <h2 id="finTitulo"></h2>
+    <p class="reino" id="finReino"></p>
+    <p id="finDatos"></p>
+    <p id="finReinos"></p>
+    <button class="btn" id="btnNueva" type="button"></button>
+  </section>
+  <div class="pie">
+    <button class="btn suave" id="btnReiniciar" type="button"></button>
+    <span class="tasa" id="record"></span>
+  </div>
+  <p class="ayuda" id="ayuda"></p>
+  <p class="sr" id="aviso" role="status" aria-live="polite"></p>
+</div>
+
+<script>
+const X = window.GGX, PJ = (window.JUEGO && window.JUEGO.parametros) || {};
+const $ = (id) => document.getElementById(id);
+const cv = $('cv'), g = cv.getContext('2d');
+const BOT = !!(X.bots && X.bots.activo);
+const FONT = (px, w) => w + ' ' + px + 'px Fredoka, ' + X.cjk + ', "Trebuchet MS", sans-serif';
+const reduce = () => !!(X.a11y && X.a11y.reducedMotion && X.a11y.reducedMotion());
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+// ---- las reglas: puras y deterministas (no hay azar: dos partidas con las mismas decisiones salen idénticas) ---------------------------------------
+const DEF = {
+  edificios: [{ id: 'cucharon', costo: 15, tasa: 0.6 }, { id: 'cuenco', costo: 120, tasa: 5 }, { id: 'molde', costo: 1100, tasa: 45 }, { id: 'palacio', costo: 12000, tasa: 420 }],
+  crecimiento: 1.15, clic_por_tasa: 0.04, meta: 1400000, umbrales: [300, 6000, 80000, 700000],
+  decretos: [
+    { a: { clic: 5 }, b: { pasivo: 1.12, clic: 0.5 } },
+    { a: { edif: { 2: 1.6 } }, b: { edif: { 3: 2, 2: 0.8 } } },
+    { a: { costo: 0.85 }, b: { global: 1.3, costo: 1.2 } },
+    { a: { edif: { 3: 1.5 }, global: 1.1 }, b: { global: 1.7, meta: 1.3 } },
+  ],
+};
+const EDIF = PJ.edificios || DEF.edificios, CREC = PJ.crecimiento || DEF.crecimiento, CLIC_TASA = PJ.clic_por_tasa != null ? PJ.clic_por_tasa : DEF.clic_por_tasa;
+const META = PJ.meta || DEF.meta, UMBRAL = PJ.umbrales || DEF.umbrales, DECRETOS = PJ.decretos || DEF.decretos, NE = EDIF.length, ND = DECRETOS.length;
+const MS_PASO = 100;                                   // el mundo avanza en pasos fijos de 100 ms (igual para el juego y para los bots)
+const CLAVE = 'colonia-v1';
+
+const S = nuevaPartida();
+function nuevaPartida() { return { j: 0, total: 0, gastado: 0, n: new Array(NE).fill(0), dec: [], t: 0, clics: 0, fase: 'juego', sq: 0, celebrado: false }; }
+function mults(s) {
+  const m = { clic: 1, pasivo: 1, global: 1, costo: 1, meta: 1, edif: new Array(NE).fill(1) };
+  s.dec.forEach((o, i) => {
+    const e = DECRETOS[i][o];
+    if (e.clic) m.clic *= e.clic; if (e.pasivo) m.pasivo *= e.pasivo; if (e.global) m.global *= e.global; if (e.costo) m.costo *= e.costo; if (e.meta) m.meta *= e.meta;
+    if (e.edif) for (const k in e.edif) m.edif[k] *= e.edif[k];
+  });
+  return m;
+}
+function costoDe(s, i) { return Math.ceil(EDIF[i].costo * Math.pow(CREC, s.n[i]) * mults(s).costo); }
+function tasaDe(s) { const m = mults(s); let r = 0; for (let i = 0; i < NE; i++) r += s.n[i] * EDIF[i].tasa * m.edif[i]; return r * m.pasivo * m.global; }
+function clicDe(s) { return (1 + CLIC_TASA * tasaDe(s)) * mults(s).clic; }
+function metaDe(s) { return Math.round(META * mults(s).meta); }
+function pendiente(s) { const k = s.dec.length; return k < ND && s.total >= UMBRAL[k] ? k : -1; }
+function ganado(s) { return s.total >= metaDe(s); }
+function riesgo(s) { return s.dec.filter((o) => o === 'b').length; }
+function dar(s, g) { s.j += g; s.total += g; }
+function paso(s) { if (s.fase !== 'juego') return; dar(s, tasaDe(s) * MS_PASO / 1000); s.t += MS_PASO; if (ganado(s)) s.fase = 'fin'; }
+function batirEn(s) { if (s.fase !== 'juego') return 0; const v = clicDe(s); dar(s, v); s.clics++; if (ganado(s)) s.fase = 'fin'; return v; }
+function comprarEn(s, i) { if (s.fase !== 'juego' || !(i >= 0 && i < NE)) return false; const c = costoDe(s, i); if (s.j < c) return false; s.j -= c; s.gastado += c; s.n[i]++; return true; }
+function decretarEn(s, o) { if (s.fase !== 'juego' || (o !== 'a' && o !== 'b') || pendiente(s) < 0) return false; s.dec.push(o); return true; }
+function simularOpcion(s, o) { const c = { j: s.j, total: s.total, gastado: s.gastado, n: s.n.slice(), dec: s.dec.concat(o), t: s.t, clics: s.clics, fase: s.fase }; return { tasa: tasaDe(c), clic: clicDe(c), meta: metaDe(c) }; }
+
+// ---- textos ---------------------------------------------------------------------------------------------------------------------------------------
+const compacto = (n) => (n >= 10000 ? X.num(n, { notation: 'compact', maximumFractionDigits: 2 }) : X.num(Math.floor(n)));
+const dec1 = (n) => X.num(n, { maximumFractionDigits: 1 });
+function efectos(e) {
+  const out = [];
+  const v = (x) => X.num(x, { maximumFractionDigits: 2 });
+  if (e.clic) out.push({ t: X.t('ef_clic', { x: v(e.clic) }), bien: e.clic >= 1 });
+  if (e.pasivo) out.push({ t: X.t('ef_pasivo', { x: v(e.pasivo) }), bien: e.pasivo >= 1 });
+  if (e.global) out.push({ t: X.t('ef_global', { x: v(e.global) }), bien: e.global >= 1 });
+  if (e.costo) out.push({ t: X.t('ef_costo', { x: v(e.costo) }), bien: e.costo <= 1 });
+  if (e.meta) out.push({ t: X.t('ef_meta', { x: v(e.meta) }), bien: e.meta <= 1 });
+  if (e.edif) for (const k in e.edif) out.push({ t: X.t('ef_edif', { nombre: X.t('e_' + EDIF[k].id), x: v(e.edif[k]) }), bien: e.edif[k] >= 1 });
+  return out;
+}
+function anunciar(t) { S.aviso = t; $('aviso').textContent = t; }
+function tiempo(ms) { const s = Math.floor(ms / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+
+const botonesEdif = [];
+function construir() {
+  const cont = $('edificios'); cont.textContent = '';
+  EDIF.forEach((ed, i) => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'edif'; b.dataset.i = String(i); b.setAttribute('aria-disabled', 'true');
+    b.innerHTML = '<span class="n"></span><span class="c"></span><span class="s"></span><span class="s u"></span>';
+    b.addEventListener('click', () => comprar(i));
+    cont.appendChild(b); botonesEdif.push(b);
+  });
+}
+function textos() {
+  document.title = X.t('titulo');
+  $('titulo').textContent = X.t('titulo');
+  $('btnBatir').textContent = X.t('batir');
+  cv.setAttribute('aria-label', X.t('aria_juego'));
+  $('ayuda').textContent = X.t('ayuda');
+  $('btnNueva').textContent = X.t('nueva');
+  $('finTitulo').textContent = X.t('corona');
+  pintar();
+}
+let confirmando = 0;
+function pintar() {
+  const tasa = tasaDe(S), meta = metaDe(S), pct = clamp(S.total / meta * 100, 0, 100);
+  $('jalea').textContent = X.t('jalea', { n: compacto(S.j) });
+  $('tasa').textContent = X.t('tasa', { n: dec1(tasa) });
+  $('metaTxt').textContent = X.t('meta', { n: compacto(S.total), m: compacto(meta) });
+  $('metaPct').textContent = X.num(Math.floor(pct)) + ' %';
+  $('metaRelleno').style.width = pct + '%';
+  $('metaBarra').setAttribute('aria-valuenow', String(Math.floor(pct)));
+  $('metaBarra').setAttribute('aria-label', X.t('meta_aria'));
+  const m = mults(S);
+  botonesEdif.forEach((b, i) => {
+    const c = costoDe(S, i), puede = S.fase === 'juego' && S.j >= c;
+    b.querySelector('.n').textContent = X.t('e_' + EDIF[i].id) + ' · ' + (i + 1);
+    b.querySelector('.c').textContent = compacto(c);
+    b.querySelectorAll('.s')[0].textContent = X.t('tienes', { n: X.num(S.n[i]) });
+    b.querySelectorAll('.s')[1].textContent = X.t('da', { n: dec1(EDIF[i].tasa * m.edif[i] * m.pasivo * m.global) });
+    b.setAttribute('aria-disabled', puede ? 'false' : 'true');
+  });
+  $('btnBatir').textContent = X.t('batir') + ' (+' + compacto(clicDe(S)) + ')';
+  $('btnBatir').disabled = S.fase !== 'juego';
+  // el decreto pendiente
+  const k = S.fase === 'juego' ? pendiente(S) : -1;
+  const caja = $('decreto');
+  if (k >= 0) {
+    if (caja.dataset.k !== String(k) || caja.hidden || !$('opciones').childElementCount) {
+      caja.dataset.k = String(k); caja.hidden = false;
+      const ops = $('opciones'); ops.textContent = '';
+      ['a', 'b'].forEach((o, idx) => {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'op'; b.dataset.o = o;
+        const efs = efectos(DECRETOS[k][o]).map((e) => '<span class="ef' + (e.bien ? '' : ' mal') + '"></span>');
+        b.innerHTML = '<strong></strong><em></em>' + efs.join('');
+        b.addEventListener('click', () => decretar(o));
+        ops.appendChild(b);
+      });
+      anunciar(X.t('decreto_nuevo'));
+    }
+    $('decTitulo').textContent = X.t('dec' + (k + 1) + '_titulo');
+    $('decPista').textContent = X.t('decreto_pista');
+    $('opciones').querySelectorAll('.op').forEach((b) => {
+      const o = b.dataset.o;
+      b.querySelector('strong').textContent = X.t('dec' + (k + 1) + '_' + o) + ' · ' + (o === 'a' ? 5 : 6);
+      b.querySelector('em').textContent = X.t('dec' + (k + 1) + '_' + o + '_f');
+      const ef = efectos(DECRETOS[k][o]);
+      b.querySelectorAll('.ef').forEach((el, j) => { el.textContent = ef[j].t; });
+    });
+  } else { caja.hidden = true; caja.dataset.k = ''; $('opciones').textContent = ''; }
+  const el = $('elegidos'); el.textContent = '';
+  S.dec.forEach((o, i) => { const li = document.createElement('li'); li.textContent = X.t('dec' + (i + 1) + '_' + o); el.appendChild(li); });
+  // el final
+  const fin = $('fin');
+  fin.hidden = S.fase !== 'fin';
+  if (S.fase === 'fin') {
+    const r = riesgo(S);
+    $('finReino').textContent = X.t('reino_' + r);
+    $('finDatos').textContent = X.t('fin_datos', { t: tiempo(S.t), n: X.num(S.clics) });
+    const vistos = reinos();
+    $('finReinos').textContent = X.t('reinos', { n: X.num(vistos.length), m: X.num(ND + 1) });
+  }
+  $('btnReiniciar').textContent = confirmando ? X.t('reiniciar_seguro') : X.t('reiniciar');
+  const mejor = X.store.get('mejor', 0);
+  $('record').textContent = mejor ? X.t('mejor', { t: tiempo(mejor) }) : '';
+}
+function reinos() { const v = X.store.get('reinos', []); return Array.isArray(v) ? v : []; }
+
+// ---- acciones del jugador ---------------------------------------------------------------------------------------------------------------------------
+function batir(x, y) {
+  const v = batirEn(S); if (!v) return;
+  S.sq = 1;
+  X.sfx('click', 30, 1 + Math.min(S.clics % 8, 7) * 0.04);
+  if (X.fx) { const px = x == null ? 320 : x, py = y == null ? 150 : y; X.fx.text(px, py - 30, '+' + compacto(v), { color: '#d8ffe8', px: 22 }); X.fx.burst(px, py, { n: 5, color: ['#7dffb3', '#d8ffe8'], vel: 120, vida: 0.5, tam: 3 }); }
+  alRevisar();
+}
+function comprar(i) {
+  if (S.fase !== 'juego') return;
+  if (!comprarEn(S, i)) { X.sfx('error', 120); return; }
+  X.sfx('coin', 0); S.sq = 0.6;
+  if (X.fx) X.fx.preset('chispas', 120 + i * 130, 296);
+  alRevisar(); guardar();
+}
+function decretar(o) {
+  const k = pendiente(S);
+  if (!decretarEn(S, o)) return;
+  X.sfx('horn', 0);
+  if (X.fx) { X.fx.flash(o === 'a' ? '#7dffb3' : '#ffb27a', 220, 0.35); X.fx.shake(4, 160); }
+  anunciar(X.t('decretaste', { nombre: X.t('dec' + (k + 1) + '_' + o) }));
+  alRevisar(); guardar();
+}
+function alRevisar() {
+  if (S.fase === 'fin' && !S.celebrado) coronar();
+  pintar();
+}
+function coronar() {
+  S.celebrado = true;
+  const r = riesgo(S), vistos = reinos();
+  if (vistos.indexOf(r) < 0) { vistos.push(r); vistos.sort(); X.store.set('reinos', vistos); }
+  const mejor = X.store.get('mejor', 0); if (!mejor || S.t < mejor) X.store.set('mejor', S.t);
+  X.sfx('win', 0);
+  if (X.fx) { X.fx.preset('confeti', 320, 190); X.fx.flash('#ffe66b', 400, 0.4); }
+  anunciar(X.t('corona') + ' ' + X.t('reino_' + r));
+  limpiarGuardado();
+}
+function nueva() { Object.assign(S, nuevaPartida()); S.celebrado = false; confirmando = 0; limpiarGuardado(); if (X.fx) X.fx.clear(); anunciar(X.t('nueva_aviso')); pintar(); }
+let tReiniciar = 0;
+function reiniciarPulsado() {
+  if (S.fase === 'fin' || S.total === 0) { nueva(); return; }
+  if (!confirmando) { confirmando = 1; pintar(); clearTimeout(tReiniciar); tReiniciar = setTimeout(() => { confirmando = 0; pintar(); }, 4000); return; }
+  clearTimeout(tReiniciar); nueva();
+}
+
+// ---- guardado ---------------------------------------------------------------------------------------------------------------------------------------
+function guardar() { if (BOT || S.fase !== 'juego') return; X.store.set(CLAVE, { j: S.j, total: S.total, gastado: S.gastado, n: S.n, dec: S.dec, t: S.t, clics: S.clics }); }
+function limpiarGuardado() { if (!BOT) X.store.set(CLAVE, null); }
+function restaurar() {
+  if (BOT) return;
+  const d = X.store.get(CLAVE, null);
+  if (!d || !Array.isArray(d.n) || d.n.length !== NE || !Array.isArray(d.dec)) return;
+  const ok = [d.j, d.total, d.gastado, d.t, d.clics].every((v) => Number.isFinite(v) && v >= 0) && d.n.every((v) => Number.isInteger(v) && v >= 0) && d.dec.every((o) => o === 'a' || o === 'b') && d.dec.length <= ND;
+  if (!ok) return;
+  Object.assign(S, nuevaPartida(), { j: d.j, total: d.total, gastado: d.gastado, n: d.n.slice(), dec: d.dec.slice(), t: d.t, clics: d.clics });
+  if (ganado(S)) { S.fase = 'fin'; S.celebrado = true; }
+}
+
+// ---- el lienzo: la colonia -------------------------------------------------------------------------------------------------------------------------
+const W = 640, H = 340;
+function dibujarEdificio(i, x, y, a) {
+  g.save(); g.translate(x, y);
+  if (i === 0) { g.fillStyle = '#a8794a'; g.fillRect(-2, -16, 4, 18); g.fillStyle = '#7dffb3'; g.beginPath(); g.ellipse(0, -18, 7, 6, 0, 0, Math.PI * 2); g.fill(); }
+  else if (i === 1) { g.fillStyle = '#e8a74a'; g.beginPath(); g.arc(0, -8, 12, 0, Math.PI); g.fill(); g.fillStyle = '#7dffb3'; g.beginPath(); g.ellipse(0, -8, 12, 4, 0, 0, Math.PI * 2); g.fill(); }
+  else if (i === 2) { g.fillStyle = '#ff7fb6'; g.beginPath(); g.moveTo(-9, 0); g.lineTo(9, 0); g.lineTo(6, -18); g.lineTo(-6, -18); g.closePath(); g.fill(); g.fillStyle = 'rgba(255,255,255,.55)'; g.fillRect(-4, -14, 3, 9); }
+  else { g.fillStyle = '#b9a6ff'; g.fillRect(-14, -24, 28, 24); g.fillRect(-16, -32, 8, 10); g.fillRect(8, -32, 8, 10); g.fillStyle = '#ffe66b'; g.fillRect(-4, -12, 8, 12); g.beginPath(); g.moveTo(-3, -24); g.lineTo(0, -34); g.lineTo(3, -24); g.fill(); }
+  g.restore();
+}
+function dibujar(ts) {
+  const css = getComputedStyle(document.documentElement);
+  const surf = css.getPropertyValue('--surface').trim() || '#ffffff', line = css.getPropertyValue('--line').trim() || '#cfd9f0', ink = css.getPropertyValue('--ink-soft').trim() || '#4a5a7e';
+  const t = ts / 1000, calma = reduce();
+  g.save();
+  if (X.fx) { const o = X.fx.offset(); g.translate(o.x, o.y); }
+  g.clearRect(-20, -20, W + 40, H + 40);
+  g.fillStyle = surf; g.fillRect(-20, -20, W + 40, H + 40);
+  // cielo suave (un velo de color sobre el fondo del tema, claro u oscuro) y colinas
+  const cielo = g.createLinearGradient(0, 0, 0, H); cielo.addColorStop(0, 'rgba(120,190,255,.28)'); cielo.addColorStop(0.7, 'rgba(255,170,220,.10)'); cielo.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = cielo; g.fillRect(-20, -20, W + 40, H + 40);
+  if (!calma) { for (let k = 0; k < 9; k++) { const u = (t * 0.05 + k * 0.137) % 1, bx = 40 + ((k * 197) % 560) + Math.sin(t + k) * 8, by = 300 - u * 300; g.fillStyle = 'rgba(125,255,179,' + (0.35 * (1 - u)).toFixed(3) + ')'; g.beginPath(); g.arc(bx, by, 3 + (k % 3) * 2, 0, Math.PI * 2); g.fill(); } }
+  g.fillStyle = line; g.beginPath(); g.moveTo(0, 300); g.quadraticCurveTo(160, 250, 330, 296); g.quadraticCurveTo(500, 330, 640, 280); g.lineTo(640, 340); g.lineTo(0, 340); g.fill();
+  // la gelatina grande: crece con el progreso y se aplasta al batir
+  const prog = clamp(S.total / metaDe(S), 0, 1), sq = S.sq || 0, ond = calma ? 0 : Math.sin(t * 2.2) * 0.025;
+  const R = 78 + 62 * Math.sqrt(prog), sx = 1 + 0.14 * sq + ond, sy = 1 - 0.12 * sq - ond;
+  const cx = 320, cy = 252 - (R - 78) * 0.35;
+  g.fillStyle = 'rgba(0,0,0,.08)'; g.beginPath(); g.ellipse(cx, cy + R * 0.28, R * 0.95, R * 0.12, 0, 0, Math.PI * 2); g.fill();
+  g.save(); g.translate(cx, cy); g.scale(sx, sy);
+  const grad = g.createRadialGradient(-R * 0.3, -R * 0.4, R * 0.1, 0, 0, R);
+  grad.addColorStop(0, '#b6ffd4'); grad.addColorStop(1, '#2fbf72');
+  g.fillStyle = grad; g.beginPath(); g.moveTo(-R, 0); g.bezierCurveTo(-R, -R * 1.15, R, -R * 1.15, R, 0); g.bezierCurveTo(R, R * 0.3, -R, R * 0.3, -R, 0); g.fill();
+  g.fillStyle = 'rgba(255,255,255,.45)'; g.beginPath(); g.ellipse(-R * 0.4, -R * 0.55, R * 0.18, R * 0.1, -0.6, 0, Math.PI * 2); g.fill();
+  const parpadeo = !calma && (t * 1000) % 4300 < 140;
+  g.fillStyle = '#fff';
+  for (const ex of [-R * 0.3, R * 0.3]) { g.beginPath(); g.ellipse(ex, -R * 0.2, R * 0.13, parpadeo ? R * 0.02 : R * 0.17, 0, 0, Math.PI * 2); g.fill(); }
+  if (!parpadeo) { g.fillStyle = '#15203b'; for (const ex of [-R * 0.3, R * 0.3]) { g.beginPath(); g.arc(ex + R * 0.03, -R * 0.17, R * 0.065, 0, Math.PI * 2); g.fill(); } }
+  g.strokeStyle = '#15203b'; g.lineWidth = 3; g.lineCap = 'round'; g.beginPath(); g.arc(0, R * 0.02, R * 0.2, 0.15 * Math.PI, 0.85 * Math.PI); g.stroke();
+  if (S.fase === 'fin') {   // la corona
+    g.fillStyle = '#ffd23f'; g.beginPath(); g.moveTo(-R * 0.42, -R * 0.72); g.lineTo(-R * 0.42, -R * 1.0); g.lineTo(-R * 0.2, -R * 0.86); g.lineTo(0, -R * 1.08); g.lineTo(R * 0.2, -R * 0.86); g.lineTo(R * 0.42, -R * 1.0); g.lineTo(R * 0.42, -R * 0.72); g.closePath(); g.fill();
+    g.fillStyle = '#e04a34'; g.beginPath(); g.arc(0, -R * 0.82, R * 0.05, 0, Math.PI * 2); g.fill();
+  }
+  g.restore();
+  S.sq = Math.max(0, sq - 0.08);
+  // los edificios que tienes, en fila bajo la colina
+  for (let i = 0; i < NE; i++) {
+    const x0 = 40 + i * 150, mostrar = Math.min(S.n[i], 6);
+    for (let k = 0; k < mostrar; k++) dibujarEdificio(i, x0 + (k % 3) * 30, 296 + Math.floor(k / 3) * 18 - (calma ? 0 : Math.sin(t * 3 + k + i) * 1.5), 1);
+    if (S.n[i] > 0) { g.fillStyle = ink; g.font = FONT(15, 700); g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.fillText('×' + X.num(S.n[i]), x0 + 96, 320); }
+  }
+  g.restore();
+  if (X.fx) X.fx.draw(g, W, H);
+}
+// ---- el reloj: el mundo avanza en pasos fijos; si la pestaña estuvo dormida se recupera hasta 10 minutos ----------------------------------------------------
+let ultimo = 0, acc = 0, guardado = 0, tPint = 0;
+function avanzar(ms) { acc += ms; let n = 0; while (acc >= MS_PASO && n < 7000) { paso(S); acc -= MS_PASO; n++; } if (S.fase === 'fin' && !S.celebrado) coronar(); }
+function bucle(ts) {
+  const d = clamp(ts - (ultimo || ts), 0, 600000); ultimo = ts;
+  if (X.fx) X.fx.update(d / 1000);
+  avanzar(d);
+  if (ts - tPint > 120) { tPint = ts; pintar(); }
+  if (ts - guardado > 3000) { guardado = ts; guardar(); }
+  dibujar(ts);
+  requestAnimationFrame(bucle);
+}
+cv.addEventListener('pointerdown', (e) => { const r = cv.getBoundingClientRect(); batir((e.clientX - r.left) / r.width * W, (e.clientY - r.top) / r.height * H); e.preventDefault(); });
+$('btnBatir').addEventListener('click', () => batir(320, 160));
+$('btnNueva').addEventListener('click', nueva);
+$('btnReiniciar').addEventListener('click', reiniciarPulsado);
+addEventListener('keydown', (e) => {
+  if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+  if (e.code === 'Space') { if (e.target && e.target.tagName === 'BUTTON') return; e.preventDefault(); batir(320, 160); }
+  else if (/^Digit[1-9]$/.test(e.code)) {
+    const d = Number(e.code.slice(5));
+    if (d <= NE) comprar(d - 1);
+    else if (d === 5 || d === 6) decretar(d === 5 ? 'a' : 'b');
+  }
+});
+// con 4 edificios las teclas 5 y 6 son los decretos (un decreto solo se elige si hay uno pendiente)
+addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') guardar(); });
+addEventListener('pagehide', guardar);
+X.ui.muteButton($('tools')); X.ui.langButton($('tools')); X.ui.supportLink($('tools'));
+construir(); restaurar();
+X.onLang(textos); textos();
+if (!BOT) requestAnimationFrame(bucle); else dibujar(0);
+
+// ---- interfaz para pruebas y bots -------------------------------------------------------------------------------------------------------------------
+function foto() {
+  const k = pendiente(S), tasa = tasaDe(S);
+  return {
+    segundos: Math.round(S.t / 100) / 10, jalea: S.j, total: S.total, tasa, clic: clicDe(S), meta: metaDe(S), progreso: S.total / metaDe(S), fase: S.fase, clics: S.clics,
+    edificios: EDIF.map((ed, i) => ({ id: ed.id, n: S.n[i], costo: costoDe(S, i), tasa_unidad: ed.tasa * mults(S).edif[i] * mults(S).pasivo * mults(S).global, alcanza: S.j >= costoDe(S, i) })),
+    decretos: S.dec.slice(), riesgo: riesgo(S),
+    decreto: k < 0 || S.fase !== 'juego' ? null : { indice: k, opciones: ['a', 'b'].map((o) => Object.assign({ id: o }, simularOpcion(S, o))) },
+    siguiente_umbral: S.dec.length < ND ? UMBRAL[S.dec.length] : null,
+  };
+}
+window.__colonia = {
+  estado: foto,
+  avanzar: (ms) => avanzar(ms),
+  batir: (n) => { for (let i = 0; i < (n || 1); i++) batirEn(S); alRevisar(); },
+  comprar: (i) => { const r = comprarEn(S, i); alRevisar(); return r; },
+  decretar: (o) => { const r = decretarEn(S, o); alRevisar(); return r; },
+  guardar,
+};
+if (X.bots) {
+  X.bots.registrar({
+    juego: (window.JUEGO && window.JUEGO.id) || 'colonia', version: (window.JUEGO && window.JUEGO.version) || '',
+    reiniciar() { Object.assign(S, nuevaPartida()); S.celebrado = true; acc = 0; return {}; },
+    estado: foto,
+    acciones: () => [{ tipo: 'batir', veces: { min: 1, max: 20 } }, { tipo: 'comprar', edificio: { min: 0, max: NE - 1 } }, { tipo: 'decretar', opcion: ['a', 'b'] }, { tipo: 'esperar' }],
+    actuar(a) {
+      if (!a) return { valida: false, motivo: 'acción vacía' };
+      if (a.tipo === 'batir') { const n = clamp(Math.round(a.veces || 1), 1, 20); let v = 0; for (let i = 0; i < n; i++) v += batirEn(S); return { valida: true, jalea: v }; }
+      if (a.tipo === 'comprar') return Number.isInteger(a.edificio) && comprarEn(S, a.edificio) ? { valida: true } : { valida: false, motivo: 'no alcanza o el edificio no existe' };
+      if (a.tipo === 'decretar') return decretarEn(S, a.opcion) ? { valida: true } : { valida: false, motivo: 'no hay un decreto pendiente' };
+      return { valida: false, motivo: 'acción desconocida' };
+    },
+    avanzar(ms) { const n = Math.max(1, Math.round(ms / MS_PASO)); for (let i = 0; i < n; i++) paso(S); },
+    terminado: () => ({ fin: S.fase === 'fin', exito: S.fase === 'fin', motivo: S.fase === 'fin' ? 'coronacion' : '' }),
+    puntaje: () => Math.round(S.total),
+    invariantes() {
+      const v = [];
+      if (![S.j, S.total, S.gastado, S.t].every(Number.isFinite)) v.push('hay un número que no es finito');
+      if (S.j < -1e-6) v.push('la jalea quedó negativa: ' + S.j);
+      if (Math.abs(S.total - S.gastado - S.j) > 1e-3 * Math.max(1, S.total)) v.push('la jalea no se conserva: total ' + S.total + ', gastado ' + S.gastado + ', tienes ' + S.j);
+      if (!S.n.every((x) => Number.isInteger(x) && x >= 0)) v.push('un edificio tiene una cantidad inválida');
+      let esperados = 0; while (esperados < ND && UMBRAL[esperados] <= S.total) esperados++;
+      if (S.dec.length > esperados) v.push('hay más decretos (' + S.dec.length + ') que umbrales superados (' + esperados + ')');
+      return v;
+    },
+    resumen: () => ({ segundos_a_la_corona: S.fase === 'fin' ? S.t / 1000 : 0, decretos: S.dec.length, riesgo: riesgo(S), edificios: S.n.reduce((a, b) => a + b, 0), clics: S.clics, progreso: S.total / metaDe(S) }),
+  });
+}
+</script>

@@ -1,0 +1,12 @@
+{
+  "nombre": "canales",
+  "genero": "gestion",
+  "verbo": "conectar",
+  "objetivo": "sobrevivir",
+  "entrada": [
+    "arrastrar",
+    "teclado"
+  ],
+  "progresion": "puntaje-infinito",
+  "descripcion": "Gestión con trazo: unos moldes sueltan gelatinas de sabores y cada una debe llegar al plato de su sabor por un canal que se dibuja sobre una rejilla. La longitud del canal es el recurso (gelatina de canal que se recupera con el tiempo); cada día aparecen moldes y platos nuevos y se pierde cuando algo se desborda. El mapa sale de una semilla (por omisión la del día)."
+}

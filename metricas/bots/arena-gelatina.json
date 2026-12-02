@@ -6,42 +6,42 @@
     "mundo": {
       "aleatorio": {
         "errores": [],
-        "exitos": 1,
+        "exitos": 84,
         "motivos": {
-          "limite": 11,
-          "todo-descubierto": 1
+          "limite": 216,
+          "todo-descubierto": 84
         },
         "ms_simulados_p50": 120000.0,
-        "partidas": 12,
+        "partidas": 300,
         "pasos_p50": 1200.0,
-        "puntaje_prom": 0.333,
+        "puntaje_prom": 1.12,
         "resumen": {
           "colocadas": {
-            "n": 12,
-            "p50": 20501.5
+            "n": 300,
+            "p50": 20234.5
           },
           "cuando.barro": {
-            "n": 1,
-            "p50": 515
+            "n": 84,
+            "p50": 610.0
           },
           "cuando.estanque": {
-            "n": 1,
-            "p50": 1580
+            "n": 84,
+            "p50": 1525.0
           },
           "cuando.isla": {
-            "n": 1,
-            "p50": 1785
+            "n": 84,
+            "p50": 1757.5
           },
           "cuando.montana": {
-            "n": 1,
-            "p50": 275
+            "n": 84,
+            "p50": 377.5
           },
           "descubrimientos": {
-            "n": 12,
+            "n": 300,
             "p50": 0.0
           }
         },
-        "tasa": 0.0833,
+        "tasa": 0.28,
         "violaciones": []
       },
       "explorador": {
@@ -85,37 +85,37 @@
       },
       "torpe": {
         "errores": [],
-        "exitos": 12,
+        "exitos": 300,
         "motivos": {
-          "todo-descubierto": 12
+          "todo-descubierto": 300
         },
-        "ms_simulados_p50": 33200.0,
-        "partidas": 12,
-        "pasos_p50": 332.0,
+        "ms_simulados_p50": 15900.0,
+        "partidas": 300,
+        "pasos_p50": 159.0,
         "puntaje_prom": 4.0,
         "resumen": {
           "colocadas": {
-            "n": 12,
-            "p50": 9732.5
+            "n": 300,
+            "p50": 5117.0
           },
           "cuando.barro": {
-            "n": 12,
-            "p50": 415.0
+            "n": 300,
+            "p50": 410.0
           },
           "cuando.estanque": {
-            "n": 12,
-            "p50": 1777.5
+            "n": 300,
+            "p50": 757.5
           },
           "cuando.isla": {
-            "n": 12,
-            "p50": 1990.0
+            "n": 300,
+            "p50": 950.0
           },
           "cuando.montana": {
-            "n": 12,
+            "n": 300,
             "p50": 140.0
           },
           "descubrimientos": {
-            "n": 12,
+            "n": 300,
             "p50": 4.0
           }
         },
@@ -125,8 +125,9 @@
     }
   },
   "factor": 1,
-  "huella_html": "2b914a1787ca3dd950b79a5cbb5b2fd1ca1e02d4b3b63cda10cefddd284499b0",
+  "huella_html": "a3aea4e951862b517fc1ab3923ab7b2bea993160d1dea00a64e231eade3ad6f4",
   "juego": "arena-gelatina",
+  "minimo": 300,
   "politicas": {
     "base": "aleatorio",
     "humano": "torpe",

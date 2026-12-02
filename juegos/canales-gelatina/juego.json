@@ -1,0 +1,291 @@
+{
+  "id": "canales-gelatina",
+  "plantilla": "canales",
+  "version": "0.1.0",
+  "idiomas": ["es", "en", "zh"],
+  "paquetes": [],
+  "fuentes": ["Fredoka", "Nunito Sans"],
+  "apoyo_url": "",
+  "motor": ["accesible", "efectos", "bots"],
+  "necesidades_motor": [],
+  "parametros": {
+    "dia_s": 25,
+    "meta_dias": 12,
+    "velocidad": 2.4,
+    "presupuesto_inicial": 14,
+    "presupuesto_max": 30,
+    "recarga_s": 0.9,
+    "cola_molde": 6,
+    "cola_plato": 6,
+    "consumo_s": 1.5,
+    "ritmo_inicial_s": 6,
+    "ritmo_minimo_s": 3.4,
+    "ritmo_baja_s": 0.3,
+    "max_moldes": 6,
+    "max_platos": 8
+  },
+  "textos": {
+    "es": {
+      "titulo": "Canales Gelatina",
+      "aria_juego": "Rejilla de canales: arrastra de un molde a su plato para trazar un canal",
+      "ayuda": "Arrastra desde un molde hasta el plato del mismo sabor y la misma forma. Cada tramo cuesta gelatina de canal, que se recupera con el tiempo. Toca un canal para quitarlo. Con teclado: flechas para mover el cursor, espacio para empezar y terminar un canal, Escape para cancelar.",
+      "reintentar": "Reintentar este mapa",
+      "mapa_libre": "Mapa libre",
+      "reiniciar": "Reiniciar mapa",
+      "dia": "Día {n} de {m}",
+      "entregas": "Entregas: {n}",
+      "mapa_dia": "Mapa del día {f}",
+      "mapa_libre_n": "Mapa libre n.º {n}",
+      "gelatina": "Gelatina de canal: {n} de {m}",
+      "gelatina_aria": "Gelatina de canal disponible",
+      "completado": "¡Mapa completado!",
+      "meta": "Meta: llegar al día {m}",
+      "pista_conectar": "Hay un molde de {sabor} sin canal: arrastra de él hasta un plato de {sabor}.",
+      "pista_todo": "Todo conectado. Espera al siguiente molde.",
+      "fin_titulo": "Se desbordó",
+      "fin_titulo_ok": "Terminaste el mapa",
+      "perdiste_molde": "Un molde de {sabor} se llenó sin canal.",
+      "perdiste_plato": "Un plato de {sabor} recibió más de lo que alcanzaba a comer.",
+      "fin_datos": "Llegaste al día {d} con {n} entregas.",
+      "mejor": "Mejor: {n} entregas",
+      "canal_ok": "Canal listo: costó {n} de gelatina.",
+      "error_gelatina": "No alcanza la gelatina de canal: ese canal cuesta {n}.",
+      "error_destino": "El canal tiene que terminar en un plato del mismo sabor.",
+      "error_canal": "Ese canal no se puede trazar así.",
+      "canal_quitado": "Canal quitado: te devuelven {n} de gelatina.",
+      "trazando": "Trazando canal de {sabor}",
+      "cancelado": "Canal cancelado",
+      "celda_molde": "Molde de {sabor}, {cola} esperando",
+      "celda_plato": "Plato de {sabor}, {cola} en cola",
+      "celda_canal": "Canal",
+      "reintento": "Mismo mapa, otra vez",
+      "mapa_nuevo": "Mapa nuevo",
+      "completado_aviso": "¡Mapa completado! Puedes seguir mientras aguantes.",
+      "aviso_molde": "Apareció un molde de {sabor}",
+      "aviso_plato": "Apareció un plato de {sabor}",
+      "s_fresa": "fresa",
+      "s_limon": "limón",
+      "s_uva": "uva",
+      "s_menta": "menta"
+    },
+    "en": {
+      "titulo": "Jelly Channels",
+      "aria_juego": "Channel grid: drag from a mold to its plate to lay a channel",
+      "ayuda": "Drag from a mold to the plate with the same flavor and shape. Each segment costs channel jelly, which comes back over time. Tap a channel to remove it. With keyboard: arrows move the cursor, space starts and ends a channel, Escape cancels.",
+      "reintentar": "Retry this map",
+      "mapa_libre": "Free map",
+      "reiniciar": "Restart map",
+      "dia": "Day {n} of {m}",
+      "entregas": "Deliveries: {n}",
+      "mapa_dia": "Map of the day {f}",
+      "mapa_libre_n": "Free map no. {n}",
+      "gelatina": "Channel jelly: {n} of {m}",
+      "gelatina_aria": "Channel jelly available",
+      "completado": "Map completed!",
+      "meta": "Goal: reach day {m}",
+      "pista_conectar": "A {sabor} mold has no channel: drag from it to a {sabor} plate.",
+      "pista_todo": "All connected. Wait for the next mold.",
+      "fin_titulo": "It overflowed",
+      "fin_titulo_ok": "You finished the map",
+      "perdiste_molde": "A {sabor} mold filled up with no channel.",
+      "perdiste_plato": "A {sabor} plate got more than it could eat.",
+      "fin_datos": "You reached day {d} with {n} deliveries.",
+      "mejor": "Best: {n} deliveries",
+      "canal_ok": "Channel ready: it cost {n} jelly.",
+      "error_gelatina": "Not enough channel jelly: that channel costs {n}.",
+      "error_destino": "The channel has to end on a plate of the same flavor.",
+      "error_canal": "That channel cannot be laid like that.",
+      "canal_quitado": "Channel removed: you get {n} jelly back.",
+      "trazando": "Laying a {sabor} channel",
+      "cancelado": "Channel cancelled",
+      "celda_molde": "{sabor} mold, {cola} waiting",
+      "celda_plato": "{sabor} plate, {cola} in line",
+      "celda_canal": "Channel",
+      "reintento": "Same map, again",
+      "mapa_nuevo": "New map",
+      "completado_aviso": "Map completed! Keep going as long as you can.",
+      "aviso_molde": "A {sabor} mold appeared",
+      "aviso_plato": "A {sabor} plate appeared",
+      "s_fresa": "strawberry",
+      "s_limon": "lemon",
+      "s_uva": "grape",
+      "s_menta": "mint"
+    },
+    "zh": {
+      "titulo": "果冻水道",
+      "aria_juego": "水道网格：从模具拖到对应的盘子来铺设水道",
+      "ayuda": "从模具拖到口味和形状相同的盘子。每一段水道消耗水道果冻，它会随时间恢复。点击水道可以拆掉。键盘操作：方向键移动光标，空格键开始和结束水道，Esc 键取消。",
+      "reintentar": "重试这张地图",
+      "mapa_libre": "随机地图",
+      "reiniciar": "重新开始地图",
+      "dia": "第 {n} 天 / {m}",
+      "entregas": "送达：{n}",
+      "mapa_dia": "今日地图 {f}",
+      "mapa_libre_n": "随机地图 {n}",
+      "gelatina": "水道果冻：{n} / {m}",
+      "gelatina_aria": "可用的水道果冻",
+      "completado": "地图完成！",
+      "meta": "目标：坚持到第 {m} 天",
+      "pista_conectar": "有一个{sabor}模具还没有水道：从它拖到{sabor}盘子。",
+      "pista_todo": "全部接通。等待下一个模具。",
+      "fin_titulo": "溢出来了",
+      "fin_titulo_ok": "你完成了地图",
+      "perdiste_molde": "一个{sabor}模具没有水道，装满了。",
+      "perdiste_plato": "一个{sabor}盘子收到的比它吃得下的多。",
+      "fin_datos": "你坚持到第 {d} 天，送达 {n} 个。",
+      "mejor": "最佳：送达 {n} 个",
+      "canal_ok": "水道铺好了：花了 {n} 果冻。",
+      "error_gelatina": "水道果冻不够：这条水道要花 {n}。",
+      "error_destino": "水道必须结束在同口味的盘子上。",
+      "error_canal": "这条水道不能这样铺。",
+      "canal_quitado": "水道已拆掉：退回 {n} 果冻。",
+      "trazando": "正在铺设{sabor}水道",
+      "cancelado": "已取消水道",
+      "celda_molde": "{sabor}模具，{cola} 个在等待",
+      "celda_plato": "{sabor}盘子，{cola} 个在排队",
+      "celda_canal": "水道",
+      "reintento": "同一张地图，再来一次",
+      "mapa_nuevo": "新地图",
+      "completado_aviso": "地图完成！能撑多久就继续玩吧。",
+      "aviso_molde": "出现了一个{sabor}模具",
+      "aviso_plato": "出现了一个{sabor}盘子",
+      "s_fresa": "草莓",
+      "s_limon": "柠檬",
+      "s_uva": "葡萄",
+      "s_menta": "薄荷"
+    }
+  },
+  "portada": {
+    "color_a": "#9b6bff",
+    "color_b": "#ff5b7f",
+    "lema": { "es": "Traza. Conecta. Aguanta.", "en": "Draw. Connect. Hold on.", "zh": "铺设，连接，坚持。" },
+    "selector": "#cv"
+  },
+  "ia": { "codigo": true, "graficos": true, "texto": true, "sonido": false },
+  "precio": { "modo": "donar", "sugerido_usd": 2 },
+  "etiquetas": [
+    "Casual",
+    "Management",
+    "Puzzle",
+    "Strategy",
+    "Cute",
+    "Colorful",
+    "Singleplayer",
+    "2D",
+    "Mouse",
+    "Relaxing"
+  ],
+  "clasificacion": "Apto para todo público: sin violencia, sin lenguaje fuerte, sin compras dentro del juego.",
+  "ficha": {
+    "es": {
+      "titulo": "Canales Gelatina",
+      "corta": "Traza canales para que cada gelatina llegue a su plato antes de que todo se desborde.",
+      "controles": "Arrastra desde un molde hasta el plato de su mismo sabor (ratón o dedo); toca un canal para quitarlo. Con teclado: flechas para mover el cursor, espacio para empezar y terminar un canal, Escape para cancelar.",
+      "larga": "Un juego de gestión con trazo que se juega directo en el navegador, sin descargas ni registro. Unos moldes sueltan gelatinas de sabores y cada una debe llegar al plato de su sabor por un canal que dibujas tú.\n\n**Cómo funciona**\n\n- Arrastra desde un molde hasta el plato del mismo sabor (y de la misma forma: se puede jugar sin distinguir colores).\n- Cada tramo del canal cuesta gelatina de canal, que se recupera con el tiempo: la longitud es el recurso. Los canales no se pueden cruzar.\n- Cada día aparecen moldes y platos nuevos. Un molde sin canal se desborda; un plato al que llegan más gelatinas de las que alcanza a comer, también.\n- Llega al día 12 para completar el mapa, y sigue mientras aguantes.\n- Cada entrega suena como una nota de la escala; cuando algo está a punto de desbordarse, suena mal.\n- Hay un mapa nuevo cada día.\n\n**Detalles**\n\n- Funciona en celular y en computadora, con dedo, ratón o teclado.\n- Español, inglés y chino.\n- Sin anuncios, sin cuentas, sin compras dentro del juego.\n\n**Versión inicial**\n\nEs una primera versión, en crudo: todavía le faltan música de fondo, puentes para cruzar canales y más sabores. La seguimos mejorando."
+    },
+    "en": {
+      "titulo": "Jelly Channels",
+      "corta": "Lay channels so every jelly reaches its plate before everything overflows.",
+      "controles": "Drag from a mold to the plate with the same flavor (mouse or finger); tap a channel to remove it. With keyboard: arrows move the cursor, space starts and ends a channel, Escape cancels.",
+      "larga": "A path-drawing management game you play right in the browser, with no downloads or sign-up. Molds drop jellies of different flavors and each one has to reach the plate of its flavor through a channel that you draw.\n\n**How it works**\n\n- Drag from a mold to the plate with the same flavor (and the same shape: you can play without telling colors apart).\n- Each segment of the channel costs channel jelly, which comes back over time: length is the resource. Channels cannot cross.\n- New molds and plates appear every day. A mold with no channel overflows; so does a plate that receives more jellies than it can eat.\n- Reach day 12 to complete the map, and keep going as long as you last.\n- Each delivery sounds like a note of the scale; when something is about to overflow, it sounds wrong.\n- There is a new map every day.\n\n**Details**\n\n- Works on phones and computers, with finger, mouse or keyboard.\n- Spanish, English and Chinese.\n- No ads, no accounts, no in-game purchases.\n\n**First version**\n\nThis is an early, rough version: it still lacks background music, bridges to cross channels and more flavors. We keep improving it."
+    },
+    "zh": {
+      "titulo": "果冻水道",
+      "corta": "铺设水道，让每块果冻在一切溢出之前到达自己的盘子。",
+      "controles": "用鼠标或手指从模具拖到同口味的盘子；点击水道可以拆掉。键盘操作：方向键移动光标，空格键开始和结束水道，Esc 键取消。",
+      "larga": "一款直接在浏览器里玩的划线管理游戏，无需下载，无需注册。模具会放出不同口味的果冻，每块都要沿着你画的水道到达自己口味的盘子。\n\n**玩法**\n\n- 从模具拖到同口味、同形状的盘子（不用分辨颜色也能玩）。\n- 水道的每一段都要消耗水道果冻，它会随时间恢复：长度就是资源。水道不能交叉。\n- 每天都会出现新的模具和盘子。没有水道的模具会溢出；收到的果冻超过吃得下的盘子也会溢出。\n- 坚持到第 12 天就算完成地图，之后能撑多久就继续玩。\n- 每次送达都会奏出音阶里的一个音；快要溢出时，声音会变难听。\n- 每天都有新地图。\n\n**细节**\n\n- 手机和电脑都能玩，可用手指、鼠标或键盘。\n- 支持西班牙语、英语和中文。\n- 没有广告，不用账号，没有游戏内购买。\n\n**初始版本**\n\n这是粗糙的第一版：还缺少背景音乐、可以跨越水道的桥和更多口味。我们会继续改进。"
+    }
+  },
+  "difusion": {
+    "es": {
+      "post_corto": "Una IA me dejó dirigir el tráfico de gelatinas y, aun así, la ciudad se me desborda como mi bandeja de entrada. ¿Hasta qué día aguantas? Gratis, en el navegador:\n{enlace}\n{ia}",
+      "post_comunidad_titulo": "Hice un juego de trazar canales para que cada gelatina llegue a su plato (gratis, en el navegador)",
+      "post_comunidad": "Hola. Les comparto Canales Gelatina, un juego de gestión con trazo para el navegador, sin descargas ni registro. Arrastran canales desde cada molde hasta el plato de su mismo sabor y forma, con gelatina de canal que se recupera con el tiempo. Cada día aparecen moldes y platos nuevos, y si algo se desborda, se acabó. Hay un mapa nuevo cada día. Es una versión inicial, en crudo, y la vamos a ir mejorando. Una IA hizo las reglas, así que si el tráfico se pone raro es culpa suya.\n\nMe interesa saber: ¿hasta qué día llegaron? ¿Qué le agregarían: puentes, más sabores, otro tipo de plato?\n\n{ia}\n\nJuego: {enlace}",
+      "guion_video": [
+        "0-2 s · Texto en pantalla: «Traza. Conecta. Aguanta.». Un molde y un plato en la rejilla.",
+        "2-10 s · Un dedo arrastra el canal del molde al plato; las gelatinas empiezan a viajar.",
+        "10-16 s · Aparecen más moldes y platos; los canales se acomodan sin cruzarse.",
+        "16-20 s · Un molde se llena a punto de desbordarse. El nombre del juego con «Gratis en el navegador». Sin música con derechos."
+      ],
+      "mensaje_clase": "Les comparto otro juego que armé: Canales Gelatina. Un juego de gestión con trazo para el navegador, sin descargas ni registro. Pruébalo: {enlace}",
+      "devlog_titulo": "Canales Gelatina ya está disponible",
+      "devlog": "Canales Gelatina ya se puede jugar. Un juego de gestión con trazo para el navegador, sin descargas ni registro.\n\nPrimera versión, en crudo: cuatro sabores con forma y color, canales que cuestan gelatina de canal, moldes y platos nuevos cada día, mapa del día, control con ratón, dedo o teclado y una nota de la escala en cada entrega. En español, inglés y chino.\n\nQué sigue: lo seguiremos mejorando. Si tienes una idea, cuéntala en los comentarios.\n\n{ia}",
+      "descripcion_video": "Una IA me dejó dirigir el tráfico de gelatinas y, aun así, la ciudad se me desborda como mi bandeja de entrada. Gratis en el navegador. {ia}"
+    },
+    "en": {
+      "post_corto": "An AI let me direct the jelly traffic and my city still overflows like my inbox. How many days can you last? Free, in your browser:\n{enlace}\n{ia}",
+      "post_comunidad_titulo": "I made a game of laying channels so every jelly reaches its plate (free, in the browser)",
+      "post_comunidad": "Hi. Sharing Jelly Channels, a path-drawing management game for the browser, with no downloads or sign-up. You drag channels from each mold to the plate with the same flavor and shape, using channel jelly that comes back over time. New molds and plates appear every day, and if anything overflows, it is over. There is a new map every day. It is an early, rough version and we will keep improving it. An AI wrote the rules, so if the traffic gets weird it is its fault.\n\nI would love to know: which day did you reach? What would you add: bridges, more flavors, another kind of plate?\n\n{ia}\n\nGame: {enlace}",
+      "guion_video": [
+        "0-2 s · On-screen text: «Draw. Connect. Hold on.». One mold and one plate on the grid.",
+        "2-10 s · A finger drags the channel from the mold to the plate; the jellies start traveling.",
+        "10-16 s · More molds and plates appear; the channels fit together without crossing.",
+        "16-20 s · A mold fills up, about to overflow. The game name with «Free in the browser». No licensed music."
+      ],
+      "mensaje_clase": "Sharing another game I made: Jelly Channels. A path-drawing management game for the browser, with no downloads or sign-up. Try it: {enlace}",
+      "devlog_titulo": "Jelly Channels is out",
+      "devlog": "Jelly Channels is now playable. A path-drawing management game for the browser, with no downloads or sign-up.\n\nFirst, rough version: four flavors with shape and color, channels that cost channel jelly, new molds and plates every day, map of the day, mouse, finger or keyboard controls and a scale note on every delivery. In Spanish, English and Chinese.\n\nWhat is next: we will keep improving it. If you have an idea, tell us in the comments.\n\n{ia}",
+      "descripcion_video": "An AI let me direct the jelly traffic and my city still overflows like my inbox. Free in the browser. {ia}"
+    },
+    "zh": {
+      "post_corto": "AI让我来指挥果冻交通，结果城市还是像我的收件箱一样溢出来了。 你能撑到第几天？ 浏览器里免费玩：\n{enlace}\n{ia}",
+      "post_comunidad_titulo": "我做了一个铺设水道、让每块果冻到达盘子的小游戏（免费，浏览器里玩）",
+      "post_comunidad": "大家好。分享一下《果冻水道》，一款在浏览器里玩的划线管理游戏，无需下载，无需注册。你从每个模具拖出水道，连到同口味同形状的盘子，水道果冻会随时间恢复。每天都会出现新的模具和盘子，一旦有东西溢出，就结束了。每天都有新地图。这是粗糙的初始版本，我们会继续改进。规则是AI写的，所以如果交通变得奇怪，那是它的错。\n\n想听听大家的意见：你们撑到了第几天？想加什么：桥、更多口味，还是别的盘子？\n\n{ia}\n\n游戏：{enlace}",
+      "guion_video": [
+        "0-2 秒：屏幕文字：“铺设，连接，坚持”。网格上有一个模具和一个盘子。",
+        "2-10 秒：手指把水道从模具拖到盘子；果冻开始移动。",
+        "10-16 秒：出现更多模具和盘子；水道互不交叉地排开。",
+        "16-20 秒：一个模具快要装满溢出。游戏名和“浏览器里免费玩”。不用有版权的音乐。"
+      ],
+      "mensaje_clase": "分享我做的另一个游戏：《果冻水道》。一款在浏览器里玩的划线管理游戏，无需下载，无需注册。试试看：{enlace}",
+      "devlog_titulo": "《果冻水道》上线了",
+      "devlog": "《果冻水道》现在可以玩了。一款在浏览器里玩的划线管理游戏，无需下载，无需注册。\n\n初始版本（粗糙）：四种口味（有形状和颜色）、消耗水道果冻的水道、每天出现新的模具和盘子、今日地图、支持鼠标、手指或键盘，每次送达奏出一个音阶音。支持西班牙语、英语和中文。\n\n接下来：我们会继续改进。如果你有想法，请在评论里告诉我们。\n\n{ia}",
+      "descripcion_video": "AI让我来指挥果冻交通，结果城市还是像我的收件箱一样溢出来了。 浏览器里免费玩。{ia}"
+    }
+  },
+  "lanzamiento": {
+    "orden": 7,
+    "despues_de": "colonia-gelatina",
+    "espera_semanas": "0 (salida en crudo autorizada por Max el 1 de diciembre de 2026)"
+  },
+  "originalidad": {
+    "riesgo_portales": "alto",
+    "referencias": ["Mini Motorways", "Mini Metro"],
+    "motivo": "El género de conectar orígenes con destinos trazando rutas lo popularizaron Mini Motorways y Mini Metro (de un estudio que vigila las copias), así que la base no es nueva y el riesgo en portales es alto. Para no ser un clon: nombre sin «Mini», «Motorways» ni «Metro»; una rejilla de gelatina y no un mapa cenital de ciudad; la longitud del canal es el recurso; cada entrega suena como una nota de la escala; y el mapa del día sale de una semilla por fecha. Es un diferenciador moderado y no debe subirse a portales.",
+    "diferenciador": {
+      "es": "un juego de trazo donde la longitud del canal es el recurso, cada sabor tiene forma además de color, cada entrega toca una nota de la escala y hay un mapa nuevo cada día, con control solo con teclado y textos en español, inglés y chino.",
+      "en": "a path-drawing game where channel length is the resource, every flavor has a shape as well as a color, every delivery plays a note of the scale and there is a new map every day, with keyboard-only control and text in Spanish, English and Chinese.",
+      "zh": "一款划线游戏：水道的长度就是资源，每种口味除了颜色还有形状，每次送达奏出音阶里的一个音，每天都有新地图；可只用键盘操作；支持西班牙语、英语和中文。"
+    }
+  },
+  "mecanica": {
+    "genero": "gestion",
+    "verbo": "conectar",
+    "objetivo": "sobrevivir",
+    "entrada": ["arrastrar", "teclado"],
+    "progresion": "puntaje-infinito",
+    "ambientacion": "Una rejilla pastel donde moldes de colores sueltan gelatinas que viajan por tubos translúcidos hasta platos con su misma forma.",
+    "arte": "Rejilla dibujada en canvas con el código del juego (moldes, platos, canales de gelatina y confeti); cada sabor tiene color y forma; sin imágenes externas.",
+    "sistemas": []
+  },
+  "creacion": {
+    "herramientas": [
+      "Claude (Anthropic): programación, gráficos y textos del juego, el balance de las reglas y sus pruebas automáticas (incluidas las pruebas con bots que trazan los canales)."
+    ],
+    "decisiones_dueno": [
+      "Autorizó el 18 de noviembre de 2026 que la fábrica construya, sin preguntar, el siguiente juego que recomiende el rumbo (y puede vetarlo); dio su visto bueno al análisis de originalidad de este juego. El 1 de diciembre de 2026 pidió sacar este juego en crudo y mejorarlo sobre la marcha."
+    ],
+    "decisiones_claude": [
+      "El concepto (canales sobre rejilla con gelatina de canal como recurso), los cuatro sabores con forma y color, las reglas de desborde, el ritmo de los días, el mapa del día con semilla por fecha, los textos en tres idiomas y el estilo visual."
+    ]
+  },
+  "prueba": { "escenario": "canales" },
+  "novedades": [
+    {
+      "version": "0.1.0",
+      "es": "Primera versión, en crudo: cuatro sabores con forma y color, canales que cuestan gelatina de canal, moldes y platos nuevos cada día, mapa del día, control con ratón, dedo o teclado y una nota de la escala en cada entrega. En español, inglés y chino.",
+      "en": "First, rough version: four flavors with shape and color, channels that cost channel jelly, new molds and plates every day, map of the day, mouse, finger or keyboard controls and a scale note on every delivery. In Spanish, English and Chinese.",
+      "zh": "初始版本（粗糙）：四种口味（有形状和颜色）、消耗水道果冻的水道、每天出现新的模具和盘子、今日地图、支持鼠标、手指或键盘，每次送达奏出一个音阶音。支持西班牙语、英语和中文。"
+    }
+  ]
+}

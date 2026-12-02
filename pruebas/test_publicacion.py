@@ -468,6 +468,34 @@ class PruebasCompuertas(Base):
         self.p.politica(lambda d: d['ritmo'].update(excepcion={'juegos': ['torre-gelatina'], 'origen': 'Max, prueba'}))
         self.assertEqual(razones(), [])
 
+    def test_la_excepcion_tambien_deja_salir_en_crudo_sin_el_nivel_minimo_pero_no_el_resto_de_la_calidad(self):
+        from unittest import mock
+        self.p.editar('publicacion/sitio.json', lambda d: d['juegos'].append('torre-gelatina'))
+        self.p.regenerar_sitio()
+        falso = ['calidad: este juego está en el nivel 1 y el motor exige al menos el 5 (uno más que el mejor juego ya publicado). Falta → nivel 2: accesible',
+                 'motor: el informe de pruebas del motor ya no está vigente']
+
+        def razones():
+            ctx, plan, problemas = self.p.plan('torre-gelatina', solo={'sitio-propio'})
+            self.assertEqual(problemas, [])
+            with mock.patch('motor.compuerta', return_value=list(falso)):
+                return nucleo.compuertas(ctx, plan, problemas, self.p.reloj())
+        r = razones()
+        self.assertTrue(any(x.startswith('calidad:') for x in r) and any(x.startswith('motor:') for x in r), r)
+        self.p.politica(lambda d: d['ritmo'].update(excepcion={'juegos': ['torre-gelatina'], 'origen': 'Max, prueba'}))
+        r = razones()
+        self.assertFalse(any(x.startswith('calidad:') for x in r), 'en crudo no se exige el nivel mínimo')
+        self.assertTrue(any(x.startswith('motor:') for x in r), 'lo demás de la calidad del motor sigue exigiéndose')
+
+    def test_un_juego_nuevo_no_sale_sin_pasar_por_la_maquina_de_bots_pero_los_heredados_si(self):
+        def razones():
+            ctx, plan, problemas = self.p.plan(JUEGO, solo={'sitio-propio'})
+            return nucleo.compuertas(ctx, plan, problemas, self.p.reloj())
+        self.assertFalse(any(x.startswith('bots:') for x in razones()), 'un juego heredado salió antes de que existiera la máquina de bots')
+        self.p.editar('motor/piso.json', lambda d: d.update(heredados=[]))
+        r = razones()
+        self.assertTrue(any(x.startswith('bots:') and 'bots.js' in x for x in r), r)
+
     def test_ejecutar_se_niega_si_hay_razones(self):
         self.p.editar('publicacion/sitio.json', lambda d: d.update(contacto=''))
         self.p.regenerar_sitio()
@@ -1179,9 +1207,12 @@ class PruebasCabeceraIconosYMarco(Base):
             html = self.leer(rel)
             for linea in gen.ICONOS_CAB:
                 self.assertIn(linea, html, rel)
-        self.assertIn('<link rel="icon" href="/favicon.ico" sizes="32x32">', gen.ICONOS_CAB, 'Safari no usa SVG en la pestaña: necesita el .ico')
-        self.assertIn('<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">', gen.ICONOS_CAB, 'y un PNG de 32 px, lo más seguro en la pestaña de Safari')
-        self.assertIn('<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">', gen.ICONOS_CAB)
+        v = gen.ICONOS_V
+        self.assertRegex(v, r'^[0-9a-f]{8}$', 'la versión sale del dibujo del ícono')
+        self.assertIn('<link rel="icon" href="/favicon.ico?v=%s" sizes="32x32">' % v, gen.ICONOS_CAB, 'Safari no usa SVG en la pestaña: necesita el .ico')
+        self.assertIn('<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=%s">' % v, gen.ICONOS_CAB, 'y un PNG de 32 px, lo más seguro en la pestaña de Safari')
+        self.assertIn('<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=%s">' % v, gen.ICONOS_CAB)
+        self.assertIn('<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=%s">' % v, gen.ICONOS_CAB, 'cada ícono lleva la versión: Safari recuerda por página lo que encontró y con una dirección nueva vuelve a pedirlo')
 
     def test_los_iconos_declarados_existen_son_los_de_marca_y_el_manifiesto_es_valido(self):
         dist = self.p.raiz / 'dist' / 'sitio'
@@ -1572,7 +1603,7 @@ def idea(iid, genero, verbo, objetivo, entrada, progresion, riesgo='medio', cost
 
 # Un género que la fábrica todavía no tiene: las pruebas de rumbo lo usan como «idea nueva» frente a los juegos reales de juegos/.
 # Cuando se construya un juego con ese género, hay que cambiarlo aquí por otro que siga sin existir.
-GENERO_SIN_CONSTRUIR = ('idle-incremental', 'elegir', 'construir-algo')
+GENERO_SIN_CONSTRUIR = ('aventura-narrativa', 'elegir', 'descubrir')
 
 # dos ideas que comparten rasgos, una con guerreros-gelatina y la otra con torre-gelatina, y por lo demás iguales
 IDEA_COMO_GUERREROS = idea('cercana-a-guerreros', 'tiro-arcade', 'colocar', 'sobrevivir', ['arrastrar'], 'niveles-con-oro')
@@ -2303,7 +2334,7 @@ class PruebasRumbo(BaseMetricas):
 
     def test_explorar_prefiere_lo_nuevo_barato_y_con_menos_riesgo_de_clon(self):
         self.ideas([idea('cara-y-arriesgada', *GENERO_SIN_CONSTRUIR, ['toque'], 'desbloqueos', riesgo='alto', costo='alto'),
-                    idea('barata-y-segura', 'sandbox-creativo', 'dibujar', 'descubrir', ['arrastrar'], 'desbloqueos', riesgo='bajo', costo='bajo'),
+                    idea('barata-y-segura', 'puzzle-palabras', 'conectar', 'aprender', ['arrastrar'], 'desbloqueos', riesgo='bajo', costo='bajo'),
                     idea('media', 'cartas', 'combinar', 'resolver-nivel', ['clic'], 'campana')])
         self.assertEqual([c['id'] for c in self.recomendar()['ranking']], ['barata-y-segura', 'media', 'cara-y-arriesgada'])
 

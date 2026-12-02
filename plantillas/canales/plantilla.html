@@ -1,0 +1,504 @@
+<style>
+/* Plantilla «canales» (gestión con trazo): unos moldes sueltan gelatinas de sabores y cada una debe llegar al plato de su sabor por un canal que dibujas sobre la
+   rejilla. El canal se paga con «gelatina de canal», que se recupera con el tiempo: su longitud es el recurso. Cada día aparecen moldes y platos nuevos; se pierde
+   cuando un molde sin canal se desborda o un plato recibe más de lo que alcanza a comer. Cada sabor tiene su forma además de su color (se juega sin distinguir colores).
+   El mapa sale de una semilla: por omisión la del día (el mismo mapa para todas las personas), compartible sin servidor.
+   Lo que conserva del andamio:
+   · colores como variables, con tema claro y oscuro (el fondo del body siempre explícito)
+   · todo texto visible sale de X.t('clave') y se rellena de nuevo con X.onLang (los textos viven en juego.json → textos, en cada idioma)
+   · números con X.num; fuente del lienzo con FONT() (trae la tipografía china del sistema)
+   · el estado para las pruebas se expone en window.__canales; los bots juegan con el adaptador de GGX.bots (tiempo simulado, determinista)
+   · sin conexiones externas, sin Google Fonts: la fábrica incrusta las tipografías */
+:root {
+  --bg: #f1f5ff; --surface: #ffffff; --ink: #15203b; --ink-soft: #4a5a7e; --line: #cfd9f0; --accent: #2f6bdc; --accent-ink: #ffffff; --focus: #1b5fe0; --ok: #1f8f50; --warn: #b4531a; --card: #f7f9ff;
+  --cjk: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", "WenQuanYi Micro Hei";
+  --font-display: 'Fredoka', var(--cjk), 'Trebuchet MS', system-ui, sans-serif;
+  --font-body: 'Nunito Sans', var(--cjk), system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #0b1020; --surface: #141b33; --ink: #e6ecff; --ink-soft: #9fb0d9; --line: #29345c; --focus: #8db0ff; --ok: #5fd08f; --warn: #ffb27a; --card: #101730; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #0b1020; --surface: #141b33; --ink: #e6ecff; --ink-soft: #9fb0d9; --line: #29345c; --focus: #8db0ff; --ok: #5fd08f; --warn: #ffb27a; --card: #101730; color-scheme: dark; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); min-height: 100vh; }
+.app { box-sizing: border-box; max-width: 760px; margin: 0 auto; padding-block: 12px 22px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+header { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+h1 { margin: 0; font: 700 1.5rem/1.1 var(--font-display); text-wrap: balance; }
+h2 { margin: 0; font: 700 1.2rem/1.2 var(--font-display); text-wrap: balance; }
+.tools { display: flex; gap: 8px; }
+canvas { display: block; width: 100%; height: auto; margin-top: 12px; border-radius: 18px; background: var(--surface); border: 2px solid var(--line); touch-action: none; cursor: crosshair; }
+canvas:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.cifras { display: flex; align-items: baseline; justify-content: space-between; gap: 6px 16px; flex-wrap: wrap; margin-top: 10px; }
+.cifras p { margin: 0; font-weight: 700; }
+.cifras .grande { font: 700 1.4rem/1 var(--font-display); }
+.cifras .suave { color: var(--ink-soft); }
+.barra { height: 12px; border-radius: 99px; background: var(--line); overflow: hidden; margin-top: 6px; }
+.barra > i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #ff7fb6, #9b6bff); border-radius: 99px; }
+.btn { font: 700 1rem var(--font-display); border: 0; border-radius: 14px; padding: .6em 1.3em; background: var(--accent); color: var(--accent-ink); cursor: pointer; min-height: 44px; }
+.btn.suave { background: transparent; color: var(--ink-soft); border: 2px solid var(--line); font-size: .9rem; padding: .4em 1em; min-height: 40px; }
+.btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.pista { margin: 10px 0 0; color: var(--ink-soft); font-size: .95rem; line-height: 1.35; min-height: 1.35em; }
+.fin { margin-top: 12px; padding: 14px; border: 2px solid var(--warn); border-radius: 16px; background: var(--card); text-align: center; }
+.fin.gano { border-color: var(--ok); }
+.fin p { margin: 6px 0; }
+.fin .botones { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.pie { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+.ayuda { margin: 10px 0 0; color: var(--ink-soft); font-size: .85rem; line-height: 1.35; }
+.sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+[hidden] { display: none !important; }
+</style>
+
+<div class="app">
+  <header>
+    <h1 id="titulo"></h1>
+    <div class="tools" id="tools"></div>
+  </header>
+  <canvas id="cv" width="640" height="400" role="img" tabindex="0"></canvas>
+  <div class="cifras">
+    <p class="grande" id="dia"></p>
+    <p id="entregas"></p>
+    <p class="suave" id="mapa"></p>
+  </div>
+  <div class="cifras">
+    <p id="gel"></p>
+    <p class="suave" id="meta"></p>
+  </div>
+  <div class="barra" role="progressbar" id="barra" aria-valuemin="0" aria-valuemax="100"><i id="relleno"></i></div>
+  <p class="pista" id="pista"></p>
+  <section class="fin" id="fin" aria-labelledby="finTitulo" hidden>
+    <h2 id="finTitulo"></h2>
+    <p id="finMotivo"></p>
+    <p id="finDatos"></p>
+    <div class="botones">
+      <button class="btn" id="btnReintentar" type="button"></button>
+      <button class="btn suave" id="btnLibre" type="button"></button>
+    </div>
+  </section>
+  <div class="pie">
+    <button class="btn suave" id="btnReiniciar" type="button"></button>
+    <span class="cifras" style="margin:0"><p class="suave" id="record"></p></span>
+  </div>
+  <p class="ayuda" id="ayuda"></p>
+  <p class="sr" id="aviso" role="status" aria-live="polite"></p>
+</div>
+
+<script>
+const X = window.GGX, PJ = (window.JUEGO && window.JUEGO.parametros) || {};
+const $ = (id) => document.getElementById(id);
+const cv = $('cv'), g = cv.getContext('2d');
+const BOT = !!(X.bots && X.bots.activo);
+const FONT = (px, w) => w + ' ' + px + 'px Fredoka, ' + X.cjk + ', "Trebuchet MS", sans-serif';
+const reduce = () => !!(X.a11y && X.a11y.reducedMotion && X.a11y.reducedMotion());
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+// ---- las reglas: deterministas (el azar sale de GGX.rng con la semilla del mapa) --------------------------------------------------------------------
+const GW = 16, GH = 10, CELDA = 40, NC = GW * GH;
+const MS_PASO = 50;
+const DEF = { dia_s: 25, meta_dias: 12, velocidad: 2.4, presupuesto_inicial: 14, presupuesto_max: 30, recarga_s: 0.9, cola_molde: 6, cola_plato: 6, consumo_s: 1.5, ritmo_inicial_s: 6, ritmo_minimo_s: 3.4, ritmo_baja_s: 0.3, max_moldes: 6, max_platos: 8 };
+const K = Object.assign({}, DEF, PJ);
+const SABORES = [
+  { id: 'fresa', color: '#ff5b7f', forma: 'circulo' },
+  { id: 'limon', color: '#f2b705', forma: 'cuadro' },
+  { id: 'uva', color: '#9b6bff', forma: 'triangulo' },
+  { id: 'menta', color: '#1fbf8f', forma: 'rombo' },
+];
+let S = null;
+
+function nuevoMapa(semilla) {
+  S = { semilla, rnd: X.rng(semilla), fase: 'juego', t: 0, dia: 0, resto: 0, nodos: [], canales: [], nodoEn: new Int16Array(NC).fill(-1), canalEn: new Int16Array(NC).fill(-1),
+    pres: K.presupuesto_inicial, entregas: 0, completado: false, motivo: '', celebrado: false, siguienteCanal: 1, acc: 0 };
+  agregarNodo('molde', 0); agregarNodo('plato', 0);
+  return S;
+}
+const celdaDe = (x, y) => y * GW + x;
+function celdaLibre(x, y) { return x >= 0 && y >= 0 && x < GW && y < GH && S.nodoEn[celdaDe(x, y)] < 0 && S.canalEn[celdaDe(x, y)] < 0; }
+function agregarNodo(tipo, sabor) {
+  let mejor = null;
+  for (let intento = 0; intento < 300; intento++) {
+    const x = 1 + Math.floor(S.rnd() * (GW - 2)), y = 1 + Math.floor(S.rnd() * (GH - 2));
+    if (!celdaLibre(x, y)) continue;
+    let lejos = true; for (const n of S.nodos) if (Math.abs(n.x - x) + Math.abs(n.y - y) < 3) { lejos = false; break; }
+    if (!lejos) continue;
+    let libres = 0; for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) if (celdaLibre(x + dx, y + dy)) libres++;
+    if (libres < 2) continue;                               // un nodo nunca nace encerrado
+    mejor = [x, y]; break;
+  }
+  if (!mejor) return null;
+  const n = { id: S.nodos.length, tipo, x: mejor[0], y: mejor[1], f: sabor, cola: 0, canal: 0, reloj: 0, comida: 0 };
+  S.nodos.push(n); S.nodoEn[celdaDe(n.x, n.y)] = n.id;
+  return n;
+}
+const ritmoDe = () => Math.max(K.ritmo_minimo_s, K.ritmo_inicial_s - K.ritmo_baja_s * S.dia);
+const sabores = () => Math.min(SABORES.length, 1 + Math.floor((S.dia + 2) / 3));
+function hayPlato(f) { return S.nodos.some((n) => n.tipo === 'plato' && n.f === f); }
+function nuevoDia() {
+  S.dia++;
+  const molde = S.dia % 2 === 1, nm = S.nodos.filter((n) => n.tipo === 'molde').length, np = () => S.nodos.filter((n) => n.tipo === 'plato').length;
+  if (molde && nm < K.max_moldes) {
+    const f = Math.floor(S.rnd() * sabores());
+    const m = agregarNodo('molde', f);
+    if (m) {
+      avisoDia('aviso_molde', f);
+      // siempre hay al menos un plato por molde de cada sabor: la capacidad nunca es lo imposible, lo difícil es el trazo
+      while (np() < K.max_platos && S.nodos.filter((n) => n.tipo === 'plato' && n.f === f).length < S.nodos.filter((n) => n.tipo === 'molde' && n.f === f).length) if (!agregarNodo('plato', f)) break;
+    }
+  } else if (!molde && np() < K.max_platos) {
+    const fs = S.nodos.filter((n) => n.tipo === 'molde').map((n) => n.f);
+    const f = fs[Math.floor(S.rnd() * fs.length)];
+    if (agregarNodo('plato', f)) avisoDia('aviso_plato', f);
+  }
+  if (S.dia >= K.meta_dias && !S.completado) { S.completado = true; S.pendienteAviso = 'completado'; }
+}
+function avisoDia(clave, f) { S.pendienteAviso = clave + ':' + f; }
+// un canal: lista de celdas adyacentes del molde al plato del mismo sabor (las del medio, libres); cuesta una gelatina por tramo
+function costoCanal(celdas) { return celdas.length - 1; }
+function validarCanal(celdas) {
+  if (S.fase !== 'juego') return 'la partida ya terminó';
+  if (!Array.isArray(celdas) || celdas.length < 2) return 'un canal necesita al menos dos celdas';
+  const a = S.nodoEn[celdaDe(celdas[0][0], celdas[0][1])], b = S.nodoEn[celdaDe(celdas[celdas.length - 1][0], celdas[celdas.length - 1][1])];
+  if (a == null || a < 0 || b == null || b < 0) return 'debe ir de un molde a un plato';
+  const m = S.nodos[a], p = S.nodos[b];
+  if (m.tipo !== 'molde' || p.tipo !== 'plato') return 'debe ir de un molde a un plato';
+  if (m.f !== p.f) return 'el plato no es del mismo sabor';
+  if (m.canal) return 'ese molde ya tiene canal';
+  const vistos = new Set();
+  for (let i = 0; i < celdas.length; i++) {
+    const [x, y] = celdas[i];
+    if (!Number.isInteger(x) || !Number.isInteger(y) || x < 0 || y < 0 || x >= GW || y >= GH) return 'una celda está fuera de la rejilla';
+    const c = celdaDe(x, y); if (vistos.has(c)) return 'el canal se cruza consigo mismo'; vistos.add(c);
+    if (i > 0 && Math.abs(x - celdas[i - 1][0]) + Math.abs(y - celdas[i - 1][1]) !== 1) return 'las celdas del canal deben ser vecinas';
+    if (i > 0 && i < celdas.length - 1 && !celdaLibre(x, y)) return 'una celda del medio está ocupada';
+  }
+  if (costoCanal(celdas) > S.pres + 1e-9) return 'no alcanza la gelatina de canal';
+  return '';
+}
+function trazar(celdas) {
+  const err = validarCanal(celdas); if (err) return { valida: false, motivo: err };
+  const m = S.nodos[S.nodoEn[celdaDe(celdas[0][0], celdas[0][1])]], p = S.nodos[S.nodoEn[celdaDe(celdas[celdas.length - 1][0], celdas[celdas.length - 1][1])]];
+  const c = { id: S.siguienteCanal++, de: m.id, a: p.id, celdas: celdas.map((q) => [q[0], q[1]]), jaleas: [], costo: costoCanal(celdas) };
+  S.pres -= c.costo; m.canal = c.id; S.canales.push(c);
+  for (let i = 1; i < c.celdas.length - 1; i++) S.canalEn[celdaDe(c.celdas[i][0], c.celdas[i][1])] = c.id;
+  return { valida: true, canal: c.id, costo: c.costo };
+}
+function quitarCanal(id) {
+  const i = S.canales.findIndex((c) => c.id === id); if (i < 0 || S.fase !== 'juego') return { valida: false, motivo: 'no existe ese canal' };
+  const c = S.canales[i]; S.canales.splice(i, 1);
+  for (let k = 1; k < c.celdas.length - 1; k++) S.canalEn[celdaDe(c.celdas[k][0], c.celdas[k][1])] = -1;
+  S.nodos[c.de].canal = 0;
+  // las gelatinas que iban por el canal vuelven al molde (no se pierden)
+  S.nodos[c.de].cola += c.jaleas.length;
+  const reembolso = Math.floor(c.costo / 2); S.pres = Math.min(K.presupuesto_max, S.pres + reembolso);
+  return { valida: true, reembolso };
+}
+function canalEnCelda(x, y) { const id = S.canalEn[celdaDe(x, y)]; return id > 0 ? id : 0; }
+function perder(motivo) { S.fase = 'perdido'; S.motivo = motivo; }
+function paso() {
+  if (S.fase !== 'juego') return;
+  const dt = MS_PASO / 1000;
+  S.t += MS_PASO;
+  S.pres = Math.min(K.presupuesto_max, S.pres + dt / K.recarga_s);
+  S.resto += dt; if (S.resto >= K.dia_s) { S.resto -= K.dia_s; nuevoDia(); }
+  const ritmo = ritmoDe();
+  for (const n of S.nodos) {
+    if (n.tipo === 'molde') {
+      n.reloj += dt;
+      if (n.reloj >= ritmo) { n.reloj -= ritmo; n.cola++; }
+      const c = n.canal ? S.canales.find((q) => q.id === n.canal) : null;
+      if (c && n.cola > 0) { const ult = c.jaleas.length ? c.jaleas[c.jaleas.length - 1] : 99; if (ult >= 1.2) { c.jaleas.push(0); n.cola--; } }
+      if (n.cola >= K.cola_molde) { perder('molde:' + n.f); return; }
+    } else {
+      n.comida += dt;
+      if (n.cola > 0 && n.comida >= K.consumo_s) { n.comida = 0; n.cola--; S.entregas++; S.ultimaEntrega = S.t; S.entregaPlato = n.id; }
+      if (n.cola < 1 && n.comida > K.consumo_s) n.comida = K.consumo_s;
+      if (n.cola >= K.cola_plato) { perder('plato:' + n.f); return; }
+    }
+  }
+  for (const c of S.canales) {
+    const largo = c.celdas.length - 1;
+    for (let i = 0; i < c.jaleas.length; i++) c.jaleas[i] += K.velocidad * dt;
+    while (c.jaleas.length && c.jaleas[0] >= largo) { c.jaleas.shift(); S.nodos[c.a].cola++; }
+  }
+}
+function avanzarMs(ms) { S.acc += ms; let n = 0; while (S.acc >= MS_PASO && n < 40000) { paso(); S.acc -= MS_PASO; n++; if (S.fase !== 'juego') { S.acc = 0; break; } } }
+function diaDeHoy() { const d = new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); }
+
+// ---- textos ---------------------------------------------------------------------------------------------------------------------------------------
+function anunciar(t) { S.aviso = t; $('aviso').textContent = t; }
+function fechaTxt(sem) { const s = String(sem); return s.length === 8 ? s.slice(0, 4) + '-' + s.slice(4, 6) + '-' + s.slice(6) : '#' + s; }
+const modoDiario = () => S.semilla >= 20000101 && S.semilla <= 29991231;
+function textos() {
+  document.title = X.t('titulo');
+  $('titulo').textContent = X.t('titulo');
+  cv.setAttribute('aria-label', X.t('aria_juego'));
+  $('ayuda').textContent = X.t('ayuda');
+  $('btnReintentar').textContent = X.t('reintentar');
+  $('btnLibre').textContent = X.t('mapa_libre');
+  $('btnReiniciar').textContent = X.t('reiniciar');
+  pintar();
+}
+function nombreSabor(f) { return X.t('s_' + SABORES[f].id); }
+function pintar() {
+  if (!S) return;
+  $('dia').textContent = X.t('dia', { n: X.num(Math.min(S.dia + 1, K.meta_dias)), m: X.num(K.meta_dias) });
+  $('entregas').textContent = X.t('entregas', { n: X.num(S.entregas) });
+  $('mapa').textContent = modoDiario() ? X.t('mapa_dia', { f: fechaTxt(S.semilla) }) : X.t('mapa_libre_n', { n: X.num(S.semilla) });
+  $('gel').textContent = X.t('gelatina', { n: X.num(Math.floor(S.pres)), m: X.num(K.presupuesto_max) });
+  $('meta').textContent = S.completado ? X.t('completado') : X.t('meta', { m: X.num(K.meta_dias) });
+  const pct = Math.round(S.pres / K.presupuesto_max * 100);
+  $('relleno').style.width = pct + '%'; $('barra').setAttribute('aria-valuenow', String(pct)); $('barra').setAttribute('aria-label', X.t('gelatina_aria'));
+  const sinCanal = S.nodos.filter((n) => n.tipo === 'molde' && !n.canal)[0];
+  $('pista').textContent = S.fase !== 'juego' ? '' : sinCanal ? X.t('pista_conectar', { sabor: nombreSabor(sinCanal.f) }) : X.t('pista_todo');
+  const fin = $('fin');
+  fin.hidden = S.fase !== 'perdido';
+  if (S.fase === 'perdido') {
+    const [tipo, f] = S.motivo.split(':');
+    $('finTitulo').textContent = S.completado ? X.t('fin_titulo_ok') : X.t('fin_titulo');
+    fin.classList.toggle('gano', !!S.completado);
+    $('finMotivo').textContent = X.t(tipo === 'molde' ? 'perdiste_molde' : 'perdiste_plato', { sabor: nombreSabor(Number(f)) });
+    $('finDatos').textContent = X.t('fin_datos', { d: X.num(S.dia + 1), n: X.num(S.entregas) });
+  }
+  const mejor = X.store.get('mejor', 0);
+  $('record').textContent = mejor ? X.t('mejor', { n: X.num(mejor) }) : '';
+}
+
+// ---- entrada: arrastrar un canal del molde al plato (ratón, dedo o teclado) ------------------------------------------------------------------------
+let trazo = null;           // { celdas: [[x,y],...], f }
+const cursor = { x: 1, y: 1 };
+function celdaPuntero(e) { const r = cv.getBoundingClientRect(); return [clamp(Math.floor((e.clientX - r.left) / r.width * GW), 0, GW - 1), clamp(Math.floor((e.clientY - r.top) / r.height * GH), 0, GH - 1)]; }
+function nodoEnCelda(x, y) { const i = S.nodoEn[celdaDe(x, y)]; return i >= 0 ? S.nodos[i] : null; }
+function empezarTrazo(x, y) {
+  const n = nodoEnCelda(x, y);
+  if (n && n.tipo === 'molde' && !n.canal) { trazo = { celdas: [[x, y]], f: n.f }; X.sfx('click', 0); return true; }
+  return false;
+}
+function extenderTrazo(x, y) {
+  if (!trazo) return;
+  const u = trazo.celdas[trazo.celdas.length - 1];
+  if (u[0] === x && u[1] === y) return;
+  // un movimiento rápido salta celdas: se avanza de una en una hacia la celda del puntero (primero en x, luego en y)
+  let cx = u[0], cy = u[1], seguridad = 0;
+  while ((cx !== x || cy !== y) && seguridad++ < GW + GH) {
+    if (cx !== x) cx += Math.sign(x - cx); else cy += Math.sign(y - cy);
+    const pen = trazo.celdas.length >= 2 ? trazo.celdas[trazo.celdas.length - 2] : null;
+    if (pen && pen[0] === cx && pen[1] === cy) { trazo.celdas.pop(); continue; }                // volver atrás deshace
+    if (trazo.celdas.some((q) => q[0] === cx && q[1] === cy)) return;
+    const nodo = nodoEnCelda(cx, cy);
+    if (nodo) { if (nodo.tipo === 'plato' && nodo.f === trazo.f) { trazo.celdas.push([cx, cy]); } return; }
+    if (!celdaLibre(cx, cy)) return;
+    trazo.celdas.push([cx, cy]);
+  }
+}
+function terminarTrazo() {
+  if (!trazo) return;
+  const celdas = trazo.celdas; trazo = null;
+  if (celdas.length < 2) return;
+  const r = trazar(celdas);
+  if (r.valida) { X.sfx('merge', 0); anunciar(X.t('canal_ok', { n: X.num(r.costo) })); } else { X.sfx('error', 80); avisarError(r.motivo, celdas); }
+  pintar();
+}
+function avisarError(motivo, celdas) {
+  const ultimo = celdas[celdas.length - 1], n = nodoEnCelda(ultimo[0], ultimo[1]);
+  if (motivo === 'no alcanza la gelatina de canal') anunciar(X.t('error_gelatina', { n: X.num(costoCanal(celdas)) }));
+  else if (!n || n.tipo !== 'plato') anunciar(X.t('error_destino'));
+  else anunciar(X.t('error_canal'));
+}
+cv.addEventListener('pointerdown', (e) => {
+  if (S.fase !== 'juego') return;
+  const [x, y] = celdaPuntero(e); cursor.x = x; cursor.y = y;
+  if (empezarTrazo(x, y)) { cv.setPointerCapture(e.pointerId); e.preventDefault(); return; }
+  const id = canalEnCelda(x, y);
+  if (id) { const r = quitarCanal(id); if (r.valida) { X.sfx('pop', 0); anunciar(X.t('canal_quitado', { n: X.num(r.reembolso) })); pintar(); } e.preventDefault(); }
+});
+cv.addEventListener('pointermove', (e) => { if (!trazo) return; const [x, y] = celdaPuntero(e); extenderTrazo(x, y); });
+cv.addEventListener('pointerup', terminarTrazo);
+cv.addEventListener('pointercancel', () => { trazo = null; });
+addEventListener('keydown', (e) => {
+  if (e.target && (e.target.tagName === 'BUTTON' || e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT')) return;
+  if (S.fase !== 'juego') return;
+  const mov = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.code];
+  if (mov) {
+    cursor.x = clamp(cursor.x + mov[0], 0, GW - 1); cursor.y = clamp(cursor.y + mov[1], 0, GH - 1);
+    if (trazo) extenderTrazo(cursor.x, cursor.y);
+    e.preventDefault(); anunciarCelda(); return;
+  }
+  if (e.code === 'Space' || e.code === 'Enter') {
+    e.preventDefault();
+    if (trazo) { terminarTrazo(); return; }
+    if (!empezarTrazo(cursor.x, cursor.y)) { const id = canalEnCelda(cursor.x, cursor.y); if (id) { const r = quitarCanal(id); if (r.valida) { X.sfx('pop', 0); anunciar(X.t('canal_quitado', { n: X.num(r.reembolso) })); pintar(); } } }
+    else anunciar(X.t('trazando', { sabor: nombreSabor(trazo.f) }));
+  } else if (e.code === 'Escape') { if (trazo) { trazo = null; anunciar(X.t('cancelado')); } }
+});
+function anunciarCelda() {
+  const n = nodoEnCelda(cursor.x, cursor.y);
+  if (n) anunciar(X.t(n.tipo === 'molde' ? 'celda_molde' : 'celda_plato', { sabor: nombreSabor(n.f), cola: X.num(n.cola) }));
+  else if (canalEnCelda(cursor.x, cursor.y)) anunciar(X.t('celda_canal'));
+}
+function reintentar() { nuevoMapa(S.semilla); trazo = null; X.fx && X.fx.clear(); anunciar(X.t('reintento')); pintar(); }
+function libre() { nuevoMapa(1 + Math.floor(Math.random() * 900000)); trazo = null; X.fx && X.fx.clear(); anunciar(X.t('mapa_nuevo')); pintar(); }
+$('btnReintentar').addEventListener('click', reintentar);
+$('btnLibre').addEventListener('click', libre);
+$('btnReiniciar').addEventListener('click', reintentar);
+
+// ---- lo que pasa en vivo: efectos, sonido, avisos ---------------------------------------------------------------------------------------------------
+const PENTA = [0, 2, 4, 7, 9, 12, 14, 16];                  // cada entrega toca una nota de la escala pentatónica
+let vistoEntregas = 0, vistoAviso = '', celebrado = false;
+function eventos() {
+  if (S.entregas > vistoEntregas) {
+    const nota = PENTA[S.entregas % PENTA.length];
+    X.sfx('coin', 40, Math.pow(2, nota / 12));
+    const n = S.nodos[S.entregaPlato];
+    if (X.fx && n) { X.fx.text(n.x * CELDA + 20, n.y * CELDA - 2, '+1', { color: '#ffffff', px: 18 }); X.fx.burst(n.x * CELDA + 20, n.y * CELDA + 20, { n: 6, color: [SABORES[n.f].color, '#ffffff'], vel: 90, vida: 0.5, tam: 3 }); }
+    vistoEntregas = S.entregas;
+  }
+  if (S.pendienteAviso) {
+    const [clave, f] = S.pendienteAviso.split(':'); S.pendienteAviso = '';
+    if (clave === 'completado') { X.sfx('win', 0); anunciar(X.t('completado_aviso')); if (X.fx) X.fx.preset('confeti', 320, 160); }
+    else { anunciar(X.t(clave, { sabor: nombreSabor(Number(f)) })); X.sfx('pop', 0); }
+    pintar();
+  }
+  if (S.fase === 'perdido' && !S.celebrado) {
+    S.celebrado = true; X.sfx('lose', 0); if (X.fx) X.fx.shake(6, 300);
+    const mejor = X.store.get('mejor', 0); if (S.entregas > mejor) X.store.set('mejor', S.entregas);
+    const [tipo, f] = S.motivo.split(':'); anunciar(X.t(tipo === 'molde' ? 'perdiste_molde' : 'perdiste_plato', { sabor: nombreSabor(Number(f)) }));
+    pintar();
+  }
+  // disonancia: cuando algo está a punto de desbordarse, suena mal de vez en cuando
+  if (S.fase === 'juego' && S.nodos.some((n) => n.cola >= (n.tipo === 'molde' ? K.cola_molde - 1 : K.cola_plato - 1)) && Math.floor(S.t / 1500) !== S.ultimaAlarma) { S.ultimaAlarma = Math.floor(S.t / 1500); X.sfx('error', 600, 0.7); }
+}
+
+// ---- el lienzo ------------------------------------------------------------------------------------------------------------------------------------
+function forma(f, x, y, r, color) {
+  g.fillStyle = color; g.beginPath();
+  if (f === 'circulo') g.arc(x, y, r, 0, Math.PI * 2);
+  else if (f === 'cuadro') g.rect(x - r * 0.85, y - r * 0.85, r * 1.7, r * 1.7);
+  else if (f === 'triangulo') { g.moveTo(x, y - r); g.lineTo(x + r, y + r * 0.8); g.lineTo(x - r, y + r * 0.8); g.closePath(); }
+  else { g.moveTo(x, y - r * 1.1); g.lineTo(x + r * 1.1, y); g.lineTo(x, y + r * 1.1); g.lineTo(x - r * 1.1, y); g.closePath(); }
+  g.fill();
+}
+function centro(c) { return [c[0] * CELDA + CELDA / 2, c[1] * CELDA + CELDA / 2]; }
+function ruta(celdas) { g.beginPath(); celdas.forEach((c, i) => { const [x, y] = centro(c); if (i) g.lineTo(x, y); else g.moveTo(x, y); }); }
+function dibujar(ts) {
+  const css = getComputedStyle(document.documentElement);
+  const surf = css.getPropertyValue('--surface').trim() || '#ffffff', line = css.getPropertyValue('--line').trim() || '#cfd9f0', ink = css.getPropertyValue('--ink').trim() || '#15203b', foco = css.getPropertyValue('--focus').trim() || '#1b5fe0';
+  const t = ts / 1000, calma = reduce();
+  g.save();
+  if (X.fx) { const o = X.fx.offset(); g.translate(o.x, o.y); }
+  g.fillStyle = surf; g.fillRect(-20, -20, 680, 440);
+  const velo = g.createLinearGradient(0, 0, 640, 400); velo.addColorStop(0, 'rgba(255,170,220,.14)'); velo.addColorStop(1, 'rgba(120,190,255,.16)'); g.fillStyle = velo; g.fillRect(-20, -20, 680, 440);
+  g.strokeStyle = line; g.globalAlpha = 0.35; g.lineWidth = 1;
+  for (let x = 1; x < GW; x++) { g.beginPath(); g.moveTo(x * CELDA, 0); g.lineTo(x * CELDA, 400); g.stroke(); }
+  for (let y = 1; y < GH; y++) { g.beginPath(); g.moveTo(0, y * CELDA); g.lineTo(640, y * CELDA); g.stroke(); }
+  g.globalAlpha = 1;
+  g.lineCap = 'round'; g.lineJoin = 'round';
+  for (const c of S.canales) {                                   // los canales: tubos de gelatina del color del sabor
+    const col = SABORES[S.nodos[c.de].f].color;
+    ruta(c.celdas); g.strokeStyle = 'rgba(0,0,0,.12)'; g.lineWidth = 20; g.stroke();
+    ruta(c.celdas); g.strokeStyle = col; g.globalAlpha = 0.5; g.lineWidth = 16; g.stroke(); g.globalAlpha = 1;
+    ruta(c.celdas); g.strokeStyle = 'rgba(255,255,255,.55)'; g.lineWidth = 4; g.stroke();
+    for (const p of c.jaleas) {                                   // las gelatinas que van por el canal
+      const i = Math.min(Math.floor(p), c.celdas.length - 2), k = p - i, a = centro(c.celdas[i]), b = centro(c.celdas[i + 1]);
+      forma(SABORES[S.nodos[c.de].f].forma, a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, 7, '#ffffff');
+      forma(SABORES[S.nodos[c.de].f].forma, a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, 5, col);
+    }
+  }
+  if (trazo) {                                                     // el canal que estás dibujando
+    const col = SABORES[trazo.f].color, costo = costoCanal(trazo.celdas);
+    ruta(trazo.celdas); g.strokeStyle = costo > S.pres ? '#e04a34' : col; g.globalAlpha = 0.7; g.lineWidth = 14; g.setLineDash([2, 12]); g.stroke(); g.setLineDash([]); g.globalAlpha = 1;
+    const u = centro(trazo.celdas[trazo.celdas.length - 1]);
+    g.fillStyle = ink; g.font = FONT(15, 700); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('−' + costo, u[0], u[1] - 22);
+  }
+  for (const n of S.nodos) {                                       // moldes y platos
+    const x = n.x * CELDA + CELDA / 2, y = n.y * CELDA + CELDA / 2, col = SABORES[n.f].color, sh = SABORES[n.f].forma;
+    const lim = n.tipo === 'molde' ? K.cola_molde : K.cola_plato, peligro = n.cola >= lim - 1;
+    const lat = peligro && !calma ? 1 + Math.sin(t * 10) * 0.06 : 1;
+    g.save(); g.translate(x, y); g.scale(lat, lat);
+    if (n.tipo === 'molde') {
+      g.fillStyle = col; g.beginPath(); g.roundRect(-16, -14, 32, 28, 8); g.fill();
+      g.fillStyle = 'rgba(255,255,255,.35)'; g.beginPath(); g.roundRect(-12, -10, 24, 8, 4); g.fill();
+      g.strokeStyle = peligro ? '#e04a34' : 'rgba(0,0,0,.25)'; g.lineWidth = peligro ? 3 : 1.5; g.beginPath(); g.roundRect(-16, -14, 32, 28, 8); g.stroke();
+    } else {
+      g.fillStyle = '#ffffff'; g.beginPath(); g.arc(0, 0, 17, 0, Math.PI * 2); g.fill();
+      g.strokeStyle = peligro ? '#e04a34' : col; g.lineWidth = peligro ? 4 : 3; g.beginPath(); g.arc(0, 0, 17, 0, Math.PI * 2); g.stroke();
+    }
+    forma(sh, 0, n.tipo === 'molde' ? 2 : 0, 8, n.tipo === 'molde' ? '#ffffff' : col);
+    g.restore();
+    // la cola: puntitos que se amontonan encima
+    for (let i = 0; i < n.cola; i++) { g.fillStyle = col; g.strokeStyle = '#ffffff'; g.lineWidth = 1.5; g.beginPath(); g.arc(x - 14 + (i % 4) * 9, y - 26 - Math.floor(i / 4) * 9, 4, 0, Math.PI * 2); g.fill(); g.stroke(); }
+  }
+  if (document.activeElement === cv && S.fase === 'juego') { g.strokeStyle = foco; g.lineWidth = 3; g.strokeRect(cursor.x * CELDA + 2, cursor.y * CELDA + 2, CELDA - 4, CELDA - 4); }
+  g.restore();
+  if (X.fx) X.fx.draw(g, 640, 400);
+}
+// ---- el reloj ---------------------------------------------------------------------------------------------------------------------------------------
+let ultimo = 0, tPint = 0;
+function bucle(ts) {
+  const d = clamp(ts - (ultimo || ts), 0, 250); ultimo = ts;
+  if (X.fx) X.fx.update(d / 1000);
+  avanzarMs(d); eventos();
+  if (ts - tPint > 150) { tPint = ts; pintar(); }
+  dibujar(ts);
+  requestAnimationFrame(bucle);
+}
+X.ui.muteButton($('tools')); X.ui.langButton($('tools')); X.ui.supportLink($('tools'));
+const pedido = Number(new URLSearchParams(location.search).get('mapa'));
+nuevoMapa(pedido > 0 ? Math.floor(pedido) : diaDeHoy());
+X.onLang(textos); textos();
+if (!BOT) requestAnimationFrame(bucle); else dibujar(0);
+
+// ---- interfaz para pruebas y bots -------------------------------------------------------------------------------------------------------------------
+function foto() {
+  const rej = []; for (let y = 0; y < GH; y++) { let fila = ''; for (let x = 0; x < GW; x++) { const c = celdaDe(x, y), n = S.nodoEn[c]; fila += n >= 0 ? (S.nodos[n].tipo === 'molde' ? 'M' : 'P') : S.canalEn[c] > 0 ? '#' : '.'; } rej.push(fila); }
+  return {
+    segundos: Math.round(S.t / 100) / 10, dia: S.dia + 1, meta_dias: K.meta_dias, entregas: S.entregas, presupuesto: S.pres, presupuesto_max: K.presupuesto_max, ancho: GW, alto: GH, fase: S.fase, completado: S.completado, motivo: S.motivo,
+    nodos: S.nodos.map((n) => ({ id: n.id, tipo: n.tipo, x: n.x, y: n.y, sabor: n.f, cola: n.cola, canal: n.canal })),
+    canales: S.canales.map((c) => ({ id: c.id, de: c.de, a: c.a, largo: c.celdas.length - 1, jaleas: c.jaleas.length })),
+    rejilla: rej,
+  };
+}
+window.__canales = {
+  estado: foto,
+  avanzar: (ms) => avanzarMs(ms),
+  trazar: (celdas) => { const r = trazar(celdas); pintar(); return r; },
+  quitar: (id) => { const r = quitarCanal(id); pintar(); return r; },
+  nuevoMapa: (semilla) => { nuevoMapa(semilla); pintar(); return foto(); },
+  celda: (x, y) => { const c = document.getElementById('cv').getBoundingClientRect(); return [c.x + (x + 0.5) / GW * c.width, c.y + (y + 0.5) / GH * c.height]; },
+};
+if (X.bots) {
+  X.bots.registrar({
+    juego: (window.JUEGO && window.JUEGO.id) || 'canales', version: (window.JUEGO && window.JUEGO.version) || '',
+    reiniciar(semilla) { nuevoMapa(Math.max(1, Math.floor(semilla) || 1)); S.celebrado = true; return {}; },
+    estado: foto,
+    acciones: () => [{ tipo: 'trazar', celdas: 'lista de [x, y] vecinas, del molde al plato del mismo sabor' }, { tipo: 'quitar', canal: 'id' }, { tipo: 'esperar' }],
+    actuar(a) {
+      if (!a) return { valida: false, motivo: 'acción vacía' };
+      if (a.tipo === 'trazar') return trazar(a.celdas);
+      if (a.tipo === 'quitar') return quitarCanal(a.canal);
+      return { valida: false, motivo: 'acción desconocida' };
+    },
+    avanzar(ms) { avanzarMs(ms); },
+    terminado() { const fin = S.fase === 'perdido' || S.completado; return { fin, exito: S.completado, motivo: S.completado ? 'mapa-completado' : S.motivo }; },
+    puntaje: () => S.entregas,
+    invariantes() {
+      const v = [];
+      if (!Number.isFinite(S.pres) || S.pres < -1e-6 || S.pres > K.presupuesto_max + 1e-6) v.push('la gelatina de canal quedó fuera de rango: ' + S.pres);
+      const vistos = new Set();
+      for (const n of S.nodos) {
+        const c = celdaDe(n.x, n.y); if (vistos.has(c)) v.push('dos nodos en la misma celda'); vistos.add(c);
+        if (S.nodoEn[c] !== n.id) v.push('la rejilla no coincide con el nodo ' + n.id);
+        if (n.cola < 0 || !Number.isInteger(n.cola)) v.push('cola inválida en el nodo ' + n.id);
+      }
+      for (const c of S.canales) {
+        const m = S.nodos[c.de], p = S.nodos[c.a];
+        if (!m || !p || m.tipo !== 'molde' || p.tipo !== 'plato' || m.f !== p.f) v.push('el canal ' + c.id + ' no une un molde con un plato del mismo sabor');
+        if (m && m.canal !== c.id) v.push('el molde del canal ' + c.id + ' no apunta a él');
+        for (let i = 1; i < c.celdas.length - 1; i++) if (S.canalEn[celdaDe(c.celdas[i][0], c.celdas[i][1])] !== c.id) v.push('una celda del canal ' + c.id + ' no está marcada');
+        for (const q of c.jaleas) if (!(q >= 0 && q <= c.celdas.length)) v.push('una gelatina salió del canal ' + c.id);
+      }
+      let marcadas = 0; for (let i = 0; i < NC; i++) if (S.canalEn[i] > 0) marcadas++;
+      const esperadas = S.canales.reduce((a, c) => a + Math.max(0, c.celdas.length - 2), 0);
+      if (marcadas !== esperadas) v.push('las celdas marcadas de canal (' + marcadas + ') no coinciden con los canales (' + esperadas + ')');
+      return v;
+    },
+    resumen: () => ({ dias: S.dia + 1, entregas: S.entregas, moldes: S.nodos.filter((n) => n.tipo === 'molde').length, platos: S.nodos.filter((n) => n.tipo === 'plato').length, canales: S.canales.length, gelatina: S.pres, completado: S.completado ? 1 : 0 }),
+  });
+}
+</script>

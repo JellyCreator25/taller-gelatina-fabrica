@@ -286,10 +286,12 @@ def revisar(juego_id):
 
 
 def bots_cmd(args):
-    """bots [ID|todos] [--partidas FACTOR] [--semilla N] [--politica NOMBRE] [--sin-fallar]: hace jugar a los juegos con bots y guarda metricas/bots/ID.json."""
+    """bots [ID|todos] [--partidas FACTOR] [--semilla N] [--politica NOMBRE] [--sin-fallar]: hace jugar a los juegos con bots y guarda metricas/bots/ID.json.
+    Sin --partidas es la corrida oficial (cientos de partidas por política, la que exige la compuerta de lanzamiento); con --partidas FACTOR, una corrida rápida de desarrollo."""
     sys.path.insert(0, str(RAIZ / 'herramientas'))
     import bots
     objetivo = next((a for a in args if not a.startswith('--') and (args.index(a) == 0 or not args[args.index(a) - 1].startswith('--') or args[args.index(a) - 1] == '--sin-fallar')), 'todos')
+    rapido = _opcion('--partidas') is not None                # con --partidas FACTOR es una corrida rápida de desarrollo; sin él, la oficial: cientos de partidas por política
     factor = float(_opcion('--partidas', '1'))
     semilla = int(_opcion('--semilla', '1000'))
     politicas = [_opcion('--politica')] if _opcion('--politica') else None
@@ -301,7 +303,7 @@ def bots_cmd(args):
         cargar(i)
         construir(i)                                            # siempre sobre la versión más reciente del juego
         try:
-            rep, lineas = bots.correr(RAIZ, i, factor, semilla, politicas)
+            rep, lineas = bots.correr(RAIZ, i, factor, semilla, politicas, 0 if rapido else bots.ESCALA_MINIMA)
         except bots.ErrorBots as e:
             sys.exit('[bots] %s: %s' % (i, e))
         ruta = bots.guardar(RAIZ, rep)

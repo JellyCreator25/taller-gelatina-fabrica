@@ -1,0 +1,357 @@
+{
+  "id": "colonia-gelatina",
+  "plantilla": "colonia",
+  "version": "0.1.0",
+  "idiomas": ["es", "en", "zh"],
+  "paquetes": [],
+  "fuentes": ["Fredoka", "Nunito Sans"],
+  "apoyo_url": "",
+  "motor": ["accesible", "efectos", "bots"],
+  "necesidades_motor": [],
+  "parametros": {
+    "edificios": [
+      { "id": "cucharon", "costo": 15, "tasa": 0.6 },
+      { "id": "cuenco", "costo": 120, "tasa": 5 },
+      { "id": "molde", "costo": 1100, "tasa": 45 },
+      { "id": "palacio", "costo": 12000, "tasa": 420 }
+    ],
+    "crecimiento": 1.15,
+    "clic_por_tasa": 0.04,
+    "meta": 1400000,
+    "umbrales": [300, 6000, 80000, 700000],
+    "decretos": [
+      {
+        "a": { "clic": 5 },
+        "b": { "pasivo": 1.12, "clic": 0.5 }
+      },
+      {
+        "a": {
+          "edif": { "2": 1.6 }
+        },
+        "b": {
+          "edif": { "3": 2, "2": 0.8 }
+        }
+      },
+      {
+        "a": { "costo": 0.85 },
+        "b": { "global": 1.3, "costo": 1.2 }
+      },
+      {
+        "a": {
+          "edif": { "3": 1.5 },
+          "global": 1.1
+        },
+        "b": { "global": 1.7, "meta": 1.3 }
+      }
+    ]
+  },
+  "textos": {
+    "es": {
+      "titulo": "Colonia Gelatina",
+      "aria_juego": "La colonia de gelatina: toca la gelatina grande para batir",
+      "batir": "Batir",
+      "jalea": "Jalea: {n}",
+      "tasa": "{n} por segundo",
+      "meta": "Coronación: {n} de {m}",
+      "meta_aria": "Avance hacia la Coronación",
+      "tienes": "Tienes {n}",
+      "da": "Da {n} por segundo",
+      "e_cucharon": "Cucharón",
+      "e_cuenco": "Cuenco",
+      "e_molde": "Molde",
+      "e_palacio": "Palacio",
+      "ef_clic": "Batir ×{x}",
+      "ef_pasivo": "Producción de edificios ×{x}",
+      "ef_global": "Todo produce ×{x}",
+      "ef_costo": "Costos ×{x}",
+      "ef_meta": "La corona pide ×{x}",
+      "ef_edif": "{nombre} ×{x}",
+      "decreto_pista": "El Consejo exige un decreto. Elige uno: no se puede deshacer.",
+      "decreto_nuevo": "El Consejo pide un decreto. Elige una de las dos opciones.",
+      "decretaste": "Decretaste: {nombre}",
+      "corona": "¡Coronación!",
+      "reino_0": "Reinado Prudente",
+      "reino_1": "Reinado Previsor",
+      "reino_2": "Reinado Equilibrista",
+      "reino_3": "Reinado Atrevido",
+      "reino_4": "Reinado Temerario",
+      "fin_datos": "Tardaste {t} y diste {n} batidas.",
+      "reinos": "Reinados descubiertos: {n} de {m}",
+      "nueva": "Nueva colonia",
+      "nueva_aviso": "Nueva colonia lista",
+      "reiniciar": "Empezar de nuevo",
+      "reiniciar_seguro": "¿Seguro? Pulsa otra vez",
+      "mejor": "Mejor tiempo: {t}",
+      "ayuda": "Toca la gelatina o pulsa Batir (barra espaciadora) para juntar jalea. Teclas 1 a 4: comprar edificios. Cuando llegue un decreto, elige con las teclas 5 o 6. Se guarda solo.",
+      "dec1_titulo": "Decreto del primer cucharón",
+      "dec1_a": "Cucharón de plata",
+      "dec1_a_f": "Batir vale más. Tu muñeca firmó su propio contrato.",
+      "dec1_b": "Cuenco comunal",
+      "dec1_b_f": "Que trabajen los edificios; tú, descansa un poco.",
+      "dec2_titulo": "Decreto de la cocina",
+      "dec2_a": "Moldes de hierro",
+      "dec2_a_f": "Más duros, más rápidos, más difíciles de lavar.",
+      "dec2_b": "Palacios a todo vapor",
+      "dec2_b_f": "Los palacios trabajan el doble; los moldes se ofenden.",
+      "dec3_titulo": "Decreto del mercado",
+      "dec3_a": "Mercado de gelatina",
+      "dec3_a_f": "Todo en rebaja y nadie pregunta por qué.",
+      "dec3_b": "Banquete real",
+      "dec3_b_f": "Todos comen, todos producen, nadie revisa la cuenta.",
+      "dec4_titulo": "Decreto de la corona",
+      "dec4_a": "Guardia dorada",
+      "dec4_a_f": "Palacios más brillantes y un poquito de orgullo.",
+      "dec4_b": "Corona gigante",
+      "dec4_b_f": "Todo rinde casi el doble, pero la corona pide más. Es una corona, ¿qué esperabas?"
+    },
+    "en": {
+      "titulo": "Jelly Colony",
+      "aria_juego": "The jelly colony: tap the big jelly to stir",
+      "batir": "Stir",
+      "jalea": "Jelly: {n}",
+      "tasa": "{n} per second",
+      "meta": "Coronation: {n} of {m}",
+      "meta_aria": "Progress toward the Coronation",
+      "tienes": "You have {n}",
+      "da": "Makes {n} per second",
+      "e_cucharon": "Ladle",
+      "e_cuenco": "Bowl",
+      "e_molde": "Mold",
+      "e_palacio": "Palace",
+      "ef_clic": "Stir ×{x}",
+      "ef_pasivo": "Building output ×{x}",
+      "ef_global": "Everything makes ×{x}",
+      "ef_costo": "Costs ×{x}",
+      "ef_meta": "The crown asks ×{x}",
+      "ef_edif": "{nombre} ×{x}",
+      "decreto_pista": "The Council demands a decree. Pick one: it cannot be undone.",
+      "decreto_nuevo": "The Council wants a decree. Pick one of the two options.",
+      "decretaste": "You decreed: {nombre}",
+      "corona": "Coronation!",
+      "reino_0": "Prudent Reign",
+      "reino_1": "Careful Reign",
+      "reino_2": "Tightrope Reign",
+      "reino_3": "Bold Reign",
+      "reino_4": "Reckless Reign",
+      "fin_datos": "It took you {t} and {n} stirs.",
+      "reinos": "Reigns discovered: {n} of {m}",
+      "nueva": "New colony",
+      "nueva_aviso": "New colony ready",
+      "reiniciar": "Start over",
+      "reiniciar_seguro": "Sure? Press again",
+      "mejor": "Best time: {t}",
+      "ayuda": "Tap the jelly or press Stir (space bar) to collect jelly. Keys 1 to 4: buy buildings. When a decree arrives, choose with keys 5 or 6. It saves by itself.",
+      "dec1_titulo": "Decree of the first ladle",
+      "dec1_a": "Silver ladle",
+      "dec1_a_f": "Stirring is worth more. Your wrist signed its own contract.",
+      "dec1_b": "Communal bowl",
+      "dec1_b_f": "Let the buildings work; you take a little rest.",
+      "dec2_titulo": "Decree of the kitchen",
+      "dec2_a": "Iron molds",
+      "dec2_a_f": "Harder, faster, harder to wash.",
+      "dec2_b": "Palaces at full steam",
+      "dec2_b_f": "Palaces work twice as hard; the molds take offense.",
+      "dec3_titulo": "Decree of the market",
+      "dec3_a": "Jelly market",
+      "dec3_a_f": "Everything on sale and nobody asks why.",
+      "dec3_b": "Royal banquet",
+      "dec3_b_f": "Everyone eats, everyone makes more, nobody checks the bill.",
+      "dec4_titulo": "Decree of the crown",
+      "dec4_a": "Golden guard",
+      "dec4_a_f": "Shinier palaces and a little pride.",
+      "dec4_b": "Giant crown",
+      "dec4_b_f": "Everything yields almost double, but the crown asks for more. It is a crown, what did you expect?"
+    },
+    "zh": {
+      "titulo": "果冻殖民地",
+      "aria_juego": "果冻殖民地：点击大果冻来搅拌",
+      "batir": "搅拌",
+      "jalea": "果冻：{n}",
+      "tasa": "每秒 {n}",
+      "meta": "加冕：{n} / {m}",
+      "meta_aria": "距离加冕的进度",
+      "tienes": "拥有 {n}",
+      "da": "每秒产出 {n}",
+      "e_cucharon": "大勺",
+      "e_cuenco": "小碗",
+      "e_molde": "模具",
+      "e_palacio": "宫殿",
+      "ef_clic": "搅拌 ×{x}",
+      "ef_pasivo": "建筑产量 ×{x}",
+      "ef_global": "全部产量 ×{x}",
+      "ef_costo": "价格 ×{x}",
+      "ef_meta": "王冠要求 ×{x}",
+      "ef_edif": "{nombre} ×{x}",
+      "decreto_pista": "议会要求颁布一项法令。请选一个，选了就不能撤销。",
+      "decreto_nuevo": "议会请你颁布法令。请在两个选项中选一个。",
+      "decretaste": "你颁布了：{nombre}",
+      "corona": "加冕！",
+      "reino_0": "谨慎的统治",
+      "reino_1": "远虑的统治",
+      "reino_2": "走钢丝的统治",
+      "reino_3": "大胆的统治",
+      "reino_4": "鲁莽的统治",
+      "fin_datos": "用时 {t}，搅拌了 {n} 次。",
+      "reinos": "已发现的统治：{n} / {m}",
+      "nueva": "新的殖民地",
+      "nueva_aviso": "新的殖民地已就绪",
+      "reiniciar": "重新开始",
+      "reiniciar_seguro": "确定吗？再按一次",
+      "mejor": "最快用时：{t}",
+      "ayuda": "点击果冻或按“搅拌”（空格键）攒果冻。数字键 1 到 4 购买建筑。法令出现时，按 5 或 6 选择。进度会自动保存。",
+      "dec1_titulo": "第一把大勺法令",
+      "dec1_a": "银大勺",
+      "dec1_a_f": "搅拌更值钱。你的手腕自己签了合同。",
+      "dec1_b": "公共小碗",
+      "dec1_b_f": "让建筑去干活，你歇一会儿。",
+      "dec2_titulo": "厨房法令",
+      "dec2_a": "铁模具",
+      "dec2_a_f": "更硬，更快，也更难洗。",
+      "dec2_b": "宫殿全速运转",
+      "dec2_b_f": "宫殿产量翻倍，模具很不高兴。",
+      "dec3_titulo": "市场法令",
+      "dec3_a": "果冻市场",
+      "dec3_a_f": "全场打折，没人问为什么。",
+      "dec3_b": "皇家盛宴",
+      "dec3_b_f": "大家吃得多，产得多，没人看账单。",
+      "dec4_titulo": "王冠法令",
+      "dec4_a": "金色卫队",
+      "dec4_a_f": "宫殿更闪亮，还多了一点骄傲。",
+      "dec4_b": "巨型王冠",
+      "dec4_b_f": "什么都几乎翻倍，但王冠要得更多。这可是王冠，不然呢？"
+    }
+  },
+  "portada": {
+    "color_a": "#2fbf72",
+    "color_b": "#ff7fb6",
+    "lema": { "es": "Bate. Decreta. Corónate.", "en": "Stir. Decree. Get crowned.", "zh": "搅拌，颁布，加冕。" },
+    "selector": "#cv"
+  },
+  "ia": { "codigo": true, "graficos": true, "texto": true, "sonido": false },
+  "precio": { "modo": "donar", "sugerido_usd": 2 },
+  "etiquetas": [
+    "Casual",
+    "Idle",
+    "Clicker",
+    "Strategy",
+    "Cute",
+    "Colorful",
+    "Singleplayer",
+    "2D",
+    "Mouse",
+    "Funny"
+  ],
+  "clasificacion": "Apto para todo público: sin violencia, sin lenguaje fuerte, sin compras dentro del juego.",
+  "ficha": {
+    "es": {
+      "titulo": "Colonia Gelatina",
+      "corta": "Bate una gelatina gigante, compra edificios que producen solos y decreta (sin marcha atrás) hasta coronarte.",
+      "controles": "Toca la gelatina o pulsa Batir (barra espaciadora) para juntar jalea. Teclas 1 a 4 para comprar edificios y 5 o 6 para elegir decreto. Con ratón, dedo o solo teclado.",
+      "larga": "Un juego incremental con final que se juega directo en el navegador, sin descargas ni registro. Bates una gelatina gigante, compras cucharones, cuencos, moldes y palacios que producen solos, y en cuatro momentos el Consejo te exige un decreto.\n\n**Cómo funciona**\n\n- Batir da jalea; la jalea compra edificios que producen aunque no hagas nada.\n- Hay cuatro decretos, cada uno con dos opciones que se excluyen entre sí. Una vez elegida, no se puede deshacer.\n- La partida termina en la Coronación (unos 10 a 15 minutos).\n- Según cuántos decretos atrevidos elegiste, reinas de una de cinco maneras: Prudente, Previsor, Equilibrista, Atrevido o Temerario. Se pueden coleccionar.\n- Se guarda solo.\n\n**Detalles**\n\n- Funciona en celular y en computadora, con dedo, ratón o teclado (teclas 1 a 4 para comprar y 5 o 6 para decretar).\n- Español, inglés y chino.\n- Sin anuncios, sin cuentas, sin compras dentro del juego.\n\n**Versión inicial**\n\nEs una primera versión, en crudo: todavía le faltan música, más decretos y más maneras de reinar. La seguimos mejorando."
+    },
+    "en": {
+      "titulo": "Jelly Colony",
+      "corta": "Stir a giant jelly, buy buildings that make more on their own, and issue decrees (no take-backs) until you are crowned.",
+      "controles": "Tap the jelly or press Stir (space bar) to collect jelly. Keys 1 to 4 buy buildings and 5 or 6 choose a decree. Mouse, finger or keyboard only.",
+      "larga": "An idle game with an ending that you play right in the browser, with no downloads or sign-up. You stir a giant jelly, buy ladles, bowls, molds and palaces that make more on their own, and at four moments the Council demands a decree.\n\n**How it works**\n\n- Stirring gives jelly; jelly buys buildings that keep producing even when you do nothing.\n- There are four decrees, each with two options that exclude each other. Once chosen, it cannot be undone.\n- A game ends at the Coronation (about 10 to 15 minutes).\n- Depending on how many bold decrees you picked, you reign in one of five ways: Prudent, Careful, Tightrope, Bold or Reckless. You can collect them.\n- It saves by itself.\n\n**Details**\n\n- Works on phones and computers, with finger, mouse or keyboard (keys 1 to 4 to buy and 5 or 6 to decree).\n- Spanish, English and Chinese.\n- No ads, no accounts, no in-game purchases.\n\n**First version**\n\nThis is an early, rough version: it still lacks music, more decrees and more ways to reign. We keep improving it."
+    },
+    "zh": {
+      "titulo": "果冻殖民地",
+      "corta": "搅拌一团巨大的果冻，购买会自己生产的建筑，颁布不能反悔的法令，直到加冕。",
+      "controles": "点击果冻或按“搅拌”（空格键）攒果冻。数字键 1 到 4 购买建筑，5 或 6 选择法令。可用鼠标、手指或只用键盘。",
+      "larga": "一款直接在浏览器里玩的、有结局的增量游戏，无需下载，无需注册。你搅拌一团巨大的果冻，购买大勺、小碗、模具和宫殿让它们自己生产；在四个时刻，议会会要求你颁布法令。\n\n**玩法**\n\n- 搅拌得到果冻；果冻用来购买建筑，建筑即使你什么都不做也会产出。\n- 共有四项法令，每项有两个互相排斥的选项，选了就不能撤销。\n- 游戏在加冕时结束（大约 10 到 15 分钟）。\n- 根据你选了几个大胆的法令，你会得到五种统治之一：谨慎、远虑、走钢丝、大胆或鲁莽。可以慢慢收集。\n- 进度会自动保存。\n\n**细节**\n\n- 手机和电脑都能玩，可用手指、鼠标或键盘（数字键 1 到 4 购买，5 或 6 颁布法令）。\n- 支持西班牙语、英语和中文。\n- 没有广告，不用账号，没有游戏内购买。\n\n**初始版本**\n\n这是粗糙的第一版：还缺少音乐、更多法令和更多统治方式。我们会继续改进。"
+    }
+  },
+  "difusion": {
+    "es": {
+      "post_corto": "Una IA programó un reino donde la gelatina te pide decretos, y ya la obedezco más que a mi despertador. ¿Prudente o temerario? Gratis, en el navegador:\n{enlace}\n{ia}",
+      "post_comunidad_titulo": "Hice un juego de gelatina donde bates, decretas y te coronas (gratis, en el navegador)",
+      "post_comunidad": "Hola. Les comparto Colonia Gelatina, un juego incremental para el navegador, sin descargas ni registro. Bates la gelatina para juntar jalea, compras cucharones, cuencos, moldes y palacios, y en cuatro momentos el Consejo pide un decreto: dos opciones que se excluyen entre sí. Al final llega la Coronación y, según qué tan atrevidos fueron tus decretos, reinas de una de cinco maneras. Es una versión inicial, en crudo, y la vamos a ir mejorando. La economía la hizo una IA, así que si la corona te sale cara es culpa suya.\n\nMe interesa saber: ¿qué reinado les tocó? ¿Qué decreto les gustaría ver en la próxima versión?\n\n{ia}\n\nJuego: {enlace}",
+      "guion_video": [
+        "0-2 s · Texto en pantalla: «Bate. Decreta. Corónate.». La gelatina chiquita en la colina.",
+        "2-10 s · Se bate la gelatina; aparecen los primeros cucharones y cuencos.",
+        "10-16 s · Llega el decreto: dos opciones, una sola vida. Se elige una.",
+        "16-20 s · La gelatina, enorme y con corona. El nombre del juego con «Gratis en el navegador». Sin música con derechos."
+      ],
+      "mensaje_clase": "Les comparto otro juego que armé: Colonia Gelatina. Un juego incremental para el navegador, sin descargas ni registro. Pruébalo: {enlace}",
+      "devlog_titulo": "Colonia Gelatina ya está disponible",
+      "devlog": "Colonia Gelatina ya se puede jugar. Un juego incremental para el navegador, sin descargas ni registro.\n\nPrimera versión, en crudo: cuatro edificios, cuatro decretos con dos opciones cada uno, cinco reinados distintos al coronar, guardado automático y control con dedo, ratón o teclado. En español, inglés y chino.\n\nQué sigue: lo seguiremos mejorando. Si tienes una idea, cuéntala en los comentarios.\n\n{ia}",
+      "descripcion_video": "Una IA programó un reino donde la gelatina te pide decretos, y ya la obedezco más que a mi despertador. Gratis en el navegador. {ia}"
+    },
+    "en": {
+      "post_corto": "An AI wrote a kingdom where the jelly demands decrees, and I already obey it more than my alarm clock. Prudent or reckless? Free, in your browser:\n{enlace}\n{ia}",
+      "post_comunidad_titulo": "I made a jelly game where you stir, decree and get crowned (free, in the browser)",
+      "post_comunidad": "Hi. Sharing Jelly Colony, an idle game for the browser, with no downloads or sign-up. You stir the jelly to collect jelly, buy ladles, bowls, molds and palaces, and at four moments the Council asks for a decree: two options that exclude each other. At the end comes the Coronation and, depending on how bold your decrees were, you reign in one of five ways. It is an early, rough version and we will keep improving it. An AI made the economy, so if the crown comes out expensive it is its fault.\n\nI would love to know: which reign did you get? What decree would you like to see in the next version?\n\n{ia}\n\nGame: {enlace}",
+      "guion_video": [
+        "0-2 s · On-screen text: «Stir. Decree. Get crowned.». The tiny jelly on the hill.",
+        "2-10 s · The jelly is stirred; the first ladles and bowls appear.",
+        "10-16 s · The decree arrives: two options, one life. One is picked.",
+        "16-20 s · The jelly, huge and crowned. The game name with «Free in the browser». No licensed music."
+      ],
+      "mensaje_clase": "Sharing another game I made: Jelly Colony. An idle game for the browser, with no downloads or sign-up. Try it: {enlace}",
+      "devlog_titulo": "Jelly Colony is out",
+      "devlog": "Jelly Colony is now playable. An idle game for the browser, with no downloads or sign-up.\n\nFirst, rough version: four buildings, four decrees with two options each, five different reigns at the coronation, automatic saving and finger, mouse or keyboard controls. In Spanish, English and Chinese.\n\nWhat is next: we will keep improving it. If you have an idea, tell us in the comments.\n\n{ia}",
+      "descripcion_video": "An AI wrote a kingdom where the jelly demands decrees, and I already obey it more than my alarm clock. Free in the browser. {ia}"
+    },
+    "zh": {
+      "post_corto": "AI写了一个果冻王国，果冻让我颁布法令，我现在比对闹钟还听话。 你是谨慎还是鲁莽？ 浏览器里免费玩：\n{enlace}\n{ia}",
+      "post_comunidad_titulo": "我做了一个搅拌果冻、颁布法令、最后加冕的小游戏（免费，浏览器里玩）",
+      "post_comunidad": "大家好。分享一下《果冻殖民地》，一款在浏览器里玩的增量游戏，无需下载，无需注册。你搅拌果冻攒果冻，购买大勺、小碗、模具和宫殿；在四个时刻，议会会要求你颁布法令：两个互相排斥的选项。最后是加冕，根据你的法令有多大胆，你会得到五种统治之一。这是粗糙的初始版本，我们会继续改进。经济系统是AI做的，所以如果王冠太贵，那是它的错。\n\n想听听大家的意见：你们得到了哪种统治？下一版想看到什么法令？\n\n{ia}\n\n游戏：{enlace}",
+      "guion_video": [
+        "0-2 秒：屏幕文字：“搅拌，颁布，加冕”。山坡上的小果冻。",
+        "2-10 秒：搅拌果冻；出现第一批大勺和小碗。",
+        "10-16 秒：法令来了：两个选项，只能选一个。",
+        "16-20 秒：戴着王冠的巨大果冻。游戏名和“浏览器里免费玩”。不用有版权的音乐。"
+      ],
+      "mensaje_clase": "分享我做的另一个游戏：《果冻殖民地》。一款在浏览器里玩的增量游戏，无需下载，无需注册。试试看：{enlace}",
+      "devlog_titulo": "《果冻殖民地》上线了",
+      "devlog": "《果冻殖民地》现在可以玩了。一款在浏览器里玩的增量游戏，无需下载，无需注册。\n\n初始版本（粗糙）：四种建筑、四项法令（每项两个选项）、加冕时五种不同的统治、自动保存，支持手指、鼠标或键盘。支持西班牙语、英语和中文。\n\n接下来：我们会继续改进。如果你有想法，请在评论里告诉我们。\n\n{ia}",
+      "descripcion_video": "AI写了一个果冻王国，果冻让我颁布法令，我现在比对闹钟还听话。 浏览器里免费玩。{ia}"
+    }
+  },
+  "lanzamiento": {
+    "orden": 6,
+    "despues_de": "arena-gelatina",
+    "espera_semanas": "0 (salida en crudo autorizada por Max el 1 de diciembre de 2026)"
+  },
+  "originalidad": {
+    "riesgo_portales": "medio",
+    "referencias": ["Cookie Clicker", "Universal Paperclips"],
+    "motivo": "Los incrementales son un género muy conocido (Cookie Clicker), así que la base no es nueva. Lo propio es que la partida tiene final, y que los cuatro decretos son elecciones excluyentes y permanentes que cambian las reglas de la economía (no solo números más grandes), con cinco reinados distintos que coleccionar según qué tan atrevido fuiste. Es un diferenciador moderado.",
+    "diferenciador": {
+      "es": "un idle con final donde cuatro decretos de dos opciones excluyentes y sin marcha atrás cambian las reglas de la economía, cinco reinados que coleccionar según qué tan atrevido fuiste, partidas de 10 a 15 minutos, control solo con teclado y textos en español, inglés y chino.",
+      "en": "an idle game with an ending where four decrees with two mutually exclusive, irreversible options change the rules of the economy, five reigns to collect depending on how bold you were, games of 10 to 15 minutes, keyboard-only control and text in Spanish, English and Chinese.",
+      "zh": "一款有结局的增量游戏：四项法令各有两个互相排斥且不能撤销的选项，会改变经济规则；根据大胆程度可收集五种统治；一局约 10 到 15 分钟；可只用键盘操作；支持西班牙语、英语和中文。"
+    }
+  },
+  "mecanica": {
+    "genero": "idle-incremental",
+    "verbo": "elegir",
+    "objetivo": "construir-algo",
+    "entrada": ["toque", "teclado"],
+    "progresion": "mejoras-permanentes",
+    "ambientacion": "Una colina suave con una gelatina enorme y simpática que crece cuando batimos, y alrededor sus cucharones, cuencos, moldes y palacios.",
+    "arte": "Escena dibujada en canvas con el código del juego (gelatina que se aplasta y crece, edificios sencillos, confeti al coronar); sin imágenes externas.",
+    "sistemas": []
+  },
+  "creacion": {
+    "herramientas": [
+      "Claude (Anthropic): programación, gráficos y textos del juego, el balance de la economía y sus pruebas automáticas (incluidas las pruebas con bots que comprueban que se puede coronar con cualquier combinación de decretos)."
+    ],
+    "decisiones_dueno": [
+      "Autorizó el 18 de noviembre de 2026 que la fábrica construya, sin preguntar, el siguiente juego que recomiende el rumbo (y puede vetarlo). El 1 de diciembre de 2026 pidió sacar este juego en crudo y mejorarlo sobre la marcha."
+    ],
+    "decisiones_claude": [
+      "El concepto (idle con final y decretos excluyentes), los cuatro edificios, la economía y sus números, los cuatro decretos, los cinco reinados, los textos en tres idiomas y el estilo visual."
+    ]
+  },
+  "prueba": { "escenario": "colonia" },
+  "novedades": [
+    {
+      "version": "0.1.0",
+      "es": "Primera versión, en crudo: cuatro edificios, cuatro decretos con dos opciones cada uno, cinco reinados distintos al coronar, guardado automático y control con dedo, ratón o teclado. En español, inglés y chino.",
+      "en": "First, rough version: four buildings, four decrees with two options each, five different reigns at the coronation, automatic saving and finger, mouse or keyboard controls. In Spanish, English and Chinese.",
+      "zh": "初始版本（粗糙）：四种建筑、四项法令（每项两个选项）、加冕时五种不同的统治、自动保存，支持手指、鼠标或键盘。支持西班牙语、英语和中文。"
+    }
+  ]
+}

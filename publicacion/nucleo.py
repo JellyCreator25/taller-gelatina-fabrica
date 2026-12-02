@@ -268,7 +268,15 @@ def compuertas(ctx, plan, plan_problemas, ahora):
     errores, _ = revisar_kit.revisar(ctx.raiz, ctx.id)
     p += ['kit: %s' % e for e in errores]
     import motor as motor_calidad
-    p += motor_calidad.compuerta(ctx.raiz, ctx.spec, ctx.libro.entradas(), ctx.tipo)
+    razones_motor = motor_calidad.compuerta(ctx.raiz, ctx.spec, ctx.libro.entradas(), ctx.tipo)
+    if ctx.tipo == 'lanzamiento' and _con_excepcion(ctx):
+        # La excepción del dueño también deja salir «en crudo» a estos juegos: no se les exige el nivel mínimo (se suben después). El resto de la calidad sigue igual.
+        razones_motor = [r for r in razones_motor if not r.startswith('calidad: este juego está en el nivel')]
+    p += razones_motor
+    if ctx.tipo == 'lanzamiento' and ctx.id not in (motor_calidad._piso(ctx.raiz).get('heredados') or []):
+        # Todo juego nuevo pasa por la máquina de bots, a escala y sin fallas (lo pidió el dueño). Los heredados salieron antes de que existiera.
+        import bots as maquina_de_bots
+        p += maquina_de_bots.compuerta(ctx.raiz, ctx.spec)
     activos = set(ctx.politica.get('canales', []))
     if 'sitio-propio' in activos:
         if _marca_de_ejemplo(ctx.sitio.get('proyecto')):
@@ -286,8 +294,7 @@ def compuertas(ctx, plan, plan_problemas, ahora):
         ritmo = ctx.politica.get('ritmo') or {}
         dias = ritmo.get('min_dias_entre_lanzamientos', 0)
         # Excepción del dueño: solo para los juegos que nombra (y con su origen anotado); para cualquier otro la pausa sigue igual.
-        excepcion = ritmo.get('excepcion') or {}
-        if str(excepcion.get('origen', '')).strip() and ctx.id in (excepcion.get('juegos') or []):
+        if _con_excepcion(ctx):
             dias = 0
         otros = [e for e in ctx.libro.entradas() if e.get('lanzamiento') and e.get('resultado') == 'ok' and e.get('juego') != ctx.id and e.get('tipo') == 'desplegar']
         if dias and otros:
@@ -295,6 +302,12 @@ def compuertas(ctx, plan, plan_problemas, ahora):
             if ahora - ult < datetime.timedelta(days=dias):
                 p.append('ritmo: el último lanzamiento fue el %s; la política pide al menos %d días entre juegos nuevos' % (ult.date().isoformat(), dias))
     return p
+
+
+def _con_excepcion(ctx):
+    """True si el dueño dejó a este juego fuera de la pausa entre lanzamientos y del nivel mínimo (publicacion/politica.json → ritmo.excepcion, con su origen anotado)."""
+    excepcion = (ctx.politica.get('ritmo') or {}).get('excepcion') or {}
+    return bool(str(excepcion.get('origen', '')).strip()) and ctx.id in (excepcion.get('juegos') or [])
 
 
 def revisar_ritmo(ctx, accion, ahora):
