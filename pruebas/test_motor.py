@@ -36,7 +36,7 @@ class Proyecto(unittest.TestCase):
 
     def usar(self, *modulos):
         """El código de la plantilla (en la copia) llama a los módulos: la escalera solo cuenta lo que se usa, no lo que se declara."""
-        llamadas = {'accesible': 'GGX.a11y.reducedMotion();', 'efectos': 'GGX.fx.count();', 'musica': 'GGX.music.start("alegre");', 'marca': 'GGX.marca.sello();'}
+        llamadas = {'accesible': 'GGX.a11y.reducedMotion();', 'efectos': 'GGX.fx.count();', 'musica': 'GGX.music.start("alegre");', 'marca': 'GGX.marca.sello();', 'retos': 'GGX.retos.texto();'}
         ruta = self.tmp / 'plantillas' / 'gelatina' / 'plantilla.html'
         ruta.write_text(ruta.read_text(encoding='utf-8') + '\n<script>' + ''.join(llamadas[m] for m in modulos) + '</script>\n', encoding='utf-8')
 
@@ -219,13 +219,15 @@ class PruebasDeNivel(Proyecto):
         self.assertEqual(motor.nivel_de(self.tmp, self.spec(['accesible']))['nivel'], 2, 'usarlo en el código no basta si el juego no lo declara en «motor»')
 
     def test_el_nivel_sube_con_los_modulos_que_el_juego_usa(self):
-        self.usar('accesible', 'efectos', 'musica', 'marca')
+        self.usar('accesible', 'efectos', 'musica', 'marca', 'retos')
         self.assertEqual(motor.nivel_de(self.tmp, self.spec([]))['nivel'], 2)
         self.assertEqual(motor.nivel_de(self.tmp, self.spec(['accesible']))['nivel'], 2)            # un nivel pide todos sus requisitos
         self.assertEqual(motor.nivel_de(self.tmp, self.spec(['accesible', 'efectos']))['nivel'], 3)
         self.assertEqual(motor.nivel_de(self.tmp, self.spec(['accesible', 'efectos', 'musica']))['nivel'], 4)
         self.assertEqual(motor.nivel_de(self.tmp, self.spec(['accesible', 'efectos', 'musica', 'marca']))['nivel'], 5)
-        self.assertEqual(motor.techo(self.tmp), 5)
+        self.assertEqual(motor.nivel_de(self.tmp, self.spec(['accesible', 'efectos', 'musica', 'marca', 'retos']))['nivel'], 6)
+        self.assertEqual(motor.nivel_de(self.tmp, self.spec(['accesible', 'efectos', 'musica', 'retos']))['nivel'], 4, 'sin la marca (nivel 5) los retos no cuentan')
+        self.assertEqual(motor.techo(self.tmp), 6)
 
     def test_sin_sonido_propio_un_juego_se_queda_en_el_nivel_1_y_sin_los_tres_idiomas_en_el_0(self):
         s = ficha()
@@ -335,7 +337,10 @@ class PruebasDeCompuerta(Proyecto):
         self.assertEqual(motor.exigido(self.tmp, self.nuevo([]), LANZADO), 5)
         piso['niveles'] = {'otro': 5}
         self.escribir('motor/piso.json', piso)
-        self.assertEqual(motor.exigido(self.tmp, self.nuevo([]), LANZADO), 5, 'el techo es 5: no se puede exigir un 6 que el motor no soporta')
+        self.assertEqual(motor.exigido(self.tmp, self.nuevo([]), LANZADO), 6)
+        piso['niveles'] = {'otro': 6}
+        self.escribir('motor/piso.json', piso)
+        self.assertEqual(motor.exigido(self.tmp, self.nuevo([]), LANZADO), 6, 'el techo es 6: no se puede exigir un 7 que el motor no soporta')
 
     def test_un_juego_heredado_no_tiene_minimo_pero_no_puede_bajar(self):
         s = ficha()
@@ -400,19 +405,19 @@ class PruebasDeCola(Proyecto):
         self.assertIn('probar', c[0]['por_que'])
 
     def nivel_sin_modulo(self):
-        """Agrega a la copia un nivel 6 que pide un módulo que aún no existe («retos», que sí está en el respaldo de ideas)."""
+        """Agrega a la copia un nivel 7 que pide un módulo que aún no existe («progreso», que sí está en el respaldo de ideas)."""
         esc = self.json('motor/escalera.json')
-        esc['niveles'].append({'n': 6, 'nombre': 'Con retos', 'requiere': ['retos']})
-        esc['requisitos']['retos'] = {'texto': 'Módulo «retos».', 'modulo': 'retos', 'uso': r'GGX\.retos\.'}
+        esc['niveles'].append({'n': 7, 'nombre': 'Con progreso', 'requiere': ['progreso']})
+        esc['requisitos']['progreso'] = {'texto': 'Módulo «progreso».', 'modulo': 'progreso', 'uso': r'GGX\.progreso\.'}
         self.escribir('motor/escalera.json', esc)
 
     def test_con_el_motor_al_dia_lo_siguiente_es_el_modulo_que_falta_del_siguiente_nivel(self):
         self.nivel_sin_modulo()
         c = self.cola()
         self.assertEqual([i['tipo'] for i in c][:2], ['modulo', 'actualizacion'])
-        self.assertIn('retos', c[0]['titulo'])
-        self.assertIn('nivel 6', c[0]['titulo'])
-        self.assertIn('Da una razón para volver mañana', c[0]['por_que'])        # la razón sale del respaldo de ideas
+        self.assertIn('progreso', c[0]['titulo'])
+        self.assertIn('nivel 7', c[0]['titulo'])
+        self.assertIn('Hoy cada partida empieza de cero', c[0]['por_que'])        # la razón sale del respaldo de ideas
         self.assertIn('accesible', c[1]['por_que'])                              # lo que le falta al juego publicado para llegar al techo (5)
 
     def test_con_todo_construido_solo_queda_actualizar_los_juegos_publicados(self):
@@ -434,19 +439,19 @@ class PruebasDeCola(Proyecto):
 
     def test_al_llegar_al_techo_se_abre_un_nivel_con_la_primera_idea_sin_construir(self):
         piso = self.json('motor/piso.json')
-        piso['niveles'] = {'otro': 5}
+        piso['niveles'] = {'otro': 6}
         self.escribir('motor/piso.json', piso)
         c = self.cola(entradas=[])
         niveles = [i for i in c if i['tipo'] == 'nivel']
         self.assertEqual(len(niveles), 1)
-        self.assertIn('Abrir el nivel 6', niveles[0]['titulo'])
-        self.assertIn('retos', niveles[0]['titulo'])
+        self.assertIn('Abrir el nivel 7', niveles[0]['titulo'])
+        self.assertIn('progreso', niveles[0]['titulo'])
         self.assertNotIn('marca', ''.join(i['modulo'] for i in json.loads((self.tmp / 'motor' / 'ideas.json').read_text(encoding='utf-8'))['ideas']),
                          'una idea que ya es módulo sale del respaldo')
 
     def test_el_resumen_de_estado_se_puede_leer(self):
         texto = '\n'.join(motor.informe_de_estado(self.tmp, LANZADO, [ficha(), ficha('torre-gelatina')]))
-        self.assertIn('Techo del motor hoy: nivel 5 de 5', texto)
+        self.assertIn('Techo del motor hoy: nivel 6 de 6', texto)
         self.assertIn('Pruebas del motor: al día', texto)
         self.assertIn('guerreros-gelatina: nivel 2', texto)
         self.assertIn('Lo que sigue para el motor', texto)

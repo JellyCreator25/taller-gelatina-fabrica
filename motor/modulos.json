@@ -78,6 +78,18 @@
         "inerte para el jugador normal"
       ],
       "desde": "2026-11-22"
+    },
+    "retos": {
+      "version": "1.0.0",
+      "archivo": "retos.js",
+      "pide": [],
+      "aporta": [
+        "reto diario con la misma semilla para todos",
+        "racha de días",
+        "mejor resultado del día",
+        "texto para compartir sin cuenta ni servidor"
+      ],
+      "desde": "2026-12-02"
     }
   }
 }
