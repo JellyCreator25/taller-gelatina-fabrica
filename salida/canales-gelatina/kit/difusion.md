@@ -1,4 +1,4 @@
-# Difusión · Canales Gelatina (v0.1.0)
+# Difusión · Reparto Gelatina (v0.2.0)
 
 Qué es: el plan para que este juego llegue a la gente. Trae las reglas de cada canal tal como las leí el 12 de noviembre de 2026 en sus páginas oficiales, el texto que corresponde a cada uno, un calendario y un banco de respuestas. Nada de esto publica por sí solo: lo público lleva tu «sí» (ver `plan-lanzamiento.md`).
 
@@ -10,7 +10,7 @@ Qué es: el plan para que este juego llegue a la gente. Trae las reglas de cada 
 - **Después de 4 semanas de datos:** CrazyGames (portal de juegos web); Poki (portal de juegos web); Playgama (portal) mediante su MCP; Anuncios en tu sitio (AdSense, anuncios para juegos HTML5).
 - **Solo tú, a mano:** Comunidades en Reddit y foros de juegos.
 - **No por ahora:** Newgrounds; Google Play (juego envuelto como app); App Store de Apple (juego envuelto como app); Google GameSnacks; Yandex Games; GameDistribution.
-- **Originalidad (mi evaluación, no la de ninguna plataforma):** riesgo **alto** de que un portal lo vea como variante de un género conocido. El género de conectar orígenes con destinos trazando rutas lo popularizaron Mini Motorways y Mini Metro (de un estudio que vigila las copias), así que la base no es nueva y el riesgo en portales es alto. Para no ser un clon: nombre sin «Mini», «Motorways» ni «Metro»; una rejilla de gelatina y no un mapa cenital de ciudad; la longitud del canal es el recurso; cada entrega suena como una nota de la escala; y el mapa del día sale de una semilla por fecha. Es un diferenciador moderado y no debe subirse a portales.
+- **Originalidad (mi evaluación, no la de ninguna plataforma):** riesgo **alto** de que un portal lo vea como variante de un género conocido. El género de conectar orígenes con destinos trazando rutas lo popularizaron Mini Motorways y Mini Metro (de un estudio que vigila las copias), así que la base no es nueva y el riesgo en portales es alto. Para no ser un clon: nombre sin «Mini», «Motorways» ni «Metro»; una rejilla de gelatina y no un mapa cenital de ciudad; calles de un solo sentido que se pagan con gelatina de obra que se recupera; glorietas con palanca y desvíos por sabor, que reparten el flujo en vez de ampliar la red; casas con paciencia, hora pico y reputación; cada entrega suena como una nota de la escala; y el mapa del día sale de una semilla por fecha. Es un diferenciador moderado y no debe subirse a portales.
 - **Lo que puede frenarlo:** el juego está hecho con IA en 3 de sus 4 partes (código, gráficos, texto y sonido) e itch.io no acepta proyectos con poca intervención humana. Por eso `registro-creacion.md` deja constancia de quién decidió qué. Detalle en «Página del juego en itch.io».
 - **Se publican sin pasos manuales, después de tus pasos de una sola vez:** Sitio propio multilingüe (Cloudflare Pages); Aviso a buscadores (IndexNow); Bluesky (cuenta dedicada de la fábrica); Mastodon (cuenta de bot en un servidor que lo permita); Canal propio de Telegram (con un bot); Tu propio servidor de Discord (webhook).
 - **Para empezar necesito de ti (una sola vez):** crear las cuentas y los permisos de los canales que quieras usar y guardar sus claves en tu entorno de GitHub; canal por canal, qué hace falta está abajo en «Una sola vez (solo tú)», y el resumen de todos los canales en `difusion/MAPA.md`. Yo nunca pido ni escribo tus contraseñas.
@@ -1016,7 +1016,7 @@ Ingresos: no verificado.
 
 ## Calendario
 
-**Este juego espera su turno:** no sale antes de que «Colonia Gelatina» lleve 0 (salida en crudo autorizada por Max el 1 de diciembre de 2026) semanas de datos (regla de la casa). Los días de abajo cuentan desde el D0 de «Canales Gelatina».
+**Este juego espera su turno:** no sale antes de que «Colonia Gelatina» lleve 0 (salida en crudo autorizada por Max el 1 de diciembre de 2026) semanas de datos (regla de la casa). Los días de abajo cuentan desde el D0 de «Reparto Gelatina».
 
 | Día | Qué pasa | Quién | ¿Necesita tu «sí»? |
 |---|---|---|---|
@@ -1075,7 +1075,7 @@ Los portales (CrazyGames, Poki, Playgama) se evalúan desde el D28: cada uno se 
 
 **«Se parece a otro juego»**
 
-> Es cierto, comparte género con Mini Motorways y Mini Metro. Lo que intenta hacer distinto: un juego de trazo donde la longitud del canal es el recurso, cada sabor tiene forma además de color, cada entrega toca una nota de la escala y hay un mapa nuevo cada día, con control solo con teclado y textos en español, inglés y chino.
+> Es cierto, comparte género con Mini Motorways y Mini Metro. Lo que intenta hacer distinto: un juego de reparto donde las calles se pagan con gelatina de obra, las glorietas reparten por turnos y se pueden fijar, cada sabor tiene forma además de color, no hay día final y hay un mapa nuevo cada día, con control completo por teclado y textos en español, inglés y chino.
 
 **«¿Van a agregar más cosas?»**
 
@@ -1113,7 +1113,7 @@ Los portales (CrazyGames, Poki, Playgama) se evalúan desde el D28: cada uno se 
 
 **"It looks like another game"**
 
-> Fair point, it shares a genre with Mini Motorways and Mini Metro. What it tries to do differently: a path-drawing game where channel length is the resource, every flavor has a shape as well as a color, every delivery plays a note of the scale and there is a new map every day, with keyboard-only control and text in Spanish, English and Chinese.
+> Fair point, it shares a genre with Mini Motorways and Mini Metro. What it tries to do differently: a delivery game where streets are paid for with building jelly, roundabouts hand out deliveries in turns and can be locked, every flavor has a shape as well as a color, there is no final day and a new map every day, with full keyboard control and texts in Spanish, English and Chinese.
 
 **"Will you add more?"**
 
@@ -1151,7 +1151,7 @@ Los portales (CrazyGames, Poki, Playgama) se evalúan desde el D28: cada uno se 
 
 **「和别的游戏很像」**
 
-> 确实，它和 Mini Motorways和Mini Metro 属于同一类型。我想做得不一样的地方是：一款划线游戏：水道的长度就是资源，每种口味除了颜色还有形状，每次送达奏出音阶里的一个音，每天都有新地图；可只用键盘操作；支持西班牙语、英语和中文。
+> 确实，它和 Mini Motorways和Mini Metro 属于同一类型。我想做得不一样的地方是：一款外卖配送游戏：街道要用施工果冻来修，环岛轮流分配外卖还能固定，每种口味除了颜色还有形状，没有终点，每天有新地图，支持完整键盘操作，文字有西班牙语、英语和中文。
 
 **「会加更多内容吗？」**
 

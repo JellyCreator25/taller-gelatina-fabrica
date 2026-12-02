@@ -1,4 +1,4 @@
-# Registro de creación · Canales Gelatina (v0.1.0)
+# Registro de creación · Reparto Gelatina (v0.2.0)
 
 Para qué sirve: algunas plataformas piden poder enseñar cómo se hizo un juego con IA (Poki pide las herramientas usadas y, si lo solicitan, un resumen del proceso, los prompts y las iteraciones), e itch.io no acepta proyectos con poca intervención humana. Este archivo deja constancia, con hechos, de quién decidió qué. Se mantiene al día con cada versión. Dónde queda la línea lo decide cada plataforma, no este archivo.
 
@@ -6,7 +6,7 @@ Estado: borrador redactado por Claude a partir de la conversación de creación.
 
 ## Herramientas
 
-- Claude (Anthropic): programación, gráficos y textos del juego, el balance de las reglas y sus pruebas automáticas (incluidas las pruebas con bots que trazan los canales).
+- Claude (Anthropic): programación, gráficos y textos del juego, el balance de las reglas y sus pruebas automáticas (incluidas las pruebas con bots que construyen calles, puentes y glorietas).
 
 ## Qué se hizo con IA
 
@@ -17,11 +17,11 @@ Estado: borrador redactado por Claude a partir de la conversación de creación.
 
 ## Decisiones del dueño
 
-- Autorizó el 18 de noviembre de 2026 que la fábrica construya, sin preguntar, el siguiente juego que recomiende el rumbo (y puede vetarlo); dio su visto bueno al análisis de originalidad de este juego. El 1 de diciembre de 2026 pidió sacar este juego en crudo y mejorarlo sobre la marcha.
+- Autorizó el 18 de noviembre de 2026 que la fábrica construya, sin preguntar, el siguiente juego que recomiende el rumbo (y puede vetarlo); dio su visto bueno al análisis de originalidad de este juego. El 1 de diciembre de 2026 pidió sacar este juego en crudo y mejorarlo sobre la marcha; ese mismo día pidió que dejara de ser un juego de solo unir puntos y se ganara con una dinámica (con intersecciones y diferentes tipos de uniones), con tema de reparto de gelatinas, y que no tuviera límite de días (el día 12 queda solo como hito de prueba para los bots).
 
 ## Decisiones de Claude dentro de esas instrucciones
 
-- El concepto (canales sobre rejilla con gelatina de canal como recurso), los cuatro sabores con forma y color, las reglas de desborde, el ritmo de los días, el mapa del día con semilla por fecha, los textos en tres idiomas y el estilo visual.
+- El rediseño como reparto (casas con paciencia, reputación, hora pico), las rampas rectas de entrada, el puente, la glorieta con palanca y el desvío por sabor, la economía de obra, los textos en tres idiomas, el estilo visual y el nombre «Reparto Gelatina».
 
 ## Cómo se prueba
 

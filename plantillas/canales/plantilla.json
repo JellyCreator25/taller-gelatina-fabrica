@@ -8,5 +8,5 @@
     "teclado"
   ],
   "progresion": "puntaje-infinito",
-  "descripcion": "Gestión con trazo: unos moldes sueltan gelatinas de sabores y cada una debe llegar al plato de su sabor por un canal que se dibuja sobre una rejilla. La longitud del canal es el recurso (gelatina de canal que se recupera con el tiempo); cada día aparecen moldes y platos nuevos y se pierde cuando algo se desborda. El mapa sale de una semilla (por omisión la del día)."
+  "descripcion": "Gestión de tráfico en tiempo real: unas gelaterías sueltan repartidores de gelatina de sabores y cada uno debe llegar, por calles de un solo sentido que el jugador construye sobre una rejilla, a una casa que pidió justo ese sabor. Las intersecciones son el juego: el puente cruza calles, la glorieta reparte por turnos (con palanca) y el desvío manda un sabor por otro lado. Las casas piden con paciencia limitada, hay hora pico y una reputación que se pierde con pedidos fríos, derrames y desbordes. No hay día final: cada día llegan más pedidos y el marcador son los días que se aguanta. El mapa sale de una semilla (por omisión la del día)."
 }

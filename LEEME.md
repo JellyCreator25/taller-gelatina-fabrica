@@ -258,6 +258,7 @@ El paso a paso por juego está en `salida/<id>/kit/plan-lanzamiento.md`; los com
 - No se anuncia el juego en los comentarios ni en las comunidades de otros proyectos de itch.io (sus pautas lo prohíben).
 - No se compran visitas, seguidores, reseñas ni votos, y no se usan cuentas falsas ni extra.
 - Antes de publicar en un canal se vuelve a leer su fuente (`difusion/canales.json`), y las respuestas públicas a comentarios pasan por el «sí» del dueño.
+- **Cada juego se gana con una dinámica** (regla de Max, 1 dic 2026): un bucle de mecánicas que interactúan, con decisiones y consecuencias a lo largo de la partida, y no con una sola acción (unir puntos, apretar un botón y mirar un contador). Cada `DISENO.md` responde «cómo se gana, y qué dinámica lo produce»; el bot solucionador debe tener que *tomar decisiones sucesivas* para ganar (si gana casi sin actuar, el juego no tiene dinámica) y los bots miden cuánto del tiempo el jugador está decidiendo y cuánto esperando. Un juego que se mira sin que nada se pueda hacer, o donde casi todo el tiempo se espera, no sale.
 
 ## Lo que no está verificado
 

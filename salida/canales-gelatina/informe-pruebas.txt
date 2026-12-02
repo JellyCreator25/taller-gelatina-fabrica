@@ -1,13 +1,16 @@
-Informe de pruebas · canales-gelatina v0.1.0
+Informe de pruebas · canales-gelatina v0.2.0
 
 — escritorio 1280×800
 ok     · el motor común (GGX) está cargado
 ok     · tipografías incrustadas: 3 en uso, 0 con error
 ok     · sin desplazamiento horizontal al abrir (0 px de más)
-  arrastre → canal de 5 tramos, quedan 9.7 de gelatina
-  tras 30 s de juego → 4 entregas
-  hasta el día 8: 11 nodos, 5 canales, 115 entregas, juego
-  molde sin canal → se desborda, aparece el final y Reintentar vuelve a empezar
+  arrastre real → 20 calles, quedan 9.4 de obra
+  tras 60 s de juego → 7 entregas, reputación 66, día 4
+  cruce con puente en [4,9], sigue entregando
+  glorieta (tecla 3 + clic) y borrar (tecla 5 + clic) funcionan
+  el cartógrafo llegó al día 14 en la semilla 1005 (125 entregas): no hay día final
+  a mitad de partida (día 9): 3 gelaterías, 6 casas, 61 piezas
+  sin calles → se acaban los pedidos, aparece el final y Reintentar vuelve a empezar
 ok     · escenario completo {"dia":1}
 ok     · sin desplazamiento horizontal al terminar (0 px de más)
 ok     · sin errores de consola ni de página
@@ -16,10 +19,13 @@ ok     · sin conexiones externas
 ok     · el motor común (GGX) está cargado
 ok     · tipografías incrustadas: 3 en uso, 0 con error
 ok     · sin desplazamiento horizontal al abrir (0 px de más)
-  arrastre → canal de 5 tramos, quedan 9.6 de gelatina
-  tras 30 s de juego → 4 entregas
-  hasta el día 8: 11 nodos, 5 canales, 115 entregas, juego
-  molde sin canal → se desborda, aparece el final y Reintentar vuelve a empezar
+  arrastre real → 20 calles, quedan 9.3 de obra
+  tras 60 s de juego → 7 entregas, reputación 66, día 4
+  cruce con puente en [4,9], sigue entregando
+  glorieta (tecla 3 + clic) y borrar (tecla 5 + clic) funcionan
+  el cartógrafo llegó al día 14 en la semilla 1005 (125 entregas): no hay día final
+  a mitad de partida (día 9): 3 gelaterías, 6 casas, 61 piezas
+  sin calles → se acaban los pedidos, aparece el final y Reintentar vuelve a empezar
 ok     · escenario completo {"dia":1}
 ok     · sin desplazamiento horizontal al terminar (0 px de más)
 ok     · sin errores de consola ni de página
@@ -27,8 +33,8 @@ ok     · sin conexiones externas
 — portada
 ok     · portada.png generada (1260×1000)
 — clip principal 960×600
-ok     · clip.mp4 generado (10.5 s, 158 KB) y clip.gif (475 KB)
+ok     · clip.mp4 generado (33.4 s, 1258 KB) y clip.gif (1048 KB)
 — clip vertical (Shorts, Reels, TikTok)
-ok     · clip-vertical.mp4 generado (10.6 s, 130 KB)
+ok     · clip-vertical.mp4 generado (33.6 s, 1732 KB)
 
 Todo en orden

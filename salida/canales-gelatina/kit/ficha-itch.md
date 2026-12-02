@@ -1,4 +1,4 @@
-# Ficha de itch.io · Canales Gelatina (v0.1.0)
+# Ficha de itch.io · Reparto Gelatina (v0.2.0)
 
 Se copia y pega en «Edit game». Los ajustes salen de la documentación de itch.io (revísalos si su panel cambió).
 
@@ -24,24 +24,25 @@ Se copia y pega en «Edit game». Los ajustes salen de la documentación de itch
 
 ## Texto en español
 
-**Título:** Canales Gelatina
+**Título:** Reparto Gelatina
 
-**Descripción corta:** Traza canales para que cada gelatina llegue a su plato antes de que todo se desborde.
+**Descripción corta:** Dirige el reparto de gelatinas con calles, puentes y glorietas: cada casa pide su sabor y la hora pico no perdona.
 
-**Controles:** Arrastra desde un molde hasta el plato de su mismo sabor (ratón o dedo); toca un canal para quitarlo. Con teclado: flechas para mover el cursor, espacio para empezar y terminar un canal, Escape para cancelar.
+**Controles:** Arrastra desde una gelatería (o una glorieta) hasta una casa del mismo sabor, con ratón o dedo. Elige herramienta con los botones o con las teclas 1 a 5 (calle, puente, glorieta, desvío, borrar). Con teclado: flechas para mover el cursor, espacio para trazar o poner, X para borrar, Escape para cancelar.
 
 **Descripción larga (Markdown, copiar tal cual):**
 
 ```markdown
-Un juego de gestión con trazo que se juega directo en el navegador, sin descargas ni registro. Unos moldes sueltan gelatinas de sabores y cada una debe llegar al plato de su sabor por un canal que dibujas tú.
+Un juego de gestión con tráfico en tiempo real que se juega directo en el navegador, sin descargas ni registro. Unas gelaterías sueltan repartidores de gelatina de distintos sabores y tú construyes las calles para que cada uno llegue a una casa que pidió justo ese sabor.
 
 **Cómo funciona**
 
-- Arrastra desde un molde hasta el plato del mismo sabor (y de la misma forma: se puede jugar sin distinguir colores).
-- Cada tramo del canal cuesta gelatina de canal, que se recupera con el tiempo: la longitud es el recurso. Los canales no se pueden cruzar.
-- Cada día aparecen moldes y platos nuevos. Un molde sin canal se desborda; un plato al que llegan más gelatinas de las que alcanza a comer, también.
-- Llega al día 12 para completar el mapa, y sigue mientras aguantes.
-- Cada entrega suena como una nota de la escala; cuando algo está a punto de desbordarse, suena mal.
+- Arrastra una calle desde la gelatería hasta una casa del mismo sabor (y de la misma forma: se puede jugar sin distinguir colores). Las calles son de un solo sentido y cuestan gelatina de obra, que se recupera con el tiempo.
+- Las casas piden con paciencia limitada: un pedido que se enfría, una gelatina derramada o una gelatería desbordada bajan tu reputación.
+- Con los días llegan las herramientas: el puente cruza dos calles, la glorieta reparte los repartos entre sus salidas (y se puede fijar con una palanca) y el desvío manda un sabor por la calle de al lado.
+- Cada día llega una casa o una gelatería nueva y el ritmo sube; de vez en cuando hay hora pico y una casa pide a lo grande.
+- No hay día final: cada día llegan más pedidos y el marcador es cuántos días aguantas.
+- Cada entrega suena como una nota de la escala.
 - Hay un mapa nuevo cada día.
 
 **Detalles**
@@ -50,79 +51,81 @@ Un juego de gestión con trazo que se juega directo en el navegador, sin descarg
 - Español, inglés y chino.
 - Sin anuncios, sin cuentas, sin compras dentro del juego.
 
-**Versión inicial**
+**Versión 0.2.0**
 
-Es una primera versión, en crudo: todavía le faltan música de fondo, puentes para cruzar canales y más sabores. La seguimos mejorando.
+El juego se rehízo como un reparto de verdad, con tráfico, intersecciones y una dinámica que se gana aguantando. Seguimos mejorándolo: todavía le falta música de fondo y más tipos de casa.
 
 Hecho con ayuda de IA (código, gráficos y texto).
 ```
 
 ## Texto en inglés
 
-**Título:** Jelly Channels
+**Título:** Jelly Delivery
 
-**Descripción corta:** Lay channels so every jelly reaches its plate before everything overflows.
+**Descripción corta:** Run the jelly deliveries with streets, bridges and roundabouts: every house wants its own flavor and rush hour shows no mercy.
 
-**Controles:** Drag from a mold to the plate with the same flavor (mouse or finger); tap a channel to remove it. With keyboard: arrows move the cursor, space starts and ends a channel, Escape cancels.
+**Controles:** Drag from a jelly shop (or a roundabout) to a house of the same flavor, with mouse or finger. Pick a tool with the buttons or the keys 1 to 5 (street, bridge, roundabout, detour, erase). With keyboard: arrows move the cursor, space draws or places, X erases, Escape cancels.
 
 **Descripción larga (Markdown, copiar tal cual):**
 
 ```markdown
-A path-drawing management game you play right in the browser, with no downloads or sign-up. Molds drop jellies of different flavors and each one has to reach the plate of its flavor through a channel that you draw.
+A real-time traffic management game that plays right in the browser, no downloads or sign-up. Jelly shops send out delivery jellies of different flavors and you build the streets so each one reaches a house that asked for exactly that flavor.
 
 **How it works**
 
-- Drag from a mold to the plate with the same flavor (and the same shape: you can play without telling colors apart).
-- Each segment of the channel costs channel jelly, which comes back over time: length is the resource. Channels cannot cross.
-- New molds and plates appear every day. A mold with no channel overflows; so does a plate that receives more jellies than it can eat.
-- Reach day 12 to complete the map, and keep going as long as you last.
-- Each delivery sounds like a note of the scale; when something is about to overflow, it sounds wrong.
+- Drag a street from a jelly shop to a house of the same flavor (and the same shape: you can play without telling colors apart). Streets are one-way and cost building jelly, which comes back over time.
+- Houses order with limited patience: an order that goes cold, a spilled jelly or an overflowing shop lowers your reputation.
+- Tools arrive with the days: the bridge crosses two streets, the roundabout hands deliveries out among its exits (and can be locked with a lever) and the detour sends one flavor down the side street.
+- Every day a new house or jelly shop shows up and the pace picks up; now and then it is rush hour and a house orders big.
+- There is no final day: more orders arrive every day and the score is how many days you last.
+- Every delivery plays a note of the scale.
 - There is a new map every day.
 
 **Details**
 
-- Works on phones and computers, with finger, mouse or keyboard.
+- Works on phone and computer, with finger, mouse or keyboard.
 - Spanish, English and Chinese.
 - No ads, no accounts, no in-game purchases.
 
-**First version**
+**Version 0.2.0**
 
-This is an early, rough version: it still lacks background music, bridges to cross channels and more flavors. We keep improving it.
+The game was rebuilt as a real delivery run, with traffic, intersections and a dynamic you win by holding on. We keep improving it: it still needs background music and more kinds of houses.
 
 Made with the help of AI (code, graphics and text).
 ```
 
 ## Texto en chino
 
-**Título:** 果冻水道
+**Título:** 果冻快递
 
-**Descripción corta:** 铺设水道，让每块果冻在一切溢出之前到达自己的盘子。
+**Descripción corta:** 用街道、桥和环岛指挥果冻外卖：每户人家点自己的口味，高峰期毫不留情。
 
-**Controles:** 用鼠标或手指从模具拖到同口味的盘子；点击水道可以拆掉。键盘操作：方向键移动光标，空格键开始和结束水道，Esc 键取消。
+**Controles:** 用鼠标或手指，从果冻店（或环岛）拖到同口味的房子。用按钮或数字键 1 到 5 选工具（街道、桥、环岛、分流、擦除）。键盘：方向键移动光标，空格键铺设或放置，X 键擦除，Esc 键取消。
 
 **Descripción larga (Markdown, copiar tal cual):**
 
 ```markdown
-一款直接在浏览器里玩的划线管理游戏，无需下载，无需注册。模具会放出不同口味的果冻，每块都要沿着你画的水道到达自己口味的盘子。
+这是一款实时交通管理游戏，直接在浏览器里玩，无需下载或注册。果冻店会放出不同口味的外卖果冻，你来修街道，让每一个都送到点了那种口味的房子。
 
 **玩法**
 
-- 从模具拖到同口味、同形状的盘子（不用分辨颜色也能玩）。
-- 水道的每一段都要消耗水道果冻，它会随时间恢复：长度就是资源。水道不能交叉。
-- 每天都会出现新的模具和盘子。没有水道的模具会溢出；收到的果冻超过吃得下的盘子也会溢出。
-- 坚持到第 12 天就算完成地图，之后能撑多久就继续玩。
-- 每次送达都会奏出音阶里的一个音；快要溢出时，声音会变难听。
+- 从果冻店拖出一条街道，通到同口味（也同形状，分不清颜色也能玩）的房子。街道是单行道，要花施工果冻，施工果冻会随时间恢复。
+- 房子的耐心有限：订单放凉、果冻洒了或果冻店堆满，都会降低你的声誉。
+- 工具随天数解锁：桥可以让两条街道交叉，环岛把外卖分给各个出口（还能用拉杆固定），分流让某个口味走旁边的街道。
+- 每天会多出一户人家或一家果冻店，节奏越来越快；时不时还有高峰期，某户人家会大量下单。
+- 没有终点：每天订单都会变多，分数就是你坚持了几天。
+- 每次送达都会奏出一个音阶音。
 - 每天都有新地图。
 
 **细节**
 
 - 手机和电脑都能玩，可用手指、鼠标或键盘。
 - 支持西班牙语、英语和中文。
-- 没有广告，不用账号，没有游戏内购买。
+- 没有广告，没有账号，没有游戏内购买。
 
-**初始版本**
+**版本 0.2.0**
 
-这是粗糙的第一版：还缺少背景音乐、可以跨越水道的桥和更多口味。我们会继续改进。
+游戏重做成了真正的外卖配送，有车流、路口，靠坚持取胜。我们会继续改进：还缺背景音乐和更多种房子。
 
 借助 AI 制作（代码、图形和文字）。
 ```

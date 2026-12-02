@@ -1,4 +1,4 @@
-# Plan de lanzamiento · Canales Gelatina
+# Plan de lanzamiento · Reparto Gelatina
 
 Quién hace qué: **Yo** = Claude; **Tú** = el dueño de las cuentas; **Ambos** = yo preparo, tú apruebas.
 El camino principal es el **sitio propio** más las redes con cuenta de bot declarada: lo prepara y lo ejecuta la fábrica (`python3 fabrica.py publicar`), y nada sale sin tu aprobación de un plan exacto. itch.io y los portales son caminos opcionales y, en buena parte, manuales.
