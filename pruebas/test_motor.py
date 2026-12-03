@@ -398,6 +398,18 @@ class PruebasDeCola(Proyecto):
     def cola(self, juegos=None, entradas=None):
         return motor.cola(self.tmp, LANZADO if entradas is None else entradas, juegos if juegos is not None else [ficha()])
 
+    def test_la_cola_no_dice_que_un_juego_exceptuado_no_puede_lanzarse(self):
+        nuevo = dict(ficha(), id='compas', motor=[])
+        (self.tmp / 'publicacion').mkdir(exist_ok=True)
+
+        def por_que(origen, nombres):
+            self.escribir('publicacion/politica.json', {'ritmo': {'excepcion': {'juegos': nombres, 'origen': origen}}})
+            return next(i['por_que'] for i in self.cola([nuevo]) if i['tipo'] == 'juego')
+        self.assertIn('en crudo', por_que('Max, prueba', ['compas']))
+        self.assertNotIn('No puede lanzarse', por_que('Max, prueba', ['compas']))
+        self.assertIn('No puede lanzarse', por_que('', ['compas']))
+        self.assertIn('No puede lanzarse', por_que('Max, prueba', ['otro']))
+
     def test_sin_pruebas_vigentes_lo_primero_es_correrlas(self):
         (self.tmp / 'motor' / 'informe.json').unlink()
         c = self.cola()
