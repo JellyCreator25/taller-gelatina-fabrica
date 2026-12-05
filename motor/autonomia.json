@@ -381,11 +381,12 @@
       "titulo": "Aprobar, una sola vez, la reserva de publicaciones perennes con la huella de su lote (cuando la rutina de los lunes la tenga lista)",
       "frecuencia": "una-vez",
       "clase": "obligatoria",
-      "estado": "abierta",
+      "estado": "resuelta",
       "ancla": "huella",
       "desbloquea": [
         "f-reserva-perenne"
       ],
+      "resuelta_por": "Max aprobó la reserva el 30 de noviembre de 2026 con el lote de diciembre (huella del lote 6e5e1bc4ec287fc5, commit 33560f6); el 4 de diciembre había 24 publicaciones en reserva",
       "por_que": "Es el límite «huella»: lo que sale en público lo aprueba Max, texto por texto. Aprobada la reserva, el calendario deja de detenerse por falta de lote."
     },
     {

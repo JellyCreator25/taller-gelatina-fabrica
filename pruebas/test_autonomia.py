@@ -109,7 +109,10 @@ class Medicion(unittest.TestCase):
         self.assertLessEqual(m['toques_evitables_mes'], m['toques_mes'])
         self.assertEqual(m['pasos_totales'], len([x for x in self.cat['pasos'] if x['quien'] != 'dueno']) + len(recurrentes))
         self.assertIn('f-metricas-cloudflare', m['detenidos_por_dueno'])
-        self.assertEqual(m['detenidos_por_dueno']['f-reserva-perenne'], ['u-aprobar-reserva'], 'la reserva perenne solo corre sola cuando Max la apruebe')
+        self.assertNotIn('f-reserva-perenne', m['detenidos_por_dueno'], 'Max ya aprobó la reserva perenne')
+        sin_aprobar = copy.deepcopy(self.cat)
+        next(x for x in sin_aprobar['pasos'] if x['id'] == 'u-aprobar-reserva')['estado'] = 'abierta'
+        self.assertEqual(autonomia.medir(sin_aprobar)['detenidos_por_dueno']['f-reserva-perenne'], ['u-aprobar-reserva'], 'la reserva perenne solo corre sola cuando Max la apruebe')
 
     def test_resolver_lo_que_falta_del_dueno_pone_a_correr_el_paso(self):
         antes = autonomia.medir(self.cat)
