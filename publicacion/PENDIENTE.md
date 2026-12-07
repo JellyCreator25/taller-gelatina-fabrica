@@ -2,33 +2,47 @@
 
 Lo escribe `python3 fabrica.py ciclo`. No contiene claves; las únicas fechas son las del calendario aprobado (sección «Autonomía»). Lo que sale en el libro está en `publicacion/libro.jsonl`.
 
-## Betas (prototipos para probar con bots; no se publican)
+## arena-gelatina (v0.1.0)
 
-- `arena-gelatina` (v0.1.0): `python3 fabrica.py bots arena-gelatina`
+- Novedad: distinto
+- **Listo para aprobar** (3 acciones pendientes: bluesky, indexnow, sitio-propio).
+  Lee el plan con `python3 fabrica.py publicar arena-gelatina` y, si está bien: `python3 fabrica.py publicar arena-gelatina --ejecutar --aprobar 5360bb4e1ad88842`
+
+## canales-gelatina (v0.2.0)
+
+- Novedad: distinto — Riesgo «alto» de ser visto como clon de un juego de fuera (Mini Motorways, Mini Metro): no se envía a portales.
+- **Listo para aprobar** (3 acciones pendientes: bluesky, indexnow, sitio-propio).
+  Lee el plan con `python3 fabrica.py publicar canales-gelatina` y, si está bien: `python3 fabrica.py publicar canales-gelatina --ejecutar --aprobar d8ccb5febe649736`
+
+## colonia-gelatina (v0.1.0)
+
+- Novedad: distinto
+- **Listo para aprobar** (3 acciones pendientes: bluesky, indexnow, sitio-propio).
+  Lee el plan con `python3 fabrica.py publicar colonia-gelatina` y, si está bien: `python3 fabrica.py publicar colonia-gelatina --ejecutar --aprobar a5ae27427f154e8a`
 
 ## compas-gelatina (v1.0.0)
 
 - Novedad: distinto
 - **Listo para aprobar** (1 acciones pendientes: sitio-propio).
-  Lee el plan con `python3 fabrica.py publicar compas-gelatina` y, si está bien: `python3 fabrica.py publicar compas-gelatina --ejecutar --aprobar 0ebe42bc76dc65bc`
+  Lee el plan con `python3 fabrica.py publicar compas-gelatina` y, si está bien: `python3 fabrica.py publicar compas-gelatina --ejecutar --aprobar 60d3a3d0656bc343`
 
 ## guerreros-gelatina (v1.4.0)
 
 - Novedad: distinto
 - **Listo para aprobar** (1 acciones pendientes: sitio-propio).
-  Lee el plan con `python3 fabrica.py publicar guerreros-gelatina` y, si está bien: `python3 fabrica.py publicar guerreros-gelatina --ejecutar --aprobar 3d412abef3ca6139`
+  Lee el plan con `python3 fabrica.py publicar guerreros-gelatina` y, si está bien: `python3 fabrica.py publicar guerreros-gelatina --ejecutar --aprobar 9aaf66c6b685b116`
 
 ## rebote-gelatina (v1.0.0)
 
 - Novedad: distinto
-- **Listo para aprobar** (3 acciones pendientes: bluesky, indexnow, sitio-propio).
-  Lee el plan con `python3 fabrica.py publicar rebote-gelatina` y, si está bien: `python3 fabrica.py publicar rebote-gelatina --ejecutar --aprobar cd597a1fa73a9cc3`
+- **Listo para aprobar** (2 acciones pendientes: indexnow, sitio-propio).
+  Lee el plan con `python3 fabrica.py publicar rebote-gelatina` y, si está bien: `python3 fabrica.py publicar rebote-gelatina --ejecutar --aprobar fc68b1eb38864082`
 
 ## torre-gelatina (v1.1.0)
 
 - Novedad: distinto — Riesgo «alto» de ser visto como clon de un juego de fuera (Stack): no se envía a portales.
 - **Bloqueado:**
-  - ritmo: el último lanzamiento fue el 2026-12-01; la política pide al menos 14 días entre juegos nuevos
+  - ritmo: el último lanzamiento fue el 2026-12-02; la política pide al menos 14 días entre juegos nuevos
 
 ## Qué construir después
 
@@ -37,41 +51,45 @@ Lo escribe `python3 fabrica.py ciclo`. No contiene claves; las únicas fechas so
 **Todavía no hay datos para decidir por métricas.** Hacen falta al menos 2 juegos con 3 semanas completas y 200 vistas del juego; mientras tanto el rumbo se elige explorando: lo que más se aleja de lo que ya hay, con menos riesgo de clon y menor costo.
 
 Evidencia por juego (semanas completas, últimas 8):
+- `arena-gelatina`: 0 semana(s), 0 vistas del juego, 0 de la ficha → sin datos todavía
+- `canales-gelatina`: 0 semana(s), 0 vistas del juego, 0 de la ficha → sin datos todavía
+- `colonia-gelatina`: 0 semana(s), 0 vistas del juego, 0 de la ficha → sin datos todavía
 - `compas-gelatina`: 0 semana(s), 0 vistas del juego, 0 de la ficha → sin datos todavía
 - `guerreros-gelatina`: 0 semana(s), 0 vistas del juego, 0 de la ficha → sin datos todavía
 - `rebote-gelatina`: 0 semana(s), 0 vistas del juego, 0 de la ficha → sin datos todavía
 - `torre-gelatina`: 0 semana(s), 0 vistas del juego, 0 de la ficha → sin datos todavía
 
 Recomendación, en orden:
-1. `arena` · Arena (sandbox de materiales que caen) · puntaje 1.01 · riesgo de clon medio · costo medio
-   Beta: `arena-gelatina` (prototipo que no se publica) · 1 escena(s) probadas con bots: sin banderas
-   Por qué: género «sandbox-creativo» no se ha probado; verbo «dibujar» no se ha probado; objetivo «descubrir» no se ha probado. Ya existe la beta; falta pulirla y promoverla a juego (publicarla sigue necesitando tu aprobación con la huella).
-2. `colonia` · Colonia (incremental con decisiones) · puntaje 1.00 · riesgo de clon medio · costo medio
-   Por qué: género «idle-incremental» no se ha probado; verbo «elegir» no se ha probado; objetivo «construir-algo» no se ha probado. Crearla: `python3 fabrica.py nueva-plantilla NOMBRE --genero idle-incremental --verbo elegir --objetivo construir-algo`
-3. `canales` · Canales (trazado de caminos con gelatina) · puntaje 0.65 · riesgo de clon alto · costo alto
-   Por qué: género «gestion» no se ha probado; verbo «conectar» no se ha probado; objetivo «sobrevivir» no se ha probado. Crearla: `python3 fabrica.py nueva-plantilla NOMBRE --genero gestion --verbo conectar --objetivo sobrevivir`
+1. `muralla` · Muralla (defensa de torres de una pantalla) · puntaje 0.63 · riesgo de clon alto · costo alto
+   Por qué: género «defensa-torres» no se ha probado; verbo «colocar»: ×1.00 con 1 observación(es); objetivo «sobrevivir»: ×1.00 con 1 observación(es). Crearla: `python3 fabrica.py nueva-plantilla NOMBRE --genero defensa-torres --verbo colocar --objetivo sobrevivir`
 
 En espera (algo que solo una persona puede resolver):
 - `trazos`: Revisión del contenido en chino por una persona hablante nativa: sin ella el juego no debe salir.
 
-Excluidas: `compas`, `rebote` (detalle: `python3 fabrica.py rumbo --detalle`).
+Excluidas: `arena`, `compas`, `colonia`, `rebote`, `canales` (detalle: `python3 fabrica.py rumbo --detalle`).
 
 Recomendar no es lanzar: un juego nuevo sigue sujeto a la revisión de novedad, a la pausa entre lanzamientos y a tu aprobación con la huella.
 
 ## Motor: calidad y qué sigue
 
-Techo del motor hoy: nivel 5 de 5. Mejor juego publicado: nivel 5. Pruebas del motor: al día.
+Techo del motor hoy: nivel 6 de 6. Mejor juego publicado: nivel 5. Pruebas del motor: al día.
 
-Niveles: 1 Base · 2 Con sonido · 3 Con jugo y accesible · 4 Con música · 5 Con marca
+Niveles: 1 Base · 2 Con sonido · 3 Con jugo y accesible · 4 Con música · 5 Con marca · 6 Con retos
 
-- compas-gelatina: nivel 5 (Con marca)
+- arena-gelatina: nivel 2 (Con sonido) — falta: Módulo «accesible»: menos movimiento, alto contraste y anuncios para lector de pantalla (declarado en «motor» y llamado por el código del juego).
+- canales-gelatina: nivel 2 (Con sonido) — falta: Módulo «accesible»: menos movimiento, alto contraste y anuncios para lector de pantalla (declarado en «motor» y llamado por el código del juego).
+- colonia-gelatina: nivel 2 (Con sonido) — falta: Módulo «accesible»: menos movimiento, alto contraste y anuncios para lector de pantalla (declarado en «motor» y llamado por el código del juego).
+- compas-gelatina: nivel 5 (Con marca) — falta: Módulo «retos»: reto diario con la misma semilla para todos y un texto corto para compartir el resultado (declarado en «motor» y llamado por el código del juego).
 - guerreros-gelatina: nivel 2 (Con sonido) — falta: Módulo «accesible»: menos movimiento, alto contraste y anuncios para lector de pantalla (declarado en «motor» y llamado por el código del juego).
-- rebote-gelatina: nivel 5 (Con marca)
+- rebote-gelatina: nivel 5 (Con marca) — falta: Módulo «retos»: reto diario con la misma semilla para todos y un texto corto para compartir el resultado (declarado en «motor» y llamado por el código del juego).
 - torre-gelatina: nivel 2 (Con sonido) — falta: Módulo «accesible»: menos movimiento, alto contraste y anuncios para lector de pantalla (declarado en «motor» y llamado por el código del juego).
 
 Lo que sigue para el motor:
-1. Abrir el nivel 6: construir «retos» — El mejor juego publicado ya está en el techo (5); el siguiente no tendría cómo mejorar. Da una razón para volver mañana y un resultado que se puede publicar sin cuenta ni servidor (GGX.rng ya existe).
-2. Actualizar «guerreros-gelatina» del nivel 2 al 5 — Una versión nueva con lo que le falta (accesible, efectos, musica, marca) mejora el juego y da una novedad que anunciar.
+1. Subir «canales-gelatina» al nivel 6 (hoy 2) — Puede salir en crudo por la excepción del dueño (politica.json → ritmo.excepcion) y subirse después; cambiar su versión antes de que salga obliga a volver a pasar los bots. Primero falta: Módulo «accesible»: menos movimiento, alto contraste y anuncios para lector de pantalla (declarado en «motor» y llamado por el código del juego).
+2. Subir «colonia-gelatina» al nivel 6 (hoy 2) — Puede salir en crudo por la excepción del dueño (politica.json → ritmo.excepcion) y subirse después; cambiar su versión antes de que salga obliga a volver a pasar los bots. Primero falta: Módulo «accesible»: menos movimiento, alto contraste y anuncios para lector de pantalla (declarado en «motor» y llamado por el código del juego).
+3. Actualizar «arena-gelatina» del nivel 2 al 6 — Una versión nueva con lo que le falta (accesible, efectos, musica, marca, retos) mejora el juego y da una novedad que anunciar.
+4. Actualizar «compas-gelatina» del nivel 5 al 6 — Una versión nueva con lo que le falta (retos) mejora el juego y da una novedad que anunciar.
+5. Actualizar «guerreros-gelatina» del nivel 2 al 6 — Una versión nueva con lo que le falta (accesible, efectos, musica, marca, retos) mejora el juego y da una novedad que anunciar.
 
 ## Monetización: qué falta para cobrar
 
@@ -111,38 +129,42 @@ Hoy no se muestra ningún anuncio ni se cobra nada: todas las rutas están apaga
 
 ## Autonomía: cuánto corre la fábrica sin Max
 
-- **Contenido aprobado por salir:** hasta el 2027-01-07 (36 días). Cuando se acabe, el calendario se detiene hasta que Max apruebe un lote nuevo.
+- **Contenido aprobado por salir:** hasta el 2027-01-07 (31 días). Cuando se acabe, el calendario se detiene hasta que Max apruebe un lote nuevo.
 - La reserva perenne aprobada tiene 24 publicación(es); ya cuentan en los días de arriba.
-- Espera su aprobación el plan de «compas-gelatina» (huella 0ebe42bc76dc65bc).
-- Espera su aprobación el plan de «guerreros-gelatina» (huella 3d412abef3ca6139).
-- Espera su aprobación el plan de «rebote-gelatina» (huella cd597a1fa73a9cc3).
-- Pasos del ciclo que corren sin Max: 20 de 26 (77 %).
+- Espera su aprobación el plan de «arena-gelatina» (huella 5360bb4e1ad88842).
+- Espera su aprobación el plan de «canales-gelatina» (huella d8ccb5febe649736).
+- Espera su aprobación el plan de «colonia-gelatina» (huella a5ae27427f154e8a).
+- Espera su aprobación el plan de «compas-gelatina» (huella 60d3a3d0656bc343).
+- Espera su aprobación el plan de «guerreros-gelatina» (huella 9aaf66c6b685b116).
+- Espera su aprobación el plan de «rebote-gelatina» (huella fc68b1eb38864082).
+- Pasos del ciclo que corren sin Max: 21 de 26 (81 %).
 - Toques de Max por mes (estimado del inventario, no medido): 3.8; de ellos evitables: 2. Con todas las reglas (las autorizadas y las propuestas) bajarían a 2.05; si solo se construye lo automatizable, a 3.8.
 - «f-metricas-cloudflare» no corre solo todavía: falta «u-token-analitica».
-- «f-reserva-perenne» no corre solo todavía: falta «u-aprobar-reserva».
 - Detalle, reglas que Max podría autorizar y lo que solo él puede hacer: `python3 fabrica.py autonomia`.
 
 ## Bluesky: qué ha funcionado
 
-8 publicación(es) medida(s). Puntaje = likes + 3 × reposts + 2 × respuestas + 2 × citas.
+14 publicación(es) medida(s). Puntaje = likes + 3 × reposts + 2 × respuestas + 2 × citas.
 
 - Más movida: «guerreros-gelatina:1.4.0:bluesky:post» (sin formato, ?) → 3 (3 likes, 0 reposts, 0 respuestas, 0 citas, a 72 h)
 - Más movida: «sabado-1» (elige-uno, en) → 1 (1 likes, 0 reposts, 0 respuestas, 0 citas, a 72 h)
 - Más movida: «antes-despues» (antes-despues, es) → 0 (0 likes, 0 reposts, 0 respuestas, 0 citas, a 72 h)
 
 Por formato (promedio de puntaje, publicaciones):
-- sin formato: 3.0 (1)
 - elige-uno: 1.0 (1)
-- antes-despues: 0.0 (1)
-- comparacion: 0.0 (1)
+- sin formato: 1.0 (3)
+- antes-despues: 0.0 (2)
+- comparacion: 0.0 (2)
+- dato: 0.0 (1)
 - parodia: 0.0 (1)
 - personaje: 0.0 (2)
+- pregunta: 0.0 (1)
 - tendencia: 0.0 (1)
 
 Por idioma (promedio de puntaje, publicaciones):
-- ?: 3.0 (1)
-- en: 0.5 (2)
-- es: 0.0 (5)
+- ?: 1.0 (3)
+- en: 0.3 (3)
+- es: 0.0 (8)
 
 Una diferencia pequeña entre formatos no demuestra nada con tan pocas publicaciones: sirve para decidir qué probar más, no para descartar lo demás.
 
