@@ -1,5 +1,5 @@
 {
- "fuente": "20f027515303eeaf",
+ "fuente": "a62185b86b0d20c9",
  "modulos": {
   "accesible": {
    "fallas": 0,
@@ -11,6 +11,12 @@
    "fallas": 0,
    "fallos": [],
    "pruebas": 25,
+   "version": "1.0.0"
+  },
+  "bots": {
+   "fallas": 0,
+   "fallos": [],
+   "pruebas": 20,
    "version": "1.0.0"
   },
   "efectos": {
@@ -29,6 +35,12 @@
    "fallas": 0,
    "fallos": [],
    "pruebas": 10,
+   "version": "1.0.0"
+  },
+  "retos": {
+   "fallas": 0,
+   "fallos": [],
+   "pruebas": 15,
    "version": "1.0.0"
   }
  },

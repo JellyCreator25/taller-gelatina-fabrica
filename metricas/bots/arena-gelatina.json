@@ -1,0 +1,138 @@
+{
+  "banderas": [],
+  "descripcion": "Sandbox de materiales: ¿se puede descubrir todo?, ¿cuánto tarda cada descubrimiento?, ¿la materia se conserva y la simulación es estable?",
+  "determinista": true,
+  "escenas": {
+    "mundo": {
+      "aleatorio": {
+        "errores": [],
+        "exitos": 84,
+        "motivos": {
+          "limite": 216,
+          "todo-descubierto": 84
+        },
+        "ms_simulados_p50": 120000.0,
+        "partidas": 300,
+        "pasos_p50": 1200.0,
+        "puntaje_prom": 1.12,
+        "resumen": {
+          "colocadas": {
+            "n": 300,
+            "p50": 20234.5
+          },
+          "cuando.barro": {
+            "n": 84,
+            "p50": 610.0
+          },
+          "cuando.estanque": {
+            "n": 84,
+            "p50": 1525.0
+          },
+          "cuando.isla": {
+            "n": 84,
+            "p50": 1757.5
+          },
+          "cuando.montana": {
+            "n": 84,
+            "p50": 377.5
+          },
+          "descubrimientos": {
+            "n": 300,
+            "p50": 0.0
+          }
+        },
+        "tasa": 0.28,
+        "violaciones": []
+      },
+      "explorador": {
+        "errores": [],
+        "exitos": 1,
+        "motivos": {
+          "todo-descubierto": 1
+        },
+        "ms_simulados_p50": 12500,
+        "partidas": 1,
+        "pasos_p50": 125,
+        "puntaje_prom": 4.0,
+        "resumen": {
+          "colocadas": {
+            "n": 1,
+            "p50": 4679
+          },
+          "cuando.barro": {
+            "n": 1,
+            "p50": 350
+          },
+          "cuando.estanque": {
+            "n": 1,
+            "p50": 510
+          },
+          "cuando.isla": {
+            "n": 1,
+            "p50": 745
+          },
+          "cuando.montana": {
+            "n": 1,
+            "p50": 100
+          },
+          "descubrimientos": {
+            "n": 1,
+            "p50": 4
+          }
+        },
+        "tasa": 1.0,
+        "violaciones": []
+      },
+      "torpe": {
+        "errores": [],
+        "exitos": 300,
+        "motivos": {
+          "todo-descubierto": 300
+        },
+        "ms_simulados_p50": 15900.0,
+        "partidas": 300,
+        "pasos_p50": 159.0,
+        "puntaje_prom": 4.0,
+        "resumen": {
+          "colocadas": {
+            "n": 300,
+            "p50": 5117.0
+          },
+          "cuando.barro": {
+            "n": 300,
+            "p50": 410.0
+          },
+          "cuando.estanque": {
+            "n": 300,
+            "p50": 757.5
+          },
+          "cuando.isla": {
+            "n": 300,
+            "p50": 950.0
+          },
+          "cuando.montana": {
+            "n": 300,
+            "p50": 140.0
+          },
+          "descubrimientos": {
+            "n": 300,
+            "p50": 4.0
+          }
+        },
+        "tasa": 1.0,
+        "violaciones": []
+      }
+    }
+  },
+  "factor": 1,
+  "huella_html": "a3aea4e951862b517fc1ab3923ab7b2bea993160d1dea00a64e231eade3ad6f4",
+  "juego": "arena-gelatina",
+  "minimo": 300,
+  "politicas": {
+    "base": "aleatorio",
+    "humano": "torpe",
+    "solucionador": "explorador"
+  },
+  "semilla_base": 1000,
+  "version": "0.1.0"
+}

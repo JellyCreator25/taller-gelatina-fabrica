@@ -356,16 +356,163 @@ async function anuncios(browser) {
   await ctx.close();
 }
 
+async function bots(browser) {
+  const M = 'bots';
+  // sin ?bot=1 el módulo está inerte: no expone nada ni cambia la página
+  let { ctx, page, errores } = await abrir(browser);
+  const inerte = await page.evaluate(() => {
+    const ok = GGX.bots.registrar({ reiniciar() {}, estado: () => ({}), actuar: () => ({ valida: true }), avanzar() {}, terminado: () => ({ fin: false }) });
+    return { activo: GGX.bots.activo, ok, expuesto: typeof window.__bot, marca: document.documentElement.hasAttribute('data-bot') };
+  });
+  chequear(M, inerte.activo === false && inerte.ok === true && inerte.expuesto === 'undefined' && inerte.marca === false, 'sin ?bot=1 el módulo no expone window.__bot ni marca la página');
+  await ctx.close();
+
+  // con ?bot=1: un juego de mentira (cuenta hasta 10) para probar la maquinaria
+  ({ ctx, page, errores } = await abrir(browser, {}, '?bot=1&semilla=7'));
+  const r = await page.evaluate(() => {
+    const out = {};
+    let n = 0, t = 0, rr = null, sem = 0;
+    GGX.bots.registrar({
+      juego: 'prueba', version: '0.0.1',
+      reiniciar(semilla) { sem = semilla; rr = GGX.rng(semilla); n = 0; t = 0; return { n }; },
+      estado: () => ({ n, t, objetivo: 10 }),
+      acciones: () => [{ tipo: 'sumar', rango: [1, 3] }],
+      actuar(a) { if (a && a.tipo === 'sumar' && a.v >= 1 && a.v <= 3) { n += a.v + (rr() < 0.2 ? 1 : 0); return { valida: true }; } return { valida: false, motivo: 'acción desconocida' }; },
+      avanzar(ms) { t += ms; },
+      terminado: () => ({ fin: n >= 10 || t >= 5000, exito: n >= 10, motivo: n >= 10 ? 'meta' : t >= 5000 ? 'tiempo' : '' }),
+      puntaje: () => n,
+      simular: (a) => ({ exito: n + a.v >= 10 }),
+      invariantes: () => (n > 12 ? ['n se pasó de 12'] : []),
+      resumen: () => ({ n }),
+    });
+    out.expuesto = typeof window.__bot; out.marca = document.documentElement.getAttribute('data-bot');
+    out.info = __bot.info();
+    out.url = GGX.bots.api === window.__bot;
+    const buena = '(api, rng) => ({ tipo: "sumar", v: 3, info: { nota: 7 } })';
+    const mala = '(api, rng) => ({ tipo: "romper", v: 9 })';
+    const quieta = '(api, rng) => ({ tipo: "esperar" })';
+    const rinde = '(api, rng, ctx) => ctx.paso >= 2 ? null : { tipo: "esperar" }';
+    const explota = '(api, rng, ctx) => { throw new Error("política rota"); }';
+    const quitaDeUnaVez = (a) => { delete a.ms_reales; return JSON.stringify(a); };
+    const a1 = __bot.correr(buena, 7), a2 = __bot.correr(buena, 7), a3 = __bot.correr(buena, 8);
+    out.buena = a1; out.determinista = quitaDeUnaVez(Object.assign({}, a1)) === quitaDeUnaVez(Object.assign({}, a2));
+    out.otraSemilla = a3.semilla;
+    out.ms_reales = typeof a1.ms_reales;
+    out.mala = __bot.correr(mala, 7, { max_pasos: 5 });
+    out.quieta = __bot.correr(quieta, 7);
+    out.rinde = __bot.correr(rinde, 7);
+    out.explota = __bot.correr(explota, 7);
+    out.limite = __bot.correr(quieta, 7, { max_pasos: 3 });
+    out.dt = __bot.correr(quieta, 7, { dt: 1000, max_pasos: 100 });
+    const conPerfil = '(api, rng, ctx) => (ctx.perfil && ctx.perfil.temblor === 2 ? null : { tipo: "esperar" })';
+    out.perfil = { con: __bot.correr(conPerfil, 7, { perfil: { temblor: 2 } }), sin: __bot.correr(conPerfil, 7, { max_pasos: 3 }) };
+    __bot.reiniciar(7); out.antes = JSON.stringify(__bot.estado());
+    out.simular = __bot.simular({ v: 12 }); out.simularNo = __bot.simular({ v: 1 });
+    out.despues = JSON.stringify(__bot.estado());
+    out.registro = GGX.bots.estado();
+    let falla = null; try { GGX.bots.registrar({ estado() {} }); } catch (e) { falla = e.message; }
+    out.rechazo = falla;
+    return out;
+  });
+  chequear(M, r.expuesto === 'object' && r.marca === '1' && r.url, 'con ?bot=1 existe window.__bot y la página queda marcada con data-bot');
+  chequear(M, r.info.juego === 'prueba' && r.info.contrato === 1 && r.info.semilla_url === 7 && r.info.capacidades.simular === true, 'info() dice qué juego es, la versión del contrato y qué capacidades tiene');
+  chequear(M, r.buena.exito === true && r.buena.motivo === 'meta' && r.buena.pasos >= 3 && r.buena.pasos <= 4 && r.buena.puntaje >= 10, 'correr() juega un episodio entero dentro de la página y devuelve su resultado');
+  chequear(M, r.buena.politica_info && r.buena.politica_info.nota === 7, 'la «info» que deja una política queda en el resultado (politica_info)');
+  chequear(M, r.determinista === true && r.otraSemilla === 8, 'misma semilla y misma política dan exactamente el mismo resultado (ms_reales aparte)');
+  chequear(M, r.ms_reales === 'number', 'ms_reales es lo único que depende del reloj de la computadora');
+  chequear(M, r.mala.invalidas === 5 && r.mala.exito === false, 'las acciones inválidas se cuentan y no rompen el episodio');
+  chequear(M, r.quieta.motivo === 'tiempo' && r.quieta.exito === false && r.quieta.ms_simulados === 5000, 'el tiempo es simulado: esperar lo hace correr hasta el límite del juego');
+  chequear(M, r.rinde.motivo === 'abandono' && r.rinde.terminado === false, 'una política que devuelve null se rinde y queda anotado');
+  chequear(M, r.explota.motivo === 'error-de-politica' && r.explota.errores.length === 1, 'una política que lanza un error no tumba la página: queda anotado');
+  chequear(M, r.limite.motivo === 'limite' && r.limite.pasos === 3, 'max_pasos corta el episodio con el motivo «limite»');
+  chequear(M, r.dt.ms_simulados === 5000 && r.dt.pasos === 5, 'dt manda cuánto avanza el juego entre decisiones');
+  chequear(M, r.perfil.con.motivo === 'abandono' && r.perfil.sin.motivo === 'limite', 'el «perfil» de las opciones llega a la política en ctx.perfil (y es null si no se pasó)');
+  chequear(M, r.simular.exito === true && r.simularNo.exito === false && r.antes === r.despues, 'simular() contesta sin tocar el estado real');
+  chequear(M, r.registro.registrado === true && r.registro.expuesto === true && Array.isArray(r.registro.errores), 'GGX.bots.estado() informa del registro');
+  chequear(M, typeof r.rechazo === 'string' && /faltan/.test(r.rechazo), 'un adaptador al que le faltan funciones obligatorias se rechaza con un motivo claro');
+  chequear(M, errores.length === 0, 'sin errores de consola ni de página' + (errores.length ? ': ' + errores.join(' || ') : ''));
+  await ctx.close();
+
+  // las reglas rotas (invariantes) y los errores del juego se anotan sin tumbar a quien juega
+  ({ ctx, page, errores } = await abrir(browser, {}, '?bot=1'));
+  const v = await page.evaluate(() => {
+    let n = 0;
+    GGX.bots.registrar({ reiniciar() { n = 0; }, estado: () => ({ n }), actuar: () => { n += 5; return { valida: true }; }, avanzar() { if (n > 20) throw new Error('el juego se rompió'); },
+      terminado: () => ({ fin: false }), invariantes: () => (n > 10 ? ['n pasó de 10'] : []) });
+    const a = __bot.correr('(api) => ({ tipo: "x" })', 1, { max_pasos: 30, cada_invariantes: 1 });
+    return { a, errores: __bot.metricas().errores };
+  });
+  chequear(M, v.a.violaciones.length === 1 && v.a.violaciones[0] === 'n pasó de 10', 'invariantes(): una regla rota queda en el informe, sin repetirse');
+  chequear(M, v.a.motivo === 'error-del-juego' && v.errores.some((x) => /se rompió/.test(x)), 'un error dentro del juego termina el episodio con «error-del-juego» y queda anotado');
+  await ctx.close();
+}
+
+async function retos(browser) {
+  const M = 'retos';
+  const { ctx, page, errores } = await abrir(browser, { locale: 'es-MX', timezoneId: 'Pacific/Auckland' });
+  const r = await page.evaluate(() => {
+    const R = GGX.retos, h = R.hoy();
+    const a = R.rng('x'), b = R.rng('x'), c = R.rng('y');
+    const sa = [a(), a(), a()], sb = [b(), b(), b()], sc = [c(), c(), c()];
+    const antes = R.estado();
+    const r1 = R.registrar(50), r2 = R.registrar(30), r3 = R.registrar(80), rNaN = R.registrar('hola');
+    return { h, igual: JSON.stringify(sa) === JSON.stringify(sb), distinta: JSON.stringify(sa) !== JSON.stringify(sc), antes, r1, r2, r3, rNaN,
+      fijas: [R.semillaDe('2026-01-01'), R.semillaDe('2026-01-01'), R.semillaDe('2026-01-02')], uno: R.hoy().numero, n1: R.semillaDe('2026-01-01', 'a') !== R.semillaDe('2026-01-01', 'b'),
+      utc: new Date().toISOString().slice(0, 10), txt: R.texto({ juego: 'Demo', puntos: 80, url: 'https://x.test/' }) };
+  });
+  chequear(M, /^\d{4}-\d{2}-\d{2}$/.test(r.h.fecha) && r.h.fecha === r.utc && r.h.numero >= 1, 'el reto de hoy usa la fecha UTC (no la del reloj del jugador) y se numera desde el #1');
+  chequear(M, r.h.semilla > 0 && r.fijas[0] === r.fijas[1] && r.fijas[0] !== r.fijas[2], 'la semilla de una fecha es estable y cambia de un día al siguiente');
+  chequear(M, r.igual && r.distinta && r.n1, 'GGX.retos.rng da el mismo azar a todos hoy, y la «sal» separa un juego de otro');
+  chequear(M, r.antes.jugado === false && r.antes.mejor === null && r.antes.racha === 0, 'sin jugar no hay resultado ni racha');
+  chequear(M, r.r1.mejoro === true && r.r2.mejoro === false && r.r2.mejor === 50 && r.r3.mejoro === true && r.r3.mejor === 80, 'solo se guarda el resultado de hoy si mejora el anterior');
+  chequear(M, r.r1.racha === 1 && r.r3.jugado === true && r.rNaN.mejoro === false && r.rNaN.mejor === 80, 'jugar hoy abre una racha de 1; un puntaje que no es número se ignora');
+  chequear(M, /^Reto #\d+ · Demo · 80 puntos\nhttps:\/\/x\.test\/$/.test(r.txt), 'el texto para compartir lleva número, juego, puntos y enlace, en español');
+  // racha de varios días (ayer y anteayer ya jugados), y racha viva si hoy aún no se juega
+  const s = await page.evaluate(() => {
+    const dia = (n) => new Date(Date.now() - n * 86400000).toISOString().slice(0, 10);
+    GGX.store.set('retos', { dias: { [dia(1)]: 10, [dia(2)]: 20, [dia(4)]: 5 }, mejorRacha: 0 });
+    const viva = GGX.retos.estado();
+    const hoy = GGX.retos.registrar(7);
+    GGX.store.set('retos', { dias: { [dia(3)]: 1 }, mejorRacha: 4 });
+    const rota = GGX.retos.estado();
+    return { viva, hoy, rota, txt: GGX.retos.texto({ juego: 'Demo' }) };
+  });
+  chequear(M, s.viva.racha === 2 && s.viva.jugado === false, 'si hoy aún no se juega, la racha de ayer sigue viva');
+  chequear(M, s.hoy.racha === 3 && s.hoy.mejorRacha === 3, 'jugar hoy suma a la racha y recuerda la mejor');
+  chequear(M, s.rota.racha === 0 && s.rota.mejorRacha === 4, 'un día sin jugar rompe la racha pero no borra la mejor');
+  chequear(M, !/https?:/.test(s.txt) && !/\d{4}-\d{2}-\d{2}/.test(s.txt), 'el texto para compartir no lleva fechas (no caduca) ni enlace si no se da');
+  await page.evaluate(() => { GGX.lang = 'en'; });
+  chequear(M, /^Challenge #\d+ · Demo$/.test(await page.evaluate(() => GGX.retos.texto({ juego: 'Demo' }))), 'el texto sale en el idioma del jugador (en)');
+  await page.evaluate(() => { GGX.lang = 'zh'; });
+  chequear(M, /^第\d+号挑战 · Demo$/.test(await page.evaluate(() => GGX.retos.texto({ juego: 'Demo' }))), 'el texto sale en el idioma del jugador (zh)');
+  const comp = await page.evaluate(async () => {
+    Object.defineProperty(navigator, 'share', { value: async () => {}, configurable: true });
+    const a = await GGX.retos.compartir({ juego: 'Demo' });
+    Object.defineProperty(navigator, 'share', { value: async () => { const e = new Error('x'); e.name = 'AbortError'; throw e; }, configurable: true });
+    const b = await GGX.retos.compartir({ juego: 'Demo' });
+    Object.defineProperty(navigator, 'share', { value: undefined, configurable: true });
+    let copiado = null;
+    Object.defineProperty(navigator, 'clipboard', { value: { writeText: async (t) => { copiado = t; } }, configurable: true });
+    const c = await GGX.retos.compartir({ juego: 'Demo' });
+    Object.defineProperty(navigator, 'clipboard', { value: undefined, configurable: true });
+    const d = await GGX.retos.compartir({ juego: 'Demo' });
+    return { a, b, c, d, copiado };
+  });
+  chequear(M, comp.a === 'compartido' && comp.b === 'no' && comp.c === 'copiado' && /Demo/.test(comp.copiado || '') && comp.d === 'no', 'compartir usa el menú del sistema, si el jugador lo cierra no copia, si no hay menú copia, y si nada sirve avisa «no»');
+  chequear(M, errores.length === 0, 'sin errores de consola ni de página' + (errores.length ? ': ' + errores.join(' || ') : ''));
+  await ctx.close();
+}
+
 (async () => {
   const browser = await chromium.launch();
-  const pasos = { nucleo, accesible, efectos, musica, marca, anuncios };
+  const pasos = { nucleo, accesible, efectos, musica, marca, anuncios, bots, retos };
   for (const [nombre, f] of Object.entries(pasos)) {
-    const hay = nombre === 'nucleo' || (await (async () => { const { ctx, page } = await abrir(browser); const v = await page.evaluate((n) => (n === 'accesible' ? !!GGX.a11y : n === 'efectos' ? !!GGX.fx : n === 'musica' ? !!GGX.music : n === 'marca' ? !!GGX.marca : !!GGX.ads), nombre); await ctx.close(); return v; })());
+    const hay = nombre === 'nucleo' || (await (async () => { const { ctx, page } = await abrir(browser); const v = await page.evaluate((n) => (n === 'accesible' ? !!GGX.a11y : n === 'efectos' ? !!GGX.fx : n === 'musica' ? !!GGX.music : n === 'marca' ? !!GGX.marca : n === 'bots' ? !!GGX.bots : n === 'retos' ? !!GGX.retos : !!GGX.ads), nombre); await ctx.close(); return v; })());
     if (!hay) { chequear(nombre, false, 'el módulo «' + nombre + '» no está en la página de prueba'); continue; }
     try { await f(browser); } catch (e) { chequear(nombre, false, 'la prueba se detuvo: ' + e.message); }
   }
   await browser.close();
   const fallas = Object.values(resultado).reduce((n, g) => n + g.fallas, 0);
-  console.log(JSON.stringify({ nucleo: resultado.nucleo, modulos: { accesible: resultado.accesible, efectos: resultado.efectos, musica: resultado.musica, marca: resultado.marca, anuncios: resultado.anuncios }, fallas }));
+  console.log(JSON.stringify({ nucleo: resultado.nucleo, modulos: { accesible: resultado.accesible, efectos: resultado.efectos, musica: resultado.musica, marca: resultado.marca, anuncios: resultado.anuncios, bots: resultado.bots, retos: resultado.retos }, fallas }));
   process.exit(fallas ? 1 : 0);
 })().catch((e) => { console.error('FALLO GENERAL', e); process.exit(1); });

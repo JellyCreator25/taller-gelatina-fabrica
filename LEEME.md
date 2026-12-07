@@ -13,6 +13,7 @@ Esta carpeta también es la memoria del proyecto. Quien la abra (tú o una sesi�
 | `guerreros-gelatina` v1.4.0 | `gelatina` — simulador de batallas sandbox con 8 «Leyendas» (mitología y folclor), modo Reto con oro que crece por nivel; paquete `audio` | es, en, zh | Probado. Sin publicar. |
 | `torre-gelatina` v1.1.0 | `torre` — apilar bloques con timing, un solo toque | es, en, zh | Probado. Sin publicar. Riesgo «alto» de parecerse a un juego de fuera: solo para el sitio propio. |
 | `compas-gelatina` v1.0.0 | `compas` — ritmo de tres carriles con música que el motor compone solo (alegre, tensión, calma); nivel 5 de la escalera | es, en, zh | Probado. Todavía fuera del sitio y del plan de publicación: su lanzamiento es una decisión aparte (no antes del 4 de diciembre de 2026, con plan nuevo y tu aprobación). Riesgo «medio». |
+| `rebote-gelatina` v1.0.0 | `rebote` — puzzle de física: lanzar una gelatina que rebota (gelatina firme, trampolín, miel) hasta la meta; 12 niveles comprobados con bots; nivel 5 de la escalera | es, en, zh | Probado. Construido sin lanzar (regla de Max del 18 de noviembre): va después de Compás, con plan nuevo y tu aprobación. Riesgo «medio». |
 
 Cada juego sale en `salida/<id>/`:
 
@@ -35,6 +36,8 @@ python3 fabrica.py novedad [id|todos]     # ¿es un juego distinto o una variant
 python3 fabrica.py ideas                  # el cuaderno de ideas frente a los juegos que ya existen
 python3 fabrica.py nueva-plantilla NOMBRE --genero G --verbo V --objetivo O   # andamio de un género nuevo
 python3 fabrica.py nuevo ID PLANTILLA     # ficha nueva sobre una plantilla existente (lo que falte dice PENDIENTE)
+python3 fabrica.py nuevo ID PLANTILLA --beta   # ficha de prueba: se construye y se prueba con bots, pero nunca se publica
+python3 fabrica.py bots [ID|todos]        # pruebas con bots: ¿se puede ganar?, ¿qué tan difícil es?, ¿falla?, ¿es determinista? (informe en metricas/bots/)
 python3 fabrica.py sitio                  # genera dist/sitio (es/en/zh) con los juegos de publicacion/sitio.json
 python3 fabrica.py sitio --zip            # además deja dist/sitio.zip para arrastrarlo a Cloudflare Pages (se niega con datos de ejemplo)
 python3 fabrica.py perfiles             # avatar, banner y textos (es/en/zh) de las cuentas de bot en difusion/perfiles/ (--texto: sin navegador)
@@ -45,6 +48,9 @@ python3 fabrica.py rumbo [--detalle]      # qué construir después según las m
 python3 fabrica.py publicar ID            # muestra el plan, la huella y las compuertas; NO publica nada
 python3 fabrica.py publicar ID --ejecutar --aprobar HUELLA   # publica exactamente lo que esa huella cubre
 python3 fabrica.py resolver ACCION salio|no-salio            # anota qué pasó con un envío que quedó en duda
+python3 fabrica.py resolver --auto [ACCION]                  # lo intenta aclarar solo leyendo la cuenta pública (sin claves); corre cada día (comprobar.yml)
+python3 fabrica.py resolver --verificar                      # solo lectura: comprueba que esa lectura funciona
+python3 fabrica.py administrador flujos [--reactivar]        # lista los flujos programados y, si se pide, vuelve a encender los que GitHub apagó por inactividad
 python3 fabrica.py configurar bluesky-bot|bluesky-perfil|mastodon-bot [--ejecutar]   # marca la cuenta como bot; bluesky-perfil pone bio, nombre, avatar y banner
 python3 fabrica.py ciclo [--probar]       # el latido semanal: reconstruye, revisa y escribe publicacion/PENDIENTE.md (incluye la recomendación de rumbo)
 python3 -I -m unittest discover -s pruebas   # 162 pruebas de la fábrica (texto, plan, aprobación, compuertas, ritmo, libro, sitio, páginas de difusión, métricas, importador de Cloudflare, rumbo)
@@ -103,6 +109,54 @@ Cada juego nuevo debe sentirse con más presupuesto que el anterior, y el motor 
 
 Un juego nuevo (`nuevo ID PLANTILLA`) parte con todos los módulos declarados; declararlos no basta para subir de nivel.
 
+## Pruebas con bots (y betas)
+
+El motor tiene un órgano para que algo que no es una persona juegue un juego del Taller, de forma reproducible y mucho más rápido que el tiempo real: el módulo `bots` (`motor/modulos/bots.js`, inerte salvo que la dirección lleve `?bot=1`). El contrato completo, para quien quiera conectar una plataforma externa que simule jugadores, está en `motor/BOTS.md`.
+
+- **Qué dicen los bots y qué no**: dicen si un juego se puede ganar, qué tan difícil es, cuánto tarda cada paso y si falla o es determinista. **No dicen** si a la gente le gustará ni cuántos vendrán: eso lo dicen las visitas y los jugadores. Por eso el resultado se muestra junto a cada idea en el ranking de `rumbo` pero **no cambia su puntaje**, hasta que haya datos reales para calibrarlo.
+- **Betas**: un juego con `"estado": "beta"` en su ficha (`nuevo ID PLANTILLA --beta`) se construye, se prueba con `probar` y con `bots`, y **nunca se publica**: la compuerta de publicación lo frena, el sitio se niega a listarlo, el kit y la revisión de lanzamiento lo saltan y no cuenta para la novedad ni para la cola del motor. Su idea se queda en el ranking con una línea que dice cuál es su beta y cómo le fue con los bots.
+- **Cada plantilla trae sus políticas** (`plantillas/NOMBRE/bots.js`): una débil (si gana casi siempre, es trivial), una solucionadora (demuestra que se puede ganar) y una humana con imprecisión (su tasa es la dificultad que sentiría alguien). `python3 fabrica.py bots ID` las juega en un Chromium real, escribe `metricas/bots/ID.json` y sale con error si algo está roto (no determinista, errores de página, reglas violadas, imposible de ganar).
+- **Hoy** hay una beta: `arena-gelatina` (sandbox de materiales). Su carpeta `salida/ID/medios/` y su `informe-pruebas.txt` no se guardan en el repositorio (`.gitignore`); al promover una beta a juego hay que quitar esas líneas. `rebote-gelatina` se promovió a juego el 30 de noviembre de 2026 (sin lanzar).
+- **Plataforma externa**: necesita una dirección a la que pueda llegar. Publicar una beta es publicar, así que lo decide Max con su aprobación y su huella; mientras tanto la fábrica corre las mismas pruebas en su propio navegador.
+
+## Laboratorio de betas
+
+Otro órgano del motor, hermano del de bots: prueba una beta (de un juego, una página, un texto o un cambio de interfaz) **aislada, extensa y comparable**. Se declara en un archivo de `laboratorio/experimentos/` con una pregunta obligatoria, una o más variantes (la primera es el control; A/B) y una lista de pruebas; se cruza con **perfiles de persona** (`laboratorio/perfiles.json`: la mamá ocupada, el cartero en ruta, quien solo usa teclado, el celular modesto, otros idiomas…) y cada combinación corre en un Chromium nuevo, sin almacenamiento, con la red cortada, con el azar y el reloj fijos, así que **la misma semilla da el mismo resultado**. El contrato completo (formato, pasos, aislamiento, banderas) está en `motor/LABORATORIO.md`.
+
+```
+python3 fabrica.py laboratorio listar | perfiles | validar [ID|todos]
+python3 fabrica.py laboratorio correr ID [--partidas F] [--perfil a,b] [--prueba a,b] [--sin-fallar] [--sin-guardar]
+python3 fabrica.py laboratorio comparar ID [--con RUTA]
+```
+
+- **Qué da**: por variante y perfil, cuántas sesiones completan, dónde se rinden y por qué, el embudo, el tiempo hasta la primera acción, la carga modelada con esa red, errores de página, problemas de accesibilidad y de uso (objetivos chicos, contraste, texto chico, sin alternativa de teclado…) y si el resultado es determinista. Compara variantes (A/B, con intervalos que dicen cuándo una diferencia es clara) y una versión contra la anterior.
+- **Qué no da**: si a la gente le va a gustar ni cuántos van a venir. Los perfiles son arquetipos de condiciones y de conducta, no personas ni una muestra; muestran fricción, no demanda. Por eso sus banderas se ven en el informe pero **no cambian el puntaje del ranking**.
+- **Informe**: `metricas/laboratorio/ID.json` es determinista y se guarda en el repositorio; `ID.medido.json` (tiempos reales de esta computadora) es local y nunca decide una falla.
+- **Hoy**: `rebote-primer-minuto` y `arena-primer-minuto`, con una variante cada uno. Una beta puede usar el laboratorio sin publicarse: el laboratorio solo abre archivos locales y no envía nada a ninguna plataforma.
+
+## El mundo sim
+
+Una caja de arena donde **viven bots con personalidad**: cada día sim juegan de verdad los juegos con adaptador de bots, se encariñan o se aburren, abandonan y vuelven, **se reproducen** (cruce y mutación de personalidad) y así el mundo inventa arquetipos que nadie escribió (los rasgos son continuos: los arquetipos no tienen tope). Un archivo de élites por zonas de personalidad evita que se queden todos del mismo tipo. De todo sale una retroalimentación por juego (retención, abandono, reto, mecánicas que nadie usa, fricción, quién lo ama y quién lo odia) con las reglas y los números que la dispararon. El contrato completo, el modelo de disfrute y sus sesgos están en `motor/MUNDO.md`.
+
+```
+python3 fabrica.py mundo crear [--semilla N] [--poblacion N]
+python3 fabrica.py mundo vivir [N] [--paralelo P] [--juegos a,b]
+python3 fabrica.py mundo informe | arquetipos | linaje ID|NOMBRE | reiniciar --si
+```
+
+- **Qué da**: `metricas/mundo/INFORME.md` y `.json`, y `mundo/estado.json` (determinista: misma semilla, mismo mundo).
+- **Qué no da**: si a una persona le va a gustar. El disfrute es un modelo declarado (no ve ilustraciones, humor ni animaciones) y **no cambia el puntaje de `rumbo`**: señala dónde mirar. No publica nada ni toca ningún juego.
+
+## Autonomía y el administrador del motor
+
+Objetivo secundario del motor (después de la calidad): que la fábrica necesite cada vez menos de Max sin cruzar sus límites.
+
+- **Inventario** (`motor/autonomia.json`): cada paso del ciclo de vida, quién lo hace (fábrica, agente o dueño) y, si es del dueño, por qué y de qué clase es: *obligatoria* (la política o la ley lo reservan a Max: cuentas, claves, términos, pagos, aprobar lo que se publica), *reducible* (sigue siendo suya, pero una regla que él autorice permite pedírsela menos veces) o *automatizable* (no necesita su decisión: falta construirlo). Trae también las autorizaciones que Max ya dio, los límites que no cambian y las **propuestas** de reglas, que no valen nada hasta que él las autorice (una prueba lo vigila: una propuesta no puede pasar por autorización).
+- **Medición** (`python3 fabrica.py autonomia`, y sección «Autonomía» de `PENDIENTE.md`): tres números, sin mezclarlos en un puntaje inventado. Pasos del ciclo que corren sin Max; toques de Max por mes (estimado del inventario, no medido); y los **días que la fábrica corre sola** con el contenido ya aprobado (este sí se mide, con el calendario). `ciclo` anota una fila por semana en `metricas/autonomia.csv` y avisa si los toques de Max suben o los pasos autónomos bajan.
+- **Reglas autorizadas por Max** (`autorizaciones_vigentes`, con su origen; una propuesta solo pasa a «autorizada» si hay su autorización registrada, y una prueba lo vigila). Hoy: la **reserva perenne** y construir el siguiente juego sin preguntar. Reserva perenne: en `contenido/calendario.json`, una publicación con `"perenne": true` (y `"orden"` opcional) no lleva `no_antes_de`, no menciona años ni fechas y se aprueba una sola vez con la huella del lote como cualquier otra; su huella no depende del día. Estados: `en reserva` (aprobada, esperando turno) y `lista` (le toca hoy). Le toca solo si ninguna publicación con fecha está lista, ninguna está en duda y no salió ya hoy otra del calendario; solo una a la vez, la de menor `orden`. `autonomia.dias_aprobados` las cuenta llenando los días sin nada.
+- **Cola del motor**: lo *automatizable* y construible entra a la cola (`motor.cola_con_autonomia`), después de lo de calidad. Lo *reducible* nunca entra: depende de que Max autorice una regla.
+- **Administrador del motor** (`motor/ADMINISTRADOR.md`): una tarea programada de Claude que corre cada día, sin nadie delante, con una carta de funciones y límites. No es un proceso encendido: lo que le da continuidad es lo escrito en el repositorio, sobre todo la **bitácora** (`motor/bitacora.jsonl`, solo se agrega). `python3 fabrica.py administrador` hace el chequeo (calendario por agotarse, envíos en duda, publicaciones fallidas, pruebas del motor vencidas, ciclo semanal parado, siguiente paso de autonomía) con tres niveles: *avisar* a Max, *resolver* sin él, *info*. `administrador anotar` escribe la bitácora y `administrador guardia` falla si algún commit firmado como `administrador-del-motor` tocó una ruta protegida (aprobaciones, política, libro, sitio, flujos que publican, núcleo del motor, la carta o un juego ya publicado); corre en cada cambio (`ci.yml`) y es red de seguridad, no un candado contra quien pueda escribir en el repositorio.
+
 ## La marca
 
 La gelatina es la insignia del Taller, no solo el tema de un juego: `marca/guia.md` explica la idea, los elementos (emblema en cuatro versiones, sello, «blup», distintivo, firma y voz) y las reglas de uso. El emblema se dibuja una sola vez en `herramientas/marca.py` (`python3 herramientas/marca.py` regenera `marca/*.svg`); el módulo `marca` del motor y el ícono del sitio llevan el mismo dibujo, y una prueba lo verifica.
@@ -114,7 +168,7 @@ Todo empieza apagado. `monetizacion/politica.json` tiene tres rutas (`portales`,
 - **Módulo `anuncios`** (`motor/modulos/anuncios.js`, se declara en `motor` como cualquier otro): completa el `GGX.ads` del núcleo (que no se toca) con `intermedio(momento, al_terminar)`, `recompensa(motivo, {ok, no})`, `recompensaDisponible()`, `jugando(bool)`, `alPausar/alReanudar` y `estado()`. Sin proveedor no carga nada y `al_terminar` corre siempre; los anuncios solo van en cortes naturales y después de una interacción; el juego se pausa y se silencia solo mientras suena el anuncio; con un portal no hay temporizadores propios (los prohíben). Proveedores: `adsense`, `crazygames`, `poki` (borrador). Sus 22 pruebas con navegador y simulaciones corren con `python3 fabrica.py motor probar`.
 - **Qué se le inyecta a un juego**: nada mientras ninguna ruta esté encendida (el juego sale byte por byte como antes); con `adsense-sitio` encendida y `adsense_publisher` puesto, AdSense en modo de prueba; para un portal, una versión aparte.
 - **Ganchos**: el juego llama al módulo en sus cortes naturales (hoy solo Compás, en `otra()`); los juegos ya publicados no se tocan sin versión nueva y aprobación.
-- `python3 fabrica.py monetizar [estado|escenarios [N…]|variantes ID [portal]]`: qué falta por ruta (y de quién), cuentas con la fórmula sesiones × anuncios por sesión × relleno × eCPM / 1000, y la versión de un juego para un portal en `dist/portales/` (hoy solo CrazyGames, cuyo SDK está confirmado; revisa que no traiga anuncios ajenos ni llamadas de salida).
+- `python3 fabrica.py monetizar [estado|escenarios [N…]|variantes ID [portal]|envio ID]`: qué falta por ruta (y de quién), cuentas con la fórmula sesiones × anuncios por sesión × relleno × eCPM / 1000, la versión de un juego para un portal en `dist/portales/` (hoy solo CrazyGames, cuyo SDK está confirmado; revisa que no traiga anuncios ajenos ni llamadas de salida) y, con `envio`, el paquete para enviarlo a CrazyGames: las tres portadas (1920×1080, 800×1200, 800×800) y los dos videos de vista previa en `salida/ID/medios/crazygames/` y la ficha `salida/ID/kit/ficha-crazygames.md` (necesita Chromium y ffmpeg; solo hay plantilla de envío para Compás).
 - El estado entra a `publicacion/PENDIENTE.md` cada semana.
 
 ## Idiomas
@@ -123,7 +177,7 @@ Cada juego declara `idiomas` (hoy es, en y zh) y trae sus textos por idioma en `
 
 ## Sitio propio
 
-`python3 fabrica.py sitio` escribe `dist/sitio` a partir de `publicacion/sitio.json` (nombre, `url_base`, `proyecto`, `contacto`, juegos que aparecen y textos en `sitio-textos.json`). Es estático y determinista (sin fechas y sin código de analítica propio: si se activa la medición de Cloudflare, la inserta Cloudflare; ver «Métricas y rumbo»; mismo resultado en cada corrida): portada y página de cada juego por idioma, el juego en `/jugar/`, `404.html`, `sitemap.xml`, `robots.txt`, `_headers`, datos estructurados (`VideoGame`), clave de IndexNow, y `ads.txt` solo si pones `adsense_publisher`. Incluye una página de privacidad que es una plantilla: debe revisarla el dueño.
+`python3 fabrica.py sitio` escribe `dist/sitio` a partir de `publicacion/sitio.json` (nombre, `url_base`, `proyecto`, `contacto`, juegos que aparecen y textos en `sitio-textos.json`). Es estático y determinista (sin fechas y sin código de analítica propio: si se activa la medición de Cloudflare, la inserta Cloudflare; ver «Métricas y rumbo»; mismo resultado en cada corrida): portada y página de cada juego por idioma, el juego en `/jugar/<id>/` dentro de una barra delgada del sitio (logo con el nombre y un botón ✕ Cerrar, para volver al inicio desde cualquier juego; el juego en sí queda intacto en `/jugar/<id>/juego/`), cabecera con logo y menú corto en todas las páginas, los íconos (`favicon-16.png`, `favicon-32.png`, `favicon.ico`, `favicon.svg`, `apple-touch-icon.png`, `manifest.webmanifest`; salen de `marca/iconos/`), `404.html`, `sitemap.xml`, `robots.txt`, `_headers`, datos estructurados (`VideoGame`), clave de IndexNow, y `ads.txt` solo si pones `adsense_publisher`. Incluye una página de privacidad que es una plantilla: debe revisarla el dueño.
 
 También genera dos páginas por idioma para la difusión: **Novedades** (`/es/novedades/`, `/en/novedades/`, `/zh/novedades/`), con las notas de cada versión de cada juego, y **Prensa** (`/es/prensa/`…), con los datos rápidos (plataforma, precio, idiomas, versión, cómo se hizo —con la declaración de que se usó IA—), portada y capturas en grande y el contacto, para quien quiera reseñar o mostrar los juegos. Ambas salen en el pie y en la portada, con `hreflang` y en el `sitemap.xml`. Las notas de versión se escriben en `juego.json → novedades`: una lista de `{"version", "es", "en", "zh"}`; si falta un idioma o la versión, el sitio se niega a generarse. Los parches se anuncian aquí y no en redes (ver «Parches» abajo).
 
@@ -136,6 +190,8 @@ python3 fabrica.py calendario                              # estado de cada publ
 python3 fabrica.py calendario --aprobar HUELLA_DEL_LOTE    # el dueño aprueba el lote: anota la huella de cada publicación en contenido/aprobaciones.json
 python3 fabrica.py calendario --ejecutar                   # publica lo que cumple las tres condiciones (lo corre a diario .github/workflows/calendario.yml)
 node herramientas/tarjetas.js <id-del-juego> [idioma]      # regenera las tarjetas de Leyenda (contenido/imagenes/), con el código del propio juego
+node herramientas/ilustraciones.js [id ...]                # ilustraciones de caricatura de las publicaciones (motor/ILUSTRACIONES.md)
+node herramientas/iconos.js                                # PNG y .ico del sitio a partir de la mascota (marca/icono.svg y marca/icono-grande.svg; antes `python3 herramientas/marca.py`); el sitio se niega a generarse con íconos viejos
 ```
 
 Sale solo lo que está aprobado **con su huella actual** (texto ya resuelto, imagen, texto alternativo y fecha), ya llegó su fecha y no pasaron más de 3 días. Si algo cambia después de aprobar, esa publicación vuelve a pedir aprobación. Pasa por las barreras de siempre: compuertas, ritmo del canal, libro de registro, «incierto» sin reintentos. Una publicación por canal y corrida. La tarea diaria nunca aprueba nada.
@@ -162,7 +218,7 @@ El código vive en `publicacion/` (`nucleo.py`, `texto.py`, `red.py` y un adapta
 2. **Huella.** El plan se resume en un SHA-256 (texto, medios, política, sitio y acciones). Cualquier cambio cambia la huella.
 3. **Aprobación.** `--ejecutar --aprobar HUELLA` (mínimo 12 caracteres) solo corre si la huella coincide con el plan recalculado.
 4. **Compuertas.** Se niega si: hay datos de ejemplo en `sitio.json`, campos PENDIENTE, errores en el kit, una dirección no https, redes sin sitio publicado, un lanzamiento antes de la pausa (`min_dias_entre_lanzamientos`), o un juego que la revisión de novedad no considera apto para ese tipo de canal.
-5. **Ejecución.** Las claves salen solo del entorno y se tachan de los mensajes. Cada resultado va a `publicacion/libro.jsonl`; lo ya hecho se salta; el ritmo por canal (`max_por_dia`, `min_horas_entre`) se respeta. Un resultado dudoso queda «incierto», no se reintenta solo y se resuelve con `resolver`. Un fallo de una red no frena a las demás; un fallo del sitio sí detiene todo.
+5. **Ejecución.** Las claves salen solo del entorno y se tachan de los mensajes. Cada resultado va a `publicacion/libro.jsonl`; lo ya hecho se salta; el ritmo por canal (`max_por_dia`, `min_horas_entre`) se respeta. Un resultado dudoso queda «incierto» (con el hash del texto y, en Bluesky, la cuenta), no se reintenta solo y se resuelve con `resolver`: `resolver --auto` (flujo `comprobar.yml`, cada día antes del calendario) lee el registro público de la cuenta y concluye con cautela: «salió» solo si el texto exacto aparece en la ventana de tiempo; «no salió» solo si se cumplen condiciones estrictas (hay un envío anterior que sí salió y se ve, y es la primera vez); en cualquier otro caso la duda sigue. Un fallo de una red no frena a las demás; un fallo del sitio sí detiene todo.
 6. **Parches.** Subir la versión de un juego ya publicado actualiza el sitio sin volver a publicar en redes, salvo que `avisar_parches` sea verdadero.
 
 Un contrato simple para añadir canales: cada adaptador declara `canal`, `categoria` (`sitio`, `redes` o `portales`) y `secretos`, devuelve sus acciones con `acciones(ctx)` y las ejecuta con `ejecutar(accion, ent, ctx)`. Hoy: Cloudflare Pages, IndexNow, Bluesky, Mastodon, Telegram, Discord, YouTube e itch.io (butler). Las cuentas de bot van declaradas como bot (Bluesky: etiqueta propia; Mastodon: marca de bot) y la fábrica no responde, no sigue y no menciona a nadie.
@@ -209,12 +265,13 @@ El paso a paso por juego está en `salida/<id>/kit/plan-lanzamiento.md`; los com
 - Promoción honesta: solo se dice lo que el juego hace. Nada de cuentas falsas, reseñas inventadas, votos comprados ni respuestas fingidas.
 - El uso de IA siempre se declara (en la ficha de itch.io y en cada publicación).
 - Cada comunidad tiene sus reglas de autopromoción: se leen antes y, si no permiten promocionar, no se publica ahí.
-- No se lanza el siguiente juego hasta tener 2 a 4 semanas de datos del anterior. Más juegos no traen más jugadores por sí solos; lo que decide es que alguien los encuentre.
+- No se lanza el siguiente juego hasta tener 2 a 4 semanas de datos del anterior. Más juegos no traen más jugadores por sí solos; lo que decide es que alguien los encuentre. *Excepción única que autorizó Max (1 dic 2026): los juegos nombrados en `publicacion/politica.json` → `ritmo.excepcion` salen sin esa espera y se suben al nivel de los demás sobre la marcha; para cualquier otro, la regla sigue igual.*
 - Una sola página por juego (en el sitio y en itch.io): las versiones nuevas van a la misma página. Nada de reskins ni de páginas en serie.
 - Nada se publica sin la aprobación de un plan exacto (la huella), y no hay cuentas extra: una cuenta de bot declarada por canal.
 - No se anuncia el juego en los comentarios ni en las comunidades de otros proyectos de itch.io (sus pautas lo prohíben).
 - No se compran visitas, seguidores, reseñas ni votos, y no se usan cuentas falsas ni extra.
 - Antes de publicar en un canal se vuelve a leer su fuente (`difusion/canales.json`), y las respuestas públicas a comentarios pasan por el «sí» del dueño.
+- **Cada juego se gana con una dinámica** (regla de Max, 1 dic 2026): un bucle de mecánicas que interactúan, con decisiones y consecuencias a lo largo de la partida, y no con una sola acción (unir puntos, apretar un botón y mirar un contador). Cada `DISENO.md` responde «cómo se gana, y qué dinámica lo produce»; el bot solucionador debe tener que *tomar decisiones sucesivas* para ganar (si gana casi sin actuar, el juego no tiene dinámica) y los bots miden cuánto del tiempo el jugador está decidiendo y cuánto esperando. Un juego que se mira sin que nada se pueda hacer, o donde casi todo el tiempo se espera, no sale.
 
 ## Lo que no está verificado
 

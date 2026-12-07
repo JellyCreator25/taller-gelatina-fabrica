@@ -1,0 +1,742 @@
+{
+ "agentes_total": 84,
+ "arquetipos": [
+  {
+   "agentes": 3,
+   "arquetipo": "Paciente Explorador",
+   "vivos": 2
+  },
+  {
+   "agentes": 3,
+   "arquetipo": "Veloz Impaciente",
+   "vivos": 2
+  },
+  {
+   "agentes": 3,
+   "arquetipo": "Pausado Pulso firme",
+   "vivos": 2
+  },
+  {
+   "agentes": 3,
+   "arquetipo": "Paciente Pausado",
+   "vivos": 1
+  },
+  {
+   "agentes": 2,
+   "arquetipo": "Explorador Paciente",
+   "vivos": 1
+  },
+  {
+   "agentes": 2,
+   "arquetipo": "Pausado Atento",
+   "vivos": 1
+  },
+  {
+   "agentes": 2,
+   "arquetipo": "Paciente Retador",
+   "vivos": 1
+  },
+  {
+   "agentes": 2,
+   "arquetipo": "Impaciente Veloz",
+   "vivos": 1
+  },
+  {
+   "agentes": 2,
+   "arquetipo": "Pausado Voluble",
+   "vivos": 1
+  },
+  {
+   "agentes": 1,
+   "arquetipo": "Impaciente Temblón",
+   "vivos": 1
+  },
+  {
+   "agentes": 1,
+   "arquetipo": "Explorador Veloz",
+   "vivos": 1
+  },
+  {
+   "agentes": 1,
+   "arquetipo": "Incansable Retador",
+   "vivos": 1
+  }
+ ],
+ "celdas_ocupadas": 57,
+ "celdas_posibles": 192,
+ "ciegos": [
+  "compas-gelatina",
+  "guerreros-gelatina",
+  "torre-gelatina"
+ ],
+ "dia": 40,
+ "diario": [
+  {
+   "abandonos": 7,
+   "dia": 11,
+   "errores_de_pagina": {},
+   "nacidos": 0,
+   "rabias": 0,
+   "retirados": 0,
+   "sesiones": 38,
+   "sin_juego": 0,
+   "vivos": 24
+  },
+  {
+   "abandonos": 4,
+   "dia": 12,
+   "errores_de_pagina": {},
+   "nacidos": 0,
+   "rabias": 0,
+   "retirados": 0,
+   "sesiones": 45,
+   "sin_juego": 1,
+   "vivos": 24
+  },
+  {
+   "abandonos": 6,
+   "dia": 13,
+   "errores_de_pagina": {},
+   "nacidos": 0,
+   "rabias": 0,
+   "retirados": 0,
+   "sesiones": 42,
+   "sin_juego": 1,
+   "vivos": 24
+  },
+  {
+   "abandonos": 9,
+   "dia": 14,
+   "errores_de_pagina": {},
+   "nacidos": 0,
+   "rabias": 0,
+   "retirados": 0,
+   "sesiones": 48,
+   "sin_juego": 0,
+   "vivos": 24
+  },
+  {
+   "abandonos": 6,
+   "dia": 15,
+   "errores_de_pagina": {},
+   "nacidos": 9,
+   "rabias": 0,
+   "retirados": 0,
+   "sesiones": 44,
+   "sin_juego": 1,
+   "vivos": 24
+  },
+  {
+   "abandonos": 7,
+   "dia": 16,
+   "errores_de_pagina": {},
+   "nacidos": 0,
+   "rabias": 0,
+   "retirados": 0,
+   "sesiones": 39,
+   "sin_juego": 0,
+   "vivos": 24
+  },
+  {
+   "abandonos": 10,
+   "dia": 17,
+   "errores_de_pagina": {},
+   "nacidos": 0,
+   "rabias": 0,
+   "retirados": 0,
+   "sesiones": 40,
+   "sin_juego": 0,
+   "vivos": 24
+  },
+  {
+   "abandonos": 9,
+   "dia": 18,
+   "errores_de_pagina": {},
+   "nacidos": 0,
+   "rabias": 0,
+   "retirados": 0,
+   "sesiones": 47,
+   "sin_juego": 0,
+   "vivos": 24
+  },
+  {
+   "abandonos": 11,
+   "dia": 19,
+   "errores_de_pagina": {},
+   "nacidos": 0,
+   "rabias": 1,
+   "retirados": 0,
+   "sesiones": 45,
+   "sin_juego": 0,
+   "vivos": 24
+  },
+  {
+   "abandonos": 6,
+   "dia": 20,
+   "errores_de_pagina": {},
+   "nacidos": 9,
+   "rabias": 1,
+   "retirados": 0,
+   "sesiones": 45,
+   "sin_juego": 0,
+   "vivos": 24
+  },
+  {
+   "abandonos": 8,
+   "dia": 21,
+   "errores_de_pagina": {},
+   "nacidos": 0,
+   "rabias": 0,
+   "retirados": 0,
+   "sesiones": 41,
+   "sin_juego": 0,
+   "vivos": 24
+  },
+  {
+   "abandonos": 9,
+   "dia": 22,
+   "errores_de_pagina": {},
+   "nacidos": 0,
+   "rabias": 1,
+   "retirados": 0,
+   "sesiones": 45,
+   "sin_juego": 0,
+   "vivos": 24
+  },
+  {
+   "abandonos": 6,
+   "dia": 23,
+   "errores_de_pagina": {},
+   "nacidos": 0,
+   "rabias": 0,
+   "retirados": 0,
+   "sesiones": 46,
+   "sin_juego": 0,
+   "vivos": 24
+  },
+  {
+   "abandonos": 8,
+   "dia": 24,
+   "errores_de_pagina": {},
+   "nacidos": 0,
+   "rabias": 0,
+   "retirados": 0,
+   "sesiones": 45,
+   "sin_juego": 0,
+   "vivos": 24
+  },
+  {
+   "abandonos": 15,
+   "dia": 25,
+   "errores_de_pagina": {},
+   "nacidos": 9,
+   "rabias": 0,
+   "retirados": 0,
+   "sesiones": 49,
+   "sin_juego": 0,
+   "vivos": 24
+  },
+  {
+   "abandonos": 5,
+   "dia": 26,
+   "errores_de_pagina": {},
+   "nacidos": 0,
+   "rabias": 1,
+   "retirados": 0,
+   "sesiones": 41,
+   "sin_juego": 0,
+   "vivos": 24
+  },
+  {
+   "abandonos": 4,
+   "dia": 27,
+   "errores_de_pagina": {},
+   "nacidos": 0,
+   "rabias": 1,
+   "retirados": 0,
+   "sesiones": 49,
+   "sin_juego": 0,
+   "vivos": 24
+  },
+  {
+   "abandonos": 10,
+   "dia": 28,
+   "errores_de_pagina": {},
+   "nacidos": 0,
+   "rabias": 0,
+   "retirados": 0,
+   "sesiones": 45,
+   "sin_juego": 0,
+   "vivos": 24
+  },
+  {
+   "abandonos": 2,
+   "dia": 29,
+   "errores_de_pagina": {},
+   "nacidos": 0,
+   "rabias": 0,
+   "retirados": 0,
+   "sesiones": 47,
+   "sin_juego": 0,
+   "vivos": 24
+  },
+  {
+   "abandonos": 5,
+   "dia": 30,
+   "errores_de_pagina": {},
+   "nacidos": 9,
+   "rabias": 0,
+   "retirados": 0,
+   "sesiones": 42,
+   "sin_juego": 0,
+   "vivos": 24
+  },
+  {
+   "abandonos": 5,
+   "dia": 31,
+   "errores_de_pagina": {},
+   "nacidos": 0,
+   "rabias": 0,
+   "retirados": 0,
+   "sesiones": 42,
+   "sin_juego": 0,
+   "vivos": 24
+  },
+  {
+   "abandonos": 6,
+   "dia": 32,
+   "errores_de_pagina": {},
+   "nacidos": 0,
+   "rabias": 1,
+   "retirados": 0,
+   "sesiones": 49,
+   "sin_juego": 0,
+   "vivos": 24
+  },
+  {
+   "abandonos": 12,
+   "dia": 33,
+   "errores_de_pagina": {},
+   "nacidos": 0,
+   "rabias": 0,
+   "retirados": 0,
+   "sesiones": 39,
+   "sin_juego": 0,
+   "vivos": 24
+  },
+  {
+   "abandonos": 6,
+   "dia": 34,
+   "errores_de_pagina": {},
+   "nacidos": 0,
+   "rabias": 1,
+   "retirados": 0,
+   "sesiones": 38,
+   "sin_juego": 0,
+   "vivos": 24
+  },
+  {
+   "abandonos": 15,
+   "dia": 35,
+   "errores_de_pagina": {},
+   "nacidos": 9,
+   "rabias": 0,
+   "retirados": 0,
+   "sesiones": 48,
+   "sin_juego": 0,
+   "vivos": 24
+  },
+  {
+   "abandonos": 8,
+   "dia": 36,
+   "errores_de_pagina": {},
+   "nacidos": 0,
+   "rabias": 3,
+   "retirados": 0,
+   "sesiones": 40,
+   "sin_juego": 0,
+   "vivos": 24
+  },
+  {
+   "abandonos": 8,
+   "dia": 37,
+   "errores_de_pagina": {},
+   "nacidos": 0,
+   "rabias": 0,
+   "retirados": 0,
+   "sesiones": 39,
+   "sin_juego": 0,
+   "vivos": 24
+  },
+  {
+   "abandonos": 10,
+   "dia": 38,
+   "errores_de_pagina": {},
+   "nacidos": 0,
+   "rabias": 0,
+   "retirados": 0,
+   "sesiones": 40,
+   "sin_juego": 0,
+   "vivos": 24
+  },
+  {
+   "abandonos": 10,
+   "dia": 39,
+   "errores_de_pagina": {},
+   "nacidos": 0,
+   "rabias": 0,
+   "retirados": 0,
+   "sesiones": 44,
+   "sin_juego": 0,
+   "vivos": 24
+  },
+  {
+   "abandonos": 8,
+   "dia": 40,
+   "errores_de_pagina": {},
+   "nacidos": 9,
+   "rabias": 0,
+   "retirados": 0,
+   "sesiones": 43,
+   "sin_juego": 0,
+   "vivos": 24
+  }
+ ],
+ "generacion_mundo": 8,
+ "juegos": {
+  "arena-gelatina": {
+   "abandonaron": 19,
+   "abandono": 0.264,
+   "accion_dominante": "poner",
+   "acciones_min": 317.66,
+   "afinidad": 0.479,
+   "afinidad_ic90": [
+    0.463,
+    0.495
+   ],
+   "agentes": 72,
+   "aman": [
+    {
+     "afinidad": 0.62,
+     "arquetipo": "Explorador Paciente",
+     "nombre": "Sodo"
+    },
+    {
+     "afinidad": 0.61,
+     "arquetipo": "Temblón Veloz",
+     "nombre": "Fema"
+    },
+    {
+     "afinidad": 0.61,
+     "arquetipo": "Atento Retador",
+     "nombre": "Pomime"
+    }
+   ],
+   "aprecio": 0.697,
+   "cobertura_mecanicas": 1.0,
+   "completaron": 0.958,
+   "concentracion": 0.981,
+   "correlaciones": {
+    "atencion": 0.402,
+    "gusto_creativo": -0.195,
+    "tolerancia_reto": 0.146
+   },
+   "dias_a_completar": 1,
+   "disfrute_sesion": 0.487,
+   "escenas": 1,
+   "espera": 0.309,
+   "exito": 0.808,
+   "friccion": 0.0,
+   "genero": "sandbox-creativo",
+   "id": "arena-gelatina",
+   "invalidas": 0.0,
+   "odian": [
+    {
+     "afinidad": 0.32,
+     "arquetipo": "Improvisador Explorador",
+     "nombre": "Chofo"
+    },
+    {
+     "afinidad": 0.33,
+     "arquetipo": "Paciente Explorador",
+     "nombre": "Zeno"
+    },
+    {
+     "afinidad": 0.34,
+     "arquetipo": "Veloz Relajado",
+     "nombre": "Komi"
+    }
+   ],
+   "rabias": 0.0,
+   "retencion_1": 0.831,
+   "retencion_3": 0.647,
+   "sesiones": 463,
+   "sin_usar": [],
+   "version": "0.1.0"
+  },
+  "canales-gelatina": {
+   "abandonaron": 43,
+   "abandono": 0.642,
+   "accion_dominante": "trazar",
+   "acciones_min": 11.89,
+   "afinidad": 0.28,
+   "afinidad_ic90": [
+    0.251,
+    0.309
+   ],
+   "agentes": 67,
+   "aman": [
+    {
+     "afinidad": 0.55,
+     "arquetipo": "Explorador Paciente",
+     "nombre": "Sodo"
+    },
+    {
+     "afinidad": 0.54,
+     "arquetipo": "Pulso firme Incansable",
+     "nombre": "Matudu"
+    },
+    {
+     "afinidad": 0.51,
+     "arquetipo": "Pulso firme Ahorrador",
+     "nombre": "Raso"
+    }
+   ],
+   "aprecio": 0.444,
+   "cobertura_mecanicas": 0.833,
+   "completaron": 0.343,
+   "concentracion": 0.628,
+   "correlaciones": {
+    "gusto_puzzle": 0.25,
+    "planificacion": 0.527,
+    "punteria": 0.303
+   },
+   "dias_a_completar": 1,
+   "disfrute_sesion": 0.184,
+   "escenas": 1,
+   "espera": 0.934,
+   "exito": 0.2,
+   "friccion": 0.623,
+   "genero": "gestion",
+   "id": "canales-gelatina",
+   "invalidas": 0.424,
+   "odian": [
+    {
+     "afinidad": 0.01,
+     "arquetipo": "Impaciente Temblón",
+     "nombre": "Vusaro"
+    },
+    {
+     "afinidad": 0.02,
+     "arquetipo": "Incansable Retador",
+     "nombre": "Jazoli"
+    },
+    {
+     "afinidad": 0.03,
+     "arquetipo": "Pausado Voluble",
+     "nombre": "Maki"
+    }
+   ],
+   "rabias": 0.254,
+   "retencion_1": 0.716,
+   "retencion_3": 0.561,
+   "sesiones": 260,
+   "sin_usar": [
+    "palanca"
+   ],
+   "version": "0.2.0"
+  },
+  "colonia-gelatina": {
+   "abandonaron": 8,
+   "abandono": 0.118,
+   "accion_dominante": "batir",
+   "acciones_min": 40.21,
+   "afinidad": 0.534,
+   "afinidad_ic90": [
+    0.517,
+    0.549
+   ],
+   "agentes": 68,
+   "aman": [
+    {
+     "afinidad": 0.68,
+     "arquetipo": "Explorador Pausado",
+     "nombre": "Zeyu"
+    },
+    {
+     "afinidad": 0.67,
+     "arquetipo": "Terco Paciente",
+     "nombre": "Loda"
+    },
+    {
+     "afinidad": 0.66,
+     "arquetipo": "Incansable Retador",
+     "nombre": "Jazoli"
+    }
+   ],
+   "aprecio": 0.734,
+   "cobertura_mecanicas": 1.0,
+   "completaron": 1.0,
+   "concentracion": 0.719,
+   "correlaciones": {
+    "gusto_accion": -0.244,
+    "persistencia": 0.198,
+    "tolerancia_reto": 0.336
+   },
+   "dias_a_completar": 1,
+   "disfrute_sesion": 0.557,
+   "escenas": 1,
+   "espera": 0.558,
+   "exito": 1.0,
+   "friccion": 0.0,
+   "genero": "idle-incremental",
+   "id": "colonia-gelatina",
+   "invalidas": 0.0,
+   "odian": [
+    {
+     "afinidad": 0.36,
+     "arquetipo": "Impaciente Temblón",
+     "nombre": "Vusaro"
+    },
+    {
+     "afinidad": 0.38,
+     "arquetipo": "Pausado Atento",
+     "nombre": "Ripuvu"
+    },
+    {
+     "afinidad": 0.39,
+     "arquetipo": "Terco Improvisador",
+     "nombre": "Jusoto"
+    }
+   ],
+   "rabias": 0.0,
+   "retencion_1": 0.868,
+   "retencion_3": 0.742,
+   "sesiones": 520,
+   "sin_usar": [],
+   "version": "0.1.0"
+  },
+  "rebote-gelatina": {
+   "abandonaron": 19,
+   "abandono": 0.288,
+   "accion_dominante": "disparar",
+   "acciones_min": 21.61,
+   "afinidad": 0.474,
+   "afinidad_ic90": [
+    0.454,
+    0.494
+   ],
+   "agentes": 66,
+   "aman": [
+    {
+     "afinidad": 0.61,
+     "arquetipo": "Explorador Veloz",
+     "nombre": "Vija"
+    },
+    {
+     "afinidad": 0.59,
+     "arquetipo": "Ahorrador Atento",
+     "nombre": "Bido"
+    },
+    {
+     "afinidad": 0.59,
+     "arquetipo": "Impaciente Estratega",
+     "nombre": "Lamo"
+    }
+   ],
+   "aprecio": 0.694,
+   "cobertura_mecanicas": 1.0,
+   "completaron": 0.091,
+   "concentracion": null,
+   "correlaciones": {
+    "atencion": 0.267,
+    "gusto_gestion": 0.208,
+    "planificacion": 0.167
+   },
+   "dias_a_completar": 25,
+   "disfrute_sesion": 0.483,
+   "escenas": 12,
+   "espera": 0.876,
+   "exito": 0.89,
+   "friccion": 0.045,
+   "genero": "puzzle-fisico",
+   "id": "rebote-gelatina",
+   "invalidas": 0.0,
+   "odian": [
+    {
+     "afinidad": 0.25,
+     "arquetipo": "Improvisador Paciente",
+     "nombre": "Yiaria"
+    },
+    {
+     "afinidad": 0.26,
+     "arquetipo": "Veloz Impaciente",
+     "nombre": "Bibu"
+    },
+    {
+     "afinidad": 0.27,
+     "arquetipo": "Impaciente Veloz",
+     "nombre": "Resa"
+    }
+   ],
+   "rabias": 0.045,
+   "retencion_1": 0.862,
+   "retencion_3": 0.689,
+   "sesiones": 354,
+   "sin_usar": [],
+   "version": "1.0.0"
+  }
+ },
+ "linaje_maximo": 6,
+ "nacimientos": 72,
+ "ranking": [
+  "colonia-gelatina",
+  "arena-gelatina",
+  "rebote-gelatina",
+  "canales-gelatina"
+ ],
+ "recomendaciones": [
+  {
+   "juego": "arena-gelatina",
+   "texto": "Una sola acción («poner») es el 98% de todo lo que hace el mundo: la dinámica se parece a repetir. ¿Qué otra decisión podría importar? Regla de la casa: cada juego se gana con una dinámica.",
+   "tipo": "variedad"
+  },
+  {
+   "juego": "canales-gelatina",
+   "texto": "64% de quienes lo probaron (43 de 67) acabaron dejándolo. Lo dejan sobre todo quienes son «Improvisador» (r = +0.53 entre ese rasgo y la afinidad). Mira los primeros minutos y la curva de dificultad.",
+   "tipo": "abandono"
+  },
+  {
+   "juego": "canales-gelatina",
+   "texto": "Mecánicas que ningún agente usó: palanca (cobertura 83%). ¿Se descubren?, ¿hacen falta?, ¿el tutorial las muestra? Ojo: los agentes solo usan las acciones que conocen sus políticas; si ninguna la emplea, puede ser una limitación de los bots y no del juego.",
+   "tipo": "mecanicas"
+  },
+  {
+   "juego": "canales-gelatina",
+   "texto": "42% de las acciones fueron inválidas: las reglas, los mensajes de error o los controles no se entienden a la primera.",
+   "tipo": "claridad"
+  },
+  {
+   "juego": "canales-gelatina",
+   "texto": "En el 25% de las sesiones alguien se fue con rabia (perdió muy pronto): revisa la primera derrota.",
+   "tipo": "frustracion"
+  },
+  {
+   "juego": "colonia-gelatina",
+   "texto": "Casi todos ganan (100% de las sesiones): no hay reto; sube la dificultad o agrega capas.",
+   "tipo": "reto"
+  },
+  {
+   "juego": "colonia-gelatina",
+   "texto": "Una sola acción («batir») es el 72% de todo lo que hace el mundo: la dinámica se parece a repetir. ¿Qué otra decisión podría importar? Regla de la casa: cada juego se gana con una dinámica.",
+   "tipo": "variedad"
+  },
+  {
+   "juego": "rebote-gelatina",
+   "texto": "Casi todos ganan (89% de las sesiones): no hay reto; sube la dificultad o agrega capas.",
+   "tipo": "reto"
+  }
+ ],
+ "semilla": 2026,
+ "vivos": 24
+}

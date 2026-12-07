@@ -46,10 +46,12 @@ class Proyecto(unittest.TestCase):
         shutil.copy(RAIZ / 'fabrica.py', self.tmp / 'fabrica.py')
         ruta = self.tmp / 'juegos' / 'guerreros-gelatina' / 'juego.json'
         ruta.write_text(json.dumps(como_la_1_4_0(json.loads(ruta.read_text(encoding='utf-8'))), ensure_ascii=False, indent=1), encoding='utf-8')
+        # El piso real sube con cada lanzamiento (`ciclo` lo escribe desde el libro); estas pruebas parten de uno fijo para no depender de qué salió ya.
+        self.escribir('motor/piso.json', {'heredados': ['guerreros-gelatina', 'torre-gelatina'], 'niveles': {'guerreros-gelatina': 2}})
 
     def usar(self, *modulos):
         """El código de la plantilla (en la copia) llama a los módulos: la escalera solo cuenta lo que se usa, no lo que se declara."""
-        llamadas = {'accesible': 'GGX.a11y.reducedMotion();', 'efectos': 'GGX.fx.count();', 'musica': 'GGX.music.start("alegre");', 'marca': 'GGX.marca.sello();'}
+        llamadas = {'accesible': 'GGX.a11y.reducedMotion();', 'efectos': 'GGX.fx.count();', 'musica': 'GGX.music.start("alegre");', 'marca': 'GGX.marca.sello();', 'retos': 'GGX.retos.texto();'}
         ruta = self.tmp / 'plantillas' / 'gelatina' / 'plantilla.html'
         ruta.write_text(ruta.read_text(encoding='utf-8') + '\n<script>' + ''.join(llamadas[m] for m in modulos) + '</script>\n', encoding='utf-8')
 
@@ -150,7 +152,8 @@ class PruebasDeMarca(unittest.TestCase):
     def test_los_archivos_de_marca_estan_al_dia_y_son_svg_validos(self):
         import marca
         import xml.etree.ElementTree as ET
-        esperado = {'emblema.svg': marca.emblema('verde'), 'emblema-rosa.svg': marca.emblema('rosa'), 'emblema-amarilla.svg': marca.emblema('amarilla'), 'emblema-mono.svg': marca.emblema_mono()}
+        esperado = {'emblema.svg': marca.emblema('verde'), 'emblema-rosa.svg': marca.emblema('rosa'), 'emblema-amarilla.svg': marca.emblema('amarilla'), 'emblema-mono.svg': marca.emblema_mono(),
+                    'mascota.svg': marca.mascota(), 'icono.svg': marca.icono(), 'icono-grande.svg': marca.icono_grande()}
         for nombre, svg in esperado.items():
             with self.subTest(nombre):
                 texto = (RAIZ / 'marca' / nombre).read_text(encoding='utf-8')
@@ -165,10 +168,49 @@ class PruebasDeMarca(unittest.TestCase):
         self.assertNotEqual(marca.emblema('verde', 'a'), marca.emblema('verde', 'b'))
         self.assertIn("id='ga'", marca.emblema('verde', 'a'))
 
-    def test_el_icono_del_sitio_es_la_gelatina(self):
+    def test_el_icono_del_sitio_es_la_mascota_sobre_amarillo(self):
+        import marca
+        import mascota
         import sitio
-        self.assertIn('Taller Gelatina', sitio.favicon())
-        self.assertIn('linearGradient', sitio.favicon())
+        icono = sitio.favicon()
+        self.assertIn('Taller Gelatina', icono)
+        self.assertIn("viewBox='%s'" % marca.VISTA_ICONO, icono, 'el ícono es un cuadrado: es lo que piden pestañas y pantallas de inicio')
+        self.assertIn("fill='%s'" % mascota.FONDO_ICONO, icono, 'sobre amarillo, para distinguirse en pestañas claras y oscuras')
+        self.assertIn(mascota.AMBAR, icono, 'lleva la corona')
+        self.assertIn(mascota.ROSA, icono, 'lleva la capa')
+        self.assertNotIn('<filter', icono, 'sin filtros de SVG: a 16 px solo estorban')
+
+    def test_el_logo_de_la_cabecera_es_la_mascota_sin_fondo_y_dos_logos_no_chocan(self):
+        import marca
+        a, b = marca.mascota('a'), marca.mascota('b')
+        self.assertNotEqual(a, b)
+        self.assertIn("<clipPath id='cpa'>", a)
+        self.assertIn("viewBox='%s'" % marca.VISTA_MASCOTA, a)
+        self.assertNotIn('<rect x=\'-198\'', a, 'el logo no lleva el cuadrado amarillo del ícono')
+
+    def test_los_iconos_del_sitio_corresponden_al_dibujo_y_tienen_las_medidas_que_piden_los_sistemas(self):
+        import hashlib
+        import struct
+        import sitio
+        carpeta = RAIZ / 'marca' / 'iconos'
+        dibujos = (RAIZ / 'marca' / 'icono.svg').read_bytes() + (RAIZ / 'marca' / 'icono-grande.svg').read_bytes()
+        self.assertEqual((carpeta / 'FUENTE.txt').read_text(encoding='utf-8').strip(), hashlib.sha256(dibujos).hexdigest(),
+                         'el dibujo cambió: regenera con `python3 herramientas/marca.py` y `node herramientas/iconos.js`')
+        medidas = {'favicon-16.png': 16, 'favicon-32.png': 32, 'favicon-48.png': 48, 'apple-touch-icon.png': 180, 'icon-192.png': 192, 'icon-512.png': 512, 'icon-maskable-512.png': 512}
+        for nombre, lado in medidas.items():
+            with self.subTest(nombre):
+                self.assertEqual(sitio.dimensiones(carpeta / nombre), (lado, lado))
+        for nombre in ('apple-touch-icon.png', 'icon-maskable-512.png'):    # iOS ennegrece lo transparente y Android recorta: llevan fondo, es decir, sin canal alfa (tipo de color PNG 2 = RGB)
+            self.assertEqual((carpeta / nombre).read_bytes()[25], 2, nombre)
+        ico = (carpeta / 'favicon.ico').read_bytes()
+        self.assertEqual(struct.unpack('<HHH', ico[:6]), (0, 1, 3), 'cabecera de .ico con tres tamaños')
+        lados = []
+        for i in range(3):
+            ancho, alto, _, _, _, _, tam, pos = struct.unpack('<BBBBHHII', ico[6 + 16 * i:22 + 16 * i])
+            lados.append((ancho, alto))
+            self.assertEqual(ico[pos:pos + 8], b'\x89PNG\r\n\x1a\n')
+            self.assertEqual(ico[pos:pos + tam], (carpeta / ('favicon-%d.png' % ancho)).read_bytes(), 'cada fotograma es el PNG de su tamaño')
+        self.assertEqual(lados, [(16, 16), (32, 32), (48, 48)])
 
     def test_el_modulo_esta_en_el_manifiesto_y_la_escalera_lo_pide(self):
         man = motor.manifiesto(RAIZ)
@@ -203,13 +245,15 @@ class PruebasDeNivel(Proyecto):
         self.assertEqual(motor.nivel_de(self.tmp, self.spec(['accesible']))['nivel'], 2, 'usarlo en el código no basta si el juego no lo declara en «motor»')
 
     def test_el_nivel_sube_con_los_modulos_que_el_juego_usa(self):
-        self.usar('accesible', 'efectos', 'musica', 'marca')
+        self.usar('accesible', 'efectos', 'musica', 'marca', 'retos')
         self.assertEqual(motor.nivel_de(self.tmp, self.spec([]))['nivel'], 2)
         self.assertEqual(motor.nivel_de(self.tmp, self.spec(['accesible']))['nivel'], 2)            # un nivel pide todos sus requisitos
         self.assertEqual(motor.nivel_de(self.tmp, self.spec(['accesible', 'efectos']))['nivel'], 3)
         self.assertEqual(motor.nivel_de(self.tmp, self.spec(['accesible', 'efectos', 'musica']))['nivel'], 4)
         self.assertEqual(motor.nivel_de(self.tmp, self.spec(['accesible', 'efectos', 'musica', 'marca']))['nivel'], 5)
-        self.assertEqual(motor.techo(self.tmp), 5)
+        self.assertEqual(motor.nivel_de(self.tmp, self.spec(['accesible', 'efectos', 'musica', 'marca', 'retos']))['nivel'], 6)
+        self.assertEqual(motor.nivel_de(self.tmp, self.spec(['accesible', 'efectos', 'musica', 'retos']))['nivel'], 4, 'sin la marca (nivel 5) los retos no cuentan')
+        self.assertEqual(motor.techo(self.tmp), 6)
 
     def test_sin_sonido_propio_un_juego_se_queda_en_el_nivel_1_y_sin_los_tres_idiomas_en_el_0(self):
         s = ficha()
@@ -331,7 +375,10 @@ class PruebasDeCompuerta(Proyecto):
         self.assertEqual(motor.exigido(self.tmp, self.nuevo([]), LANZADO), 5)
         piso['niveles'] = {'otro': 5}
         self.escribir('motor/piso.json', piso)
-        self.assertEqual(motor.exigido(self.tmp, self.nuevo([]), LANZADO), 5, 'el techo es 5: no se puede exigir un 6 que el motor no soporta')
+        self.assertEqual(motor.exigido(self.tmp, self.nuevo([]), LANZADO), 6)
+        piso['niveles'] = {'otro': 6}
+        self.escribir('motor/piso.json', piso)
+        self.assertEqual(motor.exigido(self.tmp, self.nuevo([]), LANZADO), 6, 'el techo es 6: no se puede exigir un 7 que el motor no soporta')
 
     def test_un_juego_heredado_no_tiene_minimo_pero_no_puede_bajar(self):
         s = ficha()
@@ -389,6 +436,18 @@ class PruebasDeCola(Proyecto):
     def cola(self, juegos=None, entradas=None):
         return motor.cola(self.tmp, LANZADO if entradas is None else entradas, juegos if juegos is not None else [ficha()])
 
+    def test_la_cola_no_dice_que_un_juego_exceptuado_no_puede_lanzarse(self):
+        nuevo = dict(ficha(), id='compas', motor=[])
+        (self.tmp / 'publicacion').mkdir(exist_ok=True)
+
+        def por_que(origen, nombres):
+            self.escribir('publicacion/politica.json', {'ritmo': {'excepcion': {'juegos': nombres, 'origen': origen}}})
+            return next(i['por_que'] for i in self.cola([nuevo]) if i['tipo'] == 'juego')
+        self.assertIn('en crudo', por_que('Max, prueba', ['compas']))
+        self.assertNotIn('No puede lanzarse', por_que('Max, prueba', ['compas']))
+        self.assertIn('No puede lanzarse', por_que('', ['compas']))
+        self.assertIn('No puede lanzarse', por_que('Max, prueba', ['otro']))
+
     def test_sin_pruebas_vigentes_lo_primero_es_correrlas(self):
         (self.tmp / 'motor' / 'informe.json').unlink()
         c = self.cola()
@@ -396,19 +455,19 @@ class PruebasDeCola(Proyecto):
         self.assertIn('probar', c[0]['por_que'])
 
     def nivel_sin_modulo(self):
-        """Agrega a la copia un nivel 6 que pide un módulo que aún no existe («retos», que sí está en el respaldo de ideas)."""
+        """Agrega a la copia un nivel 7 que pide un módulo que aún no existe («progreso», que sí está en el respaldo de ideas)."""
         esc = self.json('motor/escalera.json')
-        esc['niveles'].append({'n': 6, 'nombre': 'Con retos', 'requiere': ['retos']})
-        esc['requisitos']['retos'] = {'texto': 'Módulo «retos».', 'modulo': 'retos', 'uso': r'GGX\.retos\.'}
+        esc['niveles'].append({'n': 7, 'nombre': 'Con progreso', 'requiere': ['progreso']})
+        esc['requisitos']['progreso'] = {'texto': 'Módulo «progreso».', 'modulo': 'progreso', 'uso': r'GGX\.progreso\.'}
         self.escribir('motor/escalera.json', esc)
 
     def test_con_el_motor_al_dia_lo_siguiente_es_el_modulo_que_falta_del_siguiente_nivel(self):
         self.nivel_sin_modulo()
         c = self.cola()
         self.assertEqual([i['tipo'] for i in c][:2], ['modulo', 'actualizacion'])
-        self.assertIn('retos', c[0]['titulo'])
-        self.assertIn('nivel 6', c[0]['titulo'])
-        self.assertIn('Da una razón para volver mañana', c[0]['por_que'])        # la razón sale del respaldo de ideas
+        self.assertIn('progreso', c[0]['titulo'])
+        self.assertIn('nivel 7', c[0]['titulo'])
+        self.assertIn('Hoy cada partida empieza de cero', c[0]['por_que'])        # la razón sale del respaldo de ideas
         self.assertIn('accesible', c[1]['por_que'])                              # lo que le falta al juego publicado para llegar al techo (5)
 
     def test_con_todo_construido_solo_queda_actualizar_los_juegos_publicados(self):
@@ -430,19 +489,19 @@ class PruebasDeCola(Proyecto):
 
     def test_al_llegar_al_techo_se_abre_un_nivel_con_la_primera_idea_sin_construir(self):
         piso = self.json('motor/piso.json')
-        piso['niveles'] = {'otro': 5}
+        piso['niveles'] = {'otro': 6}
         self.escribir('motor/piso.json', piso)
         c = self.cola(entradas=[])
         niveles = [i for i in c if i['tipo'] == 'nivel']
         self.assertEqual(len(niveles), 1)
-        self.assertIn('Abrir el nivel 6', niveles[0]['titulo'])
-        self.assertIn('retos', niveles[0]['titulo'])
+        self.assertIn('Abrir el nivel 7', niveles[0]['titulo'])
+        self.assertIn('progreso', niveles[0]['titulo'])
         self.assertNotIn('marca', ''.join(i['modulo'] for i in json.loads((self.tmp / 'motor' / 'ideas.json').read_text(encoding='utf-8'))['ideas']),
                          'una idea que ya es módulo sale del respaldo')
 
     def test_el_resumen_de_estado_se_puede_leer(self):
         texto = '\n'.join(motor.informe_de_estado(self.tmp, LANZADO, [ficha(), ficha('torre-gelatina')]))
-        self.assertIn('Techo del motor hoy: nivel 5 de 5', texto)
+        self.assertIn('Techo del motor hoy: nivel 6 de 6', texto)
         self.assertIn('Pruebas del motor: al día', texto)
         self.assertIn('guerreros-gelatina: nivel 2', texto)
         self.assertIn('Lo que sigue para el motor', texto)

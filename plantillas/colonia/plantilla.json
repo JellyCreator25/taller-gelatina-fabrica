@@ -1,0 +1,12 @@
+{
+  "nombre": "colonia",
+  "genero": "idle-incremental",
+  "verbo": "elegir",
+  "objetivo": "construir-algo",
+  "entrada": [
+    "toque",
+    "teclado"
+  ],
+  "progresion": "mejoras-permanentes",
+  "descripcion": "Idle con final: batir da jalea, la jalea compra edificios que producen solos y en cuatro momentos hay que firmar un decreto (dos opciones excluyentes y permanentes que cambian las reglas de la economía). La partida acaba en la Coronación y el reinado depende de cuántos decretos atrevidos se eligieron."
+}

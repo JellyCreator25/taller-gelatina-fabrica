@@ -282,6 +282,12 @@ def compuerta(raiz, spec, entradas, tipo):
 # Cola de mejoras: se calcula, no se escribe a mano
 # ---------------------------------------------------------------------------------------------------------------------
 
+def _salen_en_crudo(raiz):
+    """Juegos a los que el dueño eximió del nivel mínimo (la misma regla que aplica la compuerta de publicacion/nucleo.py: sin origen anotado no vale)."""
+    excepcion = (_json(pathlib.Path(raiz) / 'publicacion' / 'politica.json', {}).get('ritmo') or {}).get('excepcion') or {}
+    return set(excepcion.get('juegos') or []) if str(excepcion.get('origen', '')).strip() else set()
+
+
 def cola(raiz, entradas, juegos):
     """Lista ordenada de lo que sigue para el motor: [{'prioridad', 'tipo', 'titulo', 'por_que'}]. `juegos` = lista de fichas (dict)."""
     raiz = pathlib.Path(raiz)
@@ -295,6 +301,7 @@ def cola(raiz, entradas, juegos):
     lanz = lanzados(entradas)
     mejor = piso_sin(raiz, entradas)
     # 1) juegos que aún no salen y están por debajo de lo que se les exige
+    en_crudo = _salen_en_crudo(raiz)
     for spec in juegos:
         if spec['id'] in lanz:
             continue
@@ -303,7 +310,8 @@ def cola(raiz, entradas, juegos):
         if n['nivel'] < pide:
             falta = n['faltan'][0] if n['faltan'] else None
             items.append({'prioridad': 1, 'tipo': 'juego', 'titulo': 'Subir «%s» al nivel %d (hoy %d)' % (spec['id'], pide, n['nivel']),
-                          'por_que': 'No puede lanzarse debajo de eso.' + ((' Primero falta: %s' % falta[2]) if falta else '')})
+                          'por_que': (('Puede salir en crudo por la excepción del dueño (politica.json → ritmo.excepcion) y subirse después; cambiar su versión antes de que salga obliga a volver a pasar los bots.'
+                                       if spec['id'] in en_crudo else 'No puede lanzarse debajo de eso.') + ((' Primero falta: %s' % falta[2]) if falta else ''))})
     # 2) el techo: un nivel de la escalera cuyo módulo todavía no existe o no está probado
     for n in esc['niveles']:
         if n['n'] <= t:
@@ -340,6 +348,22 @@ def cola(raiz, entradas, juegos):
     return sorted(items, key=lambda i: (i['prioridad'], i['titulo']))
 
 
+def cola_con_autonomia(raiz, entradas, juegos):
+    """La cola del motor más lo que baja las intervenciones de Max (objetivo secundario: herramientas/autonomia.py). Va después de lo de calidad
+    y de los pedidos, y solo trae lo que se puede construir sin que Max decida: lo que depende de una regla suya no entra."""
+    items = cola(raiz, entradas, juegos)
+    try:
+        import autonomia
+    except ImportError:
+        autonomia = None                            # una copia mínima del proyecto, sin la herramienta: la cola es la de siempre
+    if autonomia is not None:
+        try:
+            items += autonomia.cola_items(raiz)
+        except autonomia.ErrorAutonomia:
+            pass                                    # sin inventario no hay nada que sumar (el ciclo sí avisa de un inventario dañado)
+    return sorted(items, key=lambda i: (i['prioridad'], i['titulo']))
+
+
 def informe_de_estado(raiz, entradas, juegos):
     """Líneas de texto para PENDIENTE.md y para `fabrica.py motor`."""
     raiz = pathlib.Path(raiz)
@@ -353,6 +377,6 @@ def informe_de_estado(raiz, entradas, juegos):
         n = nivel_de(raiz, spec)
         L.append('- %s: nivel %d (%s)%s' % (spec['id'], n['nivel'], n['nombre'], (' — falta: ' + n['faltan'][0][2]) if n['faltan'] else ''))
     L += ['', 'Lo que sigue para el motor:']
-    items = cola(raiz, entradas, juegos)
+    items = cola_con_autonomia(raiz, entradas, juegos)
     L += ['%d. %s — %s' % (i + 1, it['titulo'], it['por_que']) for i, it in enumerate(items[:5])] or ['(nada pendiente)']
     return L

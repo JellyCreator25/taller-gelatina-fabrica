@@ -1,0 +1,199 @@
+{
+  "banderas": [],
+  "descripcion": "Reparto de gelatinas: ¿se puede llegar al día final sosteniendo la reputación con calles, puentes y glorietas?, ¿cuánto aguanta quien construye a ciegas y quien se distrae?, ¿el mapa y los carriles se mantienen consistentes?",
+  "determinista": true,
+  "escenas": {
+    "mapa": {
+      "aleatorio": {
+        "errores": [],
+        "exitos": 0,
+        "motivos": {
+          "reputacion": 300
+        },
+        "ms_simulados_p50": 76375.0,
+        "partidas": 300,
+        "pasos_p50": 305.5,
+        "puntaje_prom": 6.107,
+        "resumen": {
+          "acciones": {
+            "n": 300,
+            "p50": 13.0
+          },
+          "casas": {
+            "n": 300,
+            "p50": 5.0
+          },
+          "completado": {
+            "n": 300,
+            "p50": 0.0
+          },
+          "derrames": {
+            "n": 300,
+            "p50": 10.5
+          },
+          "desbordes": {
+            "n": 300,
+            "p50": 1.0
+          },
+          "dias": {
+            "n": 300,
+            "p50": 5.0
+          },
+          "entregas": {
+            "n": 300,
+            "p50": 6.0
+          },
+          "moldes": {
+            "n": 300,
+            "p50": 3.0
+          },
+          "piezas": {
+            "n": 300,
+            "p50": 32.0
+          },
+          "reputacion": {
+            "n": 300,
+            "p50": 0.0
+          },
+          "vencidos": {
+            "n": 300,
+            "p50": 7.0
+          }
+        },
+        "tasa": 0.0,
+        "violaciones": []
+      },
+      "cartografo": {
+        "errores": [],
+        "exitos": 29,
+        "motivos": {
+          "reparto-completo": 29,
+          "reputacion": 11
+        },
+        "ms_simulados_p50": 198000.0,
+        "partidas": 40,
+        "pasos_p50": 792.0,
+        "puntaje_prom": 67.325,
+        "resumen": {
+          "acciones": {
+            "n": 40,
+            "p50": 7.0
+          },
+          "casas": {
+            "n": 40,
+            "p50": 6.0
+          },
+          "completado": {
+            "n": 40,
+            "p50": 1.0
+          },
+          "derrames": {
+            "n": 40,
+            "p50": 0.0
+          },
+          "desbordes": {
+            "n": 40,
+            "p50": 1.5
+          },
+          "dias": {
+            "n": 40,
+            "p50": 12.0
+          },
+          "entregas": {
+            "n": 40,
+            "p50": 70.5
+          },
+          "moldes": {
+            "n": 40,
+            "p50": 3.0
+          },
+          "piezas": {
+            "n": 40,
+            "p50": 59.5
+          },
+          "reputacion": {
+            "n": 40,
+            "p50": 14.800000000000141
+          },
+          "vencidos": {
+            "n": 40,
+            "p50": 12.0
+          }
+        },
+        "tasa": 0.725,
+        "violaciones": []
+      },
+      "distraido": {
+        "errores": [],
+        "exitos": 132,
+        "motivos": {
+          "reparto-completo": 132,
+          "reputacion": 168
+        },
+        "ms_simulados_p50": 186625.0,
+        "partidas": 300,
+        "pasos_p50": 746.5,
+        "puntaje_prom": 57.92,
+        "resumen": {
+          "acciones": {
+            "n": 300,
+            "p50": 6.0
+          },
+          "casas": {
+            "n": 300,
+            "p50": 6.0
+          },
+          "completado": {
+            "n": 300,
+            "p50": 0.0
+          },
+          "derrames": {
+            "n": 300,
+            "p50": 0.0
+          },
+          "desbordes": {
+            "n": 300,
+            "p50": 1.5
+          },
+          "dias": {
+            "n": 300,
+            "p50": 11.0
+          },
+          "entregas": {
+            "n": 300,
+            "p50": 61.0
+          },
+          "moldes": {
+            "n": 300,
+            "p50": 3.0
+          },
+          "piezas": {
+            "n": 300,
+            "p50": 56.0
+          },
+          "reputacion": {
+            "n": 300,
+            "p50": 0.0
+          },
+          "vencidos": {
+            "n": 300,
+            "p50": 15.0
+          }
+        },
+        "tasa": 0.44,
+        "violaciones": []
+      }
+    }
+  },
+  "factor": 1,
+  "huella_html": "de9f67e6c7238b96eb849e9d1b5816ca2353f2a774bfea145603dd4ea7337533",
+  "juego": "canales-gelatina",
+  "minimo": 300,
+  "politicas": {
+    "base": "aleatorio",
+    "humano": "distraido",
+    "solucionador": "cartografo"
+  },
+  "semilla_base": 1000,
+  "version": "0.2.0"
+}

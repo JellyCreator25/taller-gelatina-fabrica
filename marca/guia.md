@@ -37,12 +37,12 @@ Un juego de ritmo, un puzzle o un juego de cartas pueden no tener ninguna gelati
 
 ## Dónde ya está y dónde falta
 
-**Ya está:** el emblema en cuatro versiones; el módulo `marca` del motor, con 16 pruebas en un navegador real (incluido que se salta, que respeta el silencio y que con menos movimiento no se anima); el ícono del sitio (ahora es la Gelatina); el avatar y el banner de las cuentas, que ya usaban esta misma Gelatina; el nivel 5 de la escalera de calidad, «Con marca».
+**Ya está:** el emblema en cuatro versiones; el módulo `marca` del motor, con 16 pruebas en un navegador real (incluido que se salta, que respeta el silencio y que con menos movimiento no se anima); la **mascota** (corona de cubitos y capa al viento, la dirección C que elegiste el 19 de noviembre; `herramientas/mascota.py`, `marca/mascota.svg`) como símbolo del sitio: el ícono de pestaña (`marca/icono.svg`, cerrado sobre corona y cara, y `marca/icono-grande.svg` para pantallas de inicio; SVG, .ico, 180 px para iPhone y 192/512 px para Android, con manifiesto; los PNG y el .ico salen de `node herramientas/iconos.js`) y el logo con el nombre en la cabecera del sitio y en la barra que envuelve cada juego, siempre arriba a la izquierda y enlazado al inicio. El emblema de la Gelatina simple sigue siendo el sello y el distintivo dentro de los juegos hasta que se decida cambiarlo ahí también (implica versiones nuevas de los juegos); el avatar y el banner de las cuentas, que ya usaban esta misma Gelatina; el nivel 5 de la escalera de calidad, «Con marca».
 
 **Falta (en la cola del motor, `python3 fabrica.py motor`):**
 
 - **Compás** (el tercer juego) será el primero en abrir con el sello y llevar distintivo: lo exige la escalera, que pide a cada juego nuevo un nivel más que el mejor ya publicado.
-- **Guerreros** (decidido el 18 de noviembre): la versión 1.5.0 con sello, efectos, música y accesibilidad ya está preparada y probada (nivel 5) en la rama `guerreros-1.5.0`, aparte de lo publicado; se une y se publica después de Compás, con plan nuevo y tu aprobación de su huella. **Torre** sigue sin cambios; una actualización suya sería otra decisión tuya.
+- **Guerreros** (decidido el 18 de noviembre): la versión 1.5.0 con sello, efectos, música y accesibilidad ya está preparada y probada (nivel 5) en la rama `guerreros-1.5.0-anuncios`, aparte de lo publicado; se une y se publica después de Compás, con plan nuevo y tu aprobación de su huella. **Torre** sigue sin cambios; una actualización suya sería otra decisión tuya.
 - **Portadas y tarjetas** con el distintivo: cambian piezas que ya están aprobadas o publicadas, así que esperan tu visto bueno.
 
 ## Decisiones

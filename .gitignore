@@ -2,3 +2,7 @@ __pycache__/
 .venv/
 dist/
 *.pyc
+
+# Laboratorio de betas: lo medido son tiempos reales de esta computadora (ruido); lo determinista sí se guarda
+metricas/laboratorio/*.medido.json
+metricas/laboratorio/*.previo.medido.json

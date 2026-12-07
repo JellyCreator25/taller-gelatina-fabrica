@@ -6,6 +6,7 @@ Lo que se comprueba (cada prueba nombra la regla que protege):
   · lo ya hecho no se repite; lo dudoso no se repite solo; el ritmo y las compuertas frenan
 Correr: python3 -I -m unittest discover -s pruebas   (desde la carpeta de la fábrica)"""
 import datetime
+import hashlib
 import json
 import pathlib
 import re
@@ -46,7 +47,7 @@ PLANTILLA_PROYECTO = None
 
 
 def _copiar_proyecto(destino):
-    for carpeta in ('juegos', 'plantillas', 'catalogo', 'ideas', 'difusion', 'herramientas', 'publicacion', 'metricas', 'contenido'):
+    for carpeta in ('juegos', 'plantillas', 'catalogo', 'ideas', 'difusion', 'herramientas', 'publicacion', 'metricas', 'contenido', 'marca'):
         shutil.copytree(RAIZ / carpeta, destino / carpeta, ignore=shutil.ignore_patterns('__pycache__', 'libro.jsonl'))
     shutil.copy(RAIZ / 'fabrica.py', destino / 'fabrica.py')
     shutil.copytree(RAIZ / 'motor', destino / 'motor')
@@ -401,6 +402,18 @@ class PruebasCompuertas(Base):
     def test_en_orden_no_hay_razones(self):
         self.assertEqual(self.razones(), [])
 
+    def test_una_beta_no_se_publica(self):
+        self.p.editar('juegos/%s/juego.json' % JUEGO, lambda s: s.update(estado='beta'))
+        r = ' | '.join(self.razones())
+        self.assertIn('es una beta', r)
+
+    def test_el_sitio_se_niega_a_listar_una_beta(self):
+        self.p.editar('juegos/torre-gelatina/juego.json', lambda s: s.update(estado='beta'))
+        self.p.editar('publicacion/sitio.json', lambda d: d['juegos'].append('torre-gelatina'))
+        with self.assertRaises(gen.ErrorSitio) as e:
+            self.p.regenerar_sitio()
+        self.assertIn('es una beta', str(e.exception))
+
     def test_sitio_de_ejemplo_o_sin_contacto_no_se_publica(self):
         self.p.editar('publicacion/sitio.json', lambda d: d.update(url_base='https://CAMBIA-ESTE-NOMBRE.pages.dev', proyecto='CAMBIA-ESTE-NOMBRE', contacto=''))
         self.p.regenerar_sitio()
@@ -442,6 +455,52 @@ class PruebasCompuertas(Base):
         self.assertTrue(any('ritmo' in x and '14 días' in x for x in r), r)
         self.p.reloj.avanzar(days=15)
         self.assertEqual(nucleo.compuertas(ctx, plan, problemas, self.p.reloj()), [])
+
+    def test_la_excepcion_de_ritmo_solo_vale_para_los_juegos_que_nombra_y_con_su_origen(self):
+        self.p.editar('publicacion/sitio.json', lambda d: d['juegos'].append('torre-gelatina'))
+        informe, ok = self.p.ejecutar()
+        self.assertTrue(ok, informe)
+        self.p.regenerar_sitio()
+
+        def razones():
+            ctx, plan, problemas = self.p.plan('torre-gelatina', solo={'sitio-propio'})
+            self.assertEqual(problemas, [])
+            return nucleo.compuertas(ctx, plan, problemas, self.p.reloj())
+        self.assertTrue(any('ritmo' in x for x in razones()))
+        self.p.politica(lambda d: d['ritmo'].update(excepcion={'juegos': ['otro-juego'], 'origen': 'Max, prueba'}))
+        self.assertTrue(any('ritmo' in x for x in razones()), 'una excepción para otro juego no debe abrir la pausa de este')
+        self.p.politica(lambda d: d['ritmo'].update(excepcion={'juegos': ['torre-gelatina'], 'origen': ''}))
+        self.assertTrue(any('ritmo' in x for x in razones()), 'una excepción sin origen anotado no vale')
+        self.p.politica(lambda d: d['ritmo'].update(excepcion={'juegos': ['torre-gelatina'], 'origen': 'Max, prueba'}))
+        self.assertEqual(razones(), [])
+
+    def test_la_excepcion_tambien_deja_salir_en_crudo_sin_el_nivel_minimo_pero_no_el_resto_de_la_calidad(self):
+        from unittest import mock
+        self.p.editar('publicacion/sitio.json', lambda d: d['juegos'].append('torre-gelatina'))
+        self.p.regenerar_sitio()
+        falso = ['calidad: este juego está en el nivel 1 y el motor exige al menos el 5 (uno más que el mejor juego ya publicado). Falta → nivel 2: accesible',
+                 'motor: el informe de pruebas del motor ya no está vigente']
+
+        def razones():
+            ctx, plan, problemas = self.p.plan('torre-gelatina', solo={'sitio-propio'})
+            self.assertEqual(problemas, [])
+            with mock.patch('motor.compuerta', return_value=list(falso)):
+                return nucleo.compuertas(ctx, plan, problemas, self.p.reloj())
+        r = razones()
+        self.assertTrue(any(x.startswith('calidad:') for x in r) and any(x.startswith('motor:') for x in r), r)
+        self.p.politica(lambda d: d['ritmo'].update(excepcion={'juegos': ['torre-gelatina'], 'origen': 'Max, prueba'}))
+        r = razones()
+        self.assertFalse(any(x.startswith('calidad:') for x in r), 'en crudo no se exige el nivel mínimo')
+        self.assertTrue(any(x.startswith('motor:') for x in r), 'lo demás de la calidad del motor sigue exigiéndose')
+
+    def test_un_juego_nuevo_no_sale_sin_pasar_por_la_maquina_de_bots_pero_los_heredados_si(self):
+        def razones():
+            ctx, plan, problemas = self.p.plan(JUEGO, solo={'sitio-propio'})
+            return nucleo.compuertas(ctx, plan, problemas, self.p.reloj())
+        self.assertFalse(any(x.startswith('bots:') for x in razones()), 'un juego heredado salió antes de que existiera la máquina de bots')
+        self.p.editar('motor/piso.json', lambda d: d.update(heredados=[]))
+        r = razones()
+        self.assertTrue(any(x.startswith('bots:') and 'bots.js' in x for x in r), r)
 
     def test_ejecutar_se_niega_si_hay_razones(self):
         self.p.editar('publicacion/sitio.json', lambda d: d.update(contacto=''))
@@ -1137,6 +1196,104 @@ class PruebasPaginasDeDifusion(Base):
             self.assertIn('%s/prensa/index.html' % l, nombres)
 
 
+class PruebasCabeceraIconosYMarco(Base):
+    """Lo básico de cualquier sitio: ícono en la pestaña, logo con el nombre que regresa al inicio en todas las páginas (también dentro del juego) y un menú corto."""
+
+    IDIOMAS = ('es', 'en', 'zh')
+
+    def leer(self, rel):
+        return (self.p.raiz / 'dist' / 'sitio' / rel).read_text(encoding='utf-8')
+
+    def paginas_del_sitio(self, l):
+        return ['%s/index.html' % l, '%s/privacidad/index.html' % l, '%s/novedades/index.html' % l, '%s/prensa/index.html' % l, '%s/juegos/%s/index.html' % (l, JUEGO)]
+
+    def test_toda_pagina_declara_los_iconos_y_el_color_del_navegador(self):
+        todas = ['index.html', '404.html', 'jugar/%s/index.html' % JUEGO] + [r for l in self.IDIOMAS for r in self.paginas_del_sitio(l)]
+        for rel in todas:
+            html = self.leer(rel)
+            for linea in gen.ICONOS_CAB:
+                self.assertIn(linea, html, rel)
+        v = gen.ICONOS_V
+        self.assertRegex(v, r'^[0-9a-f]{8}$', 'la versión sale del dibujo del ícono')
+        self.assertIn('<link rel="icon" href="/favicon.ico?v=%s" sizes="32x32">' % v, gen.ICONOS_CAB, 'Safari no usa SVG en la pestaña: necesita el .ico')
+        self.assertIn('<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=%s">' % v, gen.ICONOS_CAB, 'y un PNG de 32 px, lo más seguro en la pestaña de Safari')
+        self.assertIn('<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=%s">' % v, gen.ICONOS_CAB)
+        self.assertIn('<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=%s">' % v, gen.ICONOS_CAB, 'cada ícono lleva la versión: Safari recuerda por página lo que encontró y con una dirección nueva vuelve a pedirlo')
+
+    def test_los_iconos_declarados_existen_son_los_de_marca_y_el_manifiesto_es_valido(self):
+        dist = self.p.raiz / 'dist' / 'sitio'
+        for ruta in ('favicon.ico', 'favicon-16.png', 'favicon-32.png', 'favicon.svg', 'apple-touch-icon.png', 'manifest.webmanifest'):
+            self.assertTrue((dist / ruta).is_file(), ruta)
+        for nombre in gen.ARCHIVOS_ICONO:
+            self.assertEqual((dist / nombre).read_bytes(), (self.p.raiz / 'marca' / 'iconos' / nombre).read_bytes(), nombre)
+        manifiesto = json.loads(self.leer('manifest.webmanifest'))
+        self.assertEqual((manifiesto['name'], manifiesto['start_url']), ('Taller Gelatina', '/'))
+        self.assertEqual({i['purpose'] for i in manifiesto['icons']}, {'any', 'maskable'})
+        for icono in manifiesto['icons']:
+            lado = int(icono['sizes'].split('x')[0])
+            self.assertEqual(gen.dimensiones(dist / icono['src'].lstrip('/')), (lado, lado), icono['src'])
+        self.assertEqual(gen.dimensiones(dist / 'apple-touch-icon.png'), (180, 180))
+        self.assertEqual((gen.dimensiones(dist / 'favicon-16.png'), gen.dimensiones(dist / 'favicon-32.png')), ((16, 16), (32, 32)))
+
+    def test_las_paginas_tienen_logo_con_nombre_que_enlaza_al_inicio_y_menu_corto(self):
+        for l in self.IDIOMAS:
+            for rel in self.paginas_del_sitio(l):
+                with self.subTest(rel):
+                    html = self.leer(rel)
+                    cab = re.search(r'<header class="alto">.*?</header>', html, re.S).group(0)
+                    self.assertTrue(cab.startswith('<header class="alto"><a class="marca" href="/%s/"><svg' % l), cab[:120])
+                    self.assertIn('<span>Taller Gelatina</span></a>', cab)
+                    self.assertIn("aria-hidden='true'", cab)
+                    self.assertIn("<clipPath id='cph'>", cab, 'el logo es la mascota (corona y capa), no la gelatina simple')
+                    self.assertNotIn("role='img'", cab, 'el logo es decorativo: el nombre ya está escrito al lado')
+                    self.assertIn('<nav class="menu"', cab)
+                    self.assertIn('href="/%s/"' % l, cab)
+                    self.assertIn('href="/%s/novedades/"' % l, cab)
+        es_inicio, es_novedades = self.leer('es/index.html'), self.leer('es/novedades/index.html')
+        self.assertIn('<a href="/es/" aria-current="page">Juegos</a>', es_inicio)
+        self.assertNotIn('aria-current="page">Novedades', es_inicio)
+        self.assertIn('<a href="/es/novedades/" aria-current="page">Novedades</a>', es_novedades)
+        self.assertNotIn('aria-current="page">Juegos', es_novedades)
+
+    def test_la_pagina_404_tiene_logo_con_salida_al_inicio(self):
+        html = self.leer('404.html')
+        self.assertIn('<a class="marca" href="/es/"><svg', html)
+
+    def test_el_juego_se_sirve_intacto_en_su_ruta_y_dentro_de_un_marco_con_el_logo(self):
+        crudo = (self.p.raiz / 'dist' / 'sitio' / 'jugar' / JUEGO / 'juego' / 'index.html').read_bytes()
+        self.assertEqual(crudo, (self.p.raiz / 'salida' / JUEGO / 'index.html').read_bytes(), 'el juego sale byte por byte como lo construyó la fábrica')
+        marco = self.leer('jugar/%s/index.html' % JUEGO)
+        self.assertIn('<header class="barra"><a class="marca" id="marca" href="/es/"><svg', marco)
+        self.assertIn('id="todos" href="/es/" title="Todos los juegos" aria-label="Cerrar el juego y volver a todos los juegos">', marco)
+        self.assertIn('<span id="cerrar">Cerrar</span></a></header>', marco, 'el botón de salida dice Cerrar y se ve como botón (✕), no solo como un enlace discreto')
+        self.assertIn('"cerrar": "Close"', marco)
+        self.assertIn('"cerrar": "关闭"', marco)
+        self.assertIn('<meta name="robots" content="noindex">', marco)
+        for l in self.IDIOMAS:
+            self.assertIn('"inicio": "/%s/"' % l, marco, 'la barra sabe volver al inicio en cada idioma')
+        self.assertIn("f.src='/jugar/'+id+'/juego/'+location.search", marco, 'el idioma pedido en la dirección le llega al juego')
+        self.assertIn('<noscript><iframe src="/jugar/%s/juego/"' % JUEGO, marco, 'sin JavaScript el juego se ve igual')
+        self.assertNotIn('GGX_CONFIG', marco, 'el marco no copia el juego: lo carga')
+        self.assertIn('class="jugando"', marco)
+
+    def test_la_ruta_que_cuenta_las_visitas_del_juego_sigue_siendo_la_del_marco(self):
+        import metricas
+        self.assertTrue(metricas._JUEGO_RE.match('/jugar/%s/' % JUEGO))
+        self.assertFalse(metricas._JUEGO_RE.match('/jugar/%s/juego/' % JUEGO), 'el juego dentro del marco no se cuenta dos veces')
+
+    def test_iconos_viejos_o_faltantes_detienen_el_sitio(self):
+        (self.p.raiz / 'marca' / 'iconos' / 'FUENTE.txt').write_text('0' * 64 + '\n', encoding='utf-8')
+        with self.assertRaises(gen.ErrorSitio) as e:
+            gen.generar(self.p.raiz)
+        self.assertIn('iconos', str(e.exception))
+        dibujos = (self.p.raiz / 'marca' / 'icono.svg').read_bytes() + (self.p.raiz / 'marca' / 'icono-grande.svg').read_bytes()
+        (self.p.raiz / 'marca' / 'iconos' / 'FUENTE.txt').write_text(hashlib.sha256(dibujos).hexdigest() + '\n', encoding='utf-8')
+        (self.p.raiz / 'marca' / 'iconos' / 'apple-touch-icon.png').unlink()
+        with self.assertRaises(gen.ErrorSitio) as e:
+            gen.generar(self.p.raiz)
+        self.assertIn('apple-touch-icon.png', str(e.exception))
+
+
 class PruebasPerfiles(Base):
     """Avatar, banner y textos de las cuentas de bot: caben en cada red, dicen que son bot y no publican datos privados."""
 
@@ -1452,7 +1609,7 @@ def idea(iid, genero, verbo, objetivo, entrada, progresion, riesgo='medio', cost
 
 # Un género que la fábrica todavía no tiene: las pruebas de rumbo lo usan como «idea nueva» frente a los juegos reales de juegos/.
 # Cuando se construya un juego con ese género, hay que cambiarlo aquí por otro que siga sin existir.
-GENERO_SIN_CONSTRUIR = ('idle-incremental', 'elegir', 'construir-algo')
+GENERO_SIN_CONSTRUIR = ('aventura-narrativa', 'elegir', 'descubrir')
 
 # dos ideas que comparten rasgos, una con guerreros-gelatina y la otra con torre-gelatina, y por lo demás iguales
 IDEA_COMO_GUERREROS = idea('cercana-a-guerreros', 'tiro-arcade', 'colocar', 'sobrevivir', ['arrastrar'], 'niveles-con-oro')
@@ -1559,6 +1716,101 @@ class PruebasCalendario(Base):
         self.assertTrue(r['facets'])
         entrada = [e for e in self.p.libro() if e['accion'] == 'calendario:hoy:bluesky'][0]
         self.assertEqual((entrada['resultado'], entrada['lanzamiento'], entrada['tipo']), ('ok', False, 'post'))
+
+    # --- reserva perenne: aprobada una vez, el calendario solo decide el día ---
+
+    def perenne(self, id, orden=100, **extra):
+        d = self.item(id, perenne=True, orden=orden, texto='Dato eterno de la Gelatina (' + id + ').\n\nJuega gratis: {enlace}\n{ia}')
+        del d['no_antes_de']
+        d.update(extra)
+        return d
+
+    def test_una_perenne_espera_en_reserva_y_solo_sale_cuando_no_hay_nada_para_hoy(self):
+        self.escribir(self.item('hoy'), self.perenne('p1'))
+        self.assertEqual(self.estados(), {'hoy': 'sin aprobar', 'p1': 'sin aprobar'})
+        self.assertEqual(sorted(self.aprobar_todo()), ['hoy', 'p1'], 'la reserva se aprueba con el mismo lote y la misma huella')
+        self.assertEqual(self.estados(), {'hoy': 'lista', 'p1': 'en reserva'})
+        informe, ok = self.correr()
+        self.assertTrue(ok)
+        self.assertEqual(len(self.posts()), 1)
+        self.assertIn('Conoce a las Leyendas (hoy)', json.loads(self.posts()[0]['cuerpo'])['record']['text'])
+        self.p.reloj.avanzar(days=1)
+        self.assertEqual(self.estados(), {'hoy': 'hecha', 'p1': 'lista'})
+        informe, ok = self.correr()
+        self.assertTrue(ok)
+        self.assertEqual(len(self.posts()), 2)
+        r = json.loads(self.posts()[1]['cuerpo'])['record']
+        self.assertIn('Dato eterno de la Gelatina (p1)', r['text'])
+        self.assertEqual(r['embed']['images'][0]['alt'], 'Tarjeta con Zeus, una gelatina azul con un rayo dorado.')
+
+    def test_una_perenne_sin_aprobar_no_sale_nunca_y_su_huella_no_depende_del_dia(self):
+        self.escribir(self.perenne('p1'))
+        self.assertEqual(self.estados(), {'p1': 'sin aprobar'})
+        informe, ok = self.correr()
+        self.assertTrue(ok)
+        self.assertEqual(self.posts(), [])
+        huella = self.cal.estado(self.p.raiz, self.hoy)[0]['huella']
+        self.aprobar_todo()
+        self.p.reloj.avanzar(days=9)
+        linea = self.cal.estado(self.p.raiz, self.hoy)[0]
+        self.assertEqual((linea['huella'], linea['estado']), (huella, 'lista'), 'pasan los días y lo aprobado sigue siendo exactamente lo mismo; nunca «vence»')
+
+    def test_sale_una_perenne_por_dia_y_en_su_orden(self):
+        self.escribir(self.perenne('b', orden=2), self.perenne('a', orden=1), self.perenne('c', orden=3))
+        self.aprobar_todo()
+        self.assertEqual(self.estados(), {'a': 'lista', 'b': 'en reserva', 'c': 'en reserva'})
+        self.correr()
+        self.correr()      # la misma jornada otra vez: no sale una segunda
+        self.assertEqual(len(self.posts()), 1)
+        self.assertIn('(a)', json.loads(self.posts()[0]['cuerpo'])['record']['text'])
+        self.assertEqual(self.estados(), {'a': 'hecha', 'b': 'en reserva', 'c': 'en reserva'})
+        self.p.reloj.avanzar(days=1)
+        self.correr()
+        self.assertIn('(b)', json.loads(self.posts()[1]['cuerpo'])['record']['text'])
+
+    def test_una_publicacion_con_fecha_siempre_va_antes_que_la_reserva(self):
+        self.escribir(self.perenne('p1', orden=1), self.item('fechada'))
+        self.aprobar_todo()
+        self.assertEqual(self.estados(), {'fechada': 'lista', 'p1': 'en reserva'})
+        self.correr()
+        self.assertIn('(fechada)', json.loads(self.posts()[0]['cuerpo'])['record']['text'])
+        self.assertEqual(len(self.posts()), 1)
+
+    def test_un_envio_en_duda_frena_a_la_reserva(self):
+        self.escribir(self.item('dudosa'), self.perenne('p1'))
+        self.aprobar_todo()
+        with open(self.p.raiz / 'publicacion' / 'libro.jsonl', 'a', encoding='utf-8') as f:
+            f.write(json.dumps({'accion': 'calendario:dudosa:bluesky', 'canal': 'bluesky', 'tipo': 'post', 'juego': JUEGO, 'resultado': 'incierto', 'ts': '2026-11-21T10:00:00Z'}) + '\n')
+        self.assertEqual(self.estados(), {'dudosa': 'en duda', 'p1': 'en reserva'})
+        self.correr()
+        self.assertEqual(self.posts(), [])
+
+    def test_una_perenne_con_fecha_o_con_un_anio_tiene_problemas_y_no_se_aprueba(self):
+        self.escribir(self.perenne('p1', no_antes_de='2026-12-01'), self.perenne('p2', texto='Desde 2026 con delirios.\n{enlace}\n{ia}'), self.perenne('p3', orden=True))
+        self.assertEqual(self.estados(), {'p1': 'con problemas', 'p2': 'con problemas', 'p3': 'con problemas'})
+        problemas = ' | '.join(' '.join(l['problemas']) for l in self.cal.estado(self.p.raiz, self.hoy))
+        self.assertIn('no lleva «no_antes_de»', problemas)
+        self.assertIn('no menciona años ni fechas', problemas)
+        self.assertIn('«orden» debe ser un número entero', problemas)
+        with self.assertRaises(self.cal.ErrorCalendario):
+            self.cal.aprobar(self.p.raiz, self.hoy, 'a' * 16)
+
+    def test_cambiar_una_perenne_ya_aprobada_la_devuelve_a_aprobacion(self):
+        self.escribir(self.perenne('p1'))
+        self.aprobar_todo()
+        self.assertEqual(self.estados(), {'p1': 'lista'})
+        self.escribir(self.perenne('p1', alt='Otro texto alternativo.'))
+        self.assertEqual(self.estados(), {'p1': 'cambió tras aprobar'})
+        self.correr()
+        self.assertEqual(self.posts(), [])
+
+    def test_la_huella_de_una_publicacion_con_fecha_no_cambia_por_existir_la_reserva(self):
+        self.escribir(self.item('uno'))
+        ctx, accion, problemas = self.cal.armar(self.p.raiz, self.item('uno'))
+        self.assertEqual(problemas, [])
+        self.assertEqual(sorted(accion['datos']), ['alt', 'idioma', 'imagen', 'no_antes_de', 'texto'], 'solo las perennes llevan la marca «perenne»')
+        ctx, accion, _ = self.cal.armar(self.p.raiz, self.perenne('p'))
+        self.assertEqual((accion['datos']['no_antes_de'], accion['datos']['perenne']), ('perenne', True))
 
     # --- resultados: likes, reposts y respuestas de lo ya publicado ---
 
@@ -1811,8 +2063,9 @@ class PruebasCalendarioReal(unittest.TestCase):
                     ancho, alto = im.size
                     self.assertTrue(1000 <= ancho <= 2000 and 1.2 <= ancho / alto <= 2.0, 'una imagen de publicación mide 1000–2000 px de ancho y es apaisada (hoy %dx%d)' % im.size)
                 self.assertNotIn('Hecho con ayuda de IA', l['accion']['datos']['texto'])   # ia: false (decisión del dueño); el perfil y el sitio lo dicen
-        fechas = [l['fecha'] for l in lineas]
+        fechas = [l['fecha'] for l in lineas if l['fecha']]   # las perennes no tienen fecha: su día lo decide el calendario
         self.assertEqual(fechas, sorted(fechas))
+        self.assertEqual([bool(l.get('perenne')) for l in lineas], sorted(bool(l.get('perenne')) for l in lineas))   # y van después de las que sí la tienen
 
     def test_la_tarea_diaria_existe_y_solo_publica_lo_aprobado(self):
         yml = (RAIZ / '.github' / 'workflows' / 'calendario.yml').read_text(encoding='utf-8')
@@ -2087,13 +2340,13 @@ class PruebasRumbo(BaseMetricas):
 
     def test_explorar_prefiere_lo_nuevo_barato_y_con_menos_riesgo_de_clon(self):
         self.ideas([idea('cara-y-arriesgada', *GENERO_SIN_CONSTRUIR, ['toque'], 'desbloqueos', riesgo='alto', costo='alto'),
-                    idea('barata-y-segura', 'sandbox-creativo', 'dibujar', 'descubrir', ['arrastrar'], 'desbloqueos', riesgo='bajo', costo='bajo'),
-                    idea('media', 'puzzle-fisico', 'apuntar', 'resolver-nivel', ['apuntar-y-disparar'], 'niveles-fijos')])
+                    idea('barata-y-segura', 'puzzle-palabras', 'conectar', 'aprender', ['arrastrar'], 'desbloqueos', riesgo='bajo', costo='bajo'),
+                    idea('media', 'cartas', 'combinar', 'resolver-nivel', ['clic'], 'campana')])
         self.assertEqual([c['id'] for c in self.recomendar()['ranking']], ['barata-y-segura', 'media', 'cara-y-arriesgada'])
 
     def test_explorar_prefiere_los_rasgos_que_la_fabrica_todavia_no_tiene(self):
         self.ideas([idea('repite-rasgos', 'tiro-arcade', 'colocar', 'sobrevivir', ['toque'], 'niveles-con-oro'),
-                    idea('rasgos-nuevos', 'tiro-arcade', 'apuntar', 'puntaje-maximo', ['apuntar-y-disparar'], 'niveles-fijos')])
+                    idea('rasgos-nuevos', 'tiro-arcade', 'esquivar', 'puntaje-maximo', ['inclinar'], 'oleadas')])
         orden = [c['id'] for c in self.recomendar()['ranking']]
         self.assertEqual(orden, ['rasgos-nuevos', 'repite-rasgos'])
 
@@ -2326,6 +2579,265 @@ class PruebasAnaliticaEnElSitio(BaseMetricas):
         self.p.regenerar_sitio()
         despues = {str(r.relative_to(self.raiz / 'dist' / 'sitio')): r.read_bytes() for r in (self.raiz / 'dist' / 'sitio').rglob('*') if r.is_file()}
         self.assertEqual(sorted(k for k in antes if antes[k] != despues.get(k)), ['en/privacidad/index.html', 'es/privacidad/index.html', 'zh/privacidad/index.html'])
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Comprobar solo qué pasó con un envío en duda (publicacion/comprobar.py)
+# ---------------------------------------------------------------------------------------------------------------------
+
+DID = 'did:plc:abc123'
+TEXTO_DUDOSO = 'Un post que quedó en duda https://taller-gelatina.pages.dev/es/'
+ACCION_DUDOSA = 'demo:1.0.0:bluesky:post'
+FEED = 'https://public.api.bsky.app/xrpc/app.bsky.feed.getAuthorFeed'
+
+
+class PruebasComprobarEnvios(Base):
+    """El comprobador solo lee la cuenta pública. Concluye «salió» con pruebas y «no salió» con muchas más; si no puede, la duda sigue."""
+
+    def setUp(self):
+        super().setUp()
+        self.t0 = datetime.datetime(2026, 11, 20, 15, 0, tzinfo=datetime.timezone.utc)
+        self.libro = nucleo.Libro(self.p.raiz / 'publicacion' / 'libro.jsonl')
+        self.red = Red()
+
+    def iso(self, t):
+        return t.strftime('%Y-%m-%dT%H:%M:%S.000Z')
+
+    def post(self, rkey, texto, creado, autor=DID):
+        return {'post': {'uri': 'at://%s/app.bsky.feed.post/%s' % (autor, rkey), 'author': {'did': autor}, 'record': {'text': texto, 'createdAt': self.iso(creado)}}}
+
+    def feed(self, *posts, cursor=None):
+        cuerpo = {'feed': list(posts)}
+        if cursor:
+            cuerpo['cursor'] = cursor
+        self.red.al('GET', FEED, resp(200, cuerpo))
+
+    def ancla(self, dias=1):
+        """Un post anterior que sí salió: fila «ok» con su referencia."""
+        self.libro.agregar(self.t0 - datetime.timedelta(days=dias), accion='viejo:1:bluesky:post', canal='bluesky', tipo='post', juego='x', version='1', huella='h',
+                           lanzamiento=False, resultado='ok', detalle='post creado', ref='at://%s/app.bsky.feed.post/3kviejo' % DID)
+        return self.post('3kviejo', 'Un post de antes', self.t0 - datetime.timedelta(days=dias))
+
+    def duda(self, canal='bluesky', accion=ACCION_DUDOSA, con_cuenta=True, ts=None, texto=TEXTO_DUDOSO):
+        campos = dict(accion=accion, canal=canal, tipo='post', juego='demo', version='1.0.0', huella='h', lanzamiento=False, resultado='incierto', detalle='sin respuesta')
+        if con_cuenta:
+            campos.update(did=DID, texto_sha256=nucleo.sha256_texto(texto))
+        self.libro.agregar(ts or self.t0, **campos)
+
+    def resolver(self, despues=datetime.timedelta(hours=1), accion=None):
+        from publicacion import comprobar
+        return comprobar.resolver_en_duda(self.libro, self.red, self.t0 + despues, accion)
+
+    def estado(self, informe):
+        return [r['estado'] for r in informe]
+
+    def filas(self):
+        return self.libro.entradas()
+
+    # --- qué anota el libro cuando un post queda en duda --------------------------------------------------------------
+
+    def test_un_post_en_duda_anota_la_cuenta_y_el_hash_del_texto(self):
+        self.p.red.al('POST', 'https://bsky.social/xrpc/com.atproto.repo.createRecord', red.ErrorRed('timeout'))
+        self.p.ejecutar()
+        ctx, plan, _ = self.p.plan()
+        texto = [a for a in plan['acciones'] if a['canal'] == 'bluesky'][0]['datos']['texto']
+        fila = [e for e in self.p.libro() if e['resultado'] == 'incierto'][0]
+        self.assertEqual(fila['did'], 'did:plc:abc123')
+        self.assertEqual(fila['texto_sha256'], nucleo.sha256_texto(texto))
+        ok = [e for e in self.p.libro() if e['canal'] == 'bluesky' and e['resultado'] == 'ok']
+        self.assertEqual(ok, [])
+
+    def test_los_posts_que_salen_tambien_anotan_el_hash_y_nunca_un_secreto(self):
+        self.p.ejecutar()
+        fila = [e for e in self.p.libro() if e['canal'] == 'bluesky'][0]
+        self.assertEqual(fila['resultado'], 'ok')
+        self.assertEqual(len(fila['texto_sha256']), 64)
+        for secreto in (v for v in SECRETOS.values() if 'SECRETO' in v):     # las direcciones públicas (como la instancia de Mastodon) sí pueden aparecer
+            self.assertNotIn(secreto, self.p.texto_libro())
+
+    # --- «salió» ------------------------------------------------------------------------------------------------------
+
+    def test_si_el_post_esta_en_la_cuenta_se_da_por_hecho_con_su_referencia(self):
+        self.ancla()
+        self.duda()
+        self.feed(self.post('3knuevo', TEXTO_DUDOSO, self.t0 - datetime.timedelta(seconds=40)), self.post('3kviejo', 'Un post de antes', self.t0 - datetime.timedelta(days=1)))
+        inf = self.resolver()
+        self.assertEqual(self.estado(inf), ['salio'])
+        ultima = self.libro.ultima(ACCION_DUDOSA)
+        self.assertEqual((ultima['resultado'], ultima['ref']), ('ok', 'at://%s/app.bsky.feed.post/3knuevo' % DID))
+        self.assertEqual(ultima['url'], 'https://bsky.app/profile/%s/post/3knuevo' % DID)
+        self.assertIn('comprobación automática', ultima['detalle'])
+        self.assertTrue(self.libro.hecho(ACCION_DUDOSA) and not self.libro.incierto(ACCION_DUDOSA))
+
+    def test_si_aparece_se_da_por_hecho_aunque_el_intento_sea_reciente(self):
+        self.duda()
+        self.feed(self.post('3knuevo', TEXTO_DUDOSO, self.t0 - datetime.timedelta(seconds=30)))
+        inf = self.resolver(despues=datetime.timedelta(minutes=2))
+        self.assertEqual(self.estado(inf), ['salio'])
+
+    def test_solo_lee_la_cuenta_publica_sin_claves_ni_escrituras(self):
+        self.duda()
+        self.feed(self.post('3knuevo', TEXTO_DUDOSO, self.t0 - datetime.timedelta(seconds=30)))
+        self.resolver()
+        self.assertEqual(len(self.red.llamadas), 1)
+        c = self.red.llamadas[0]
+        self.assertEqual(c['metodo'], 'GET')
+        self.assertTrue(c['url'].startswith(FEED + '?actor=' + DID))
+        self.assertNotIn('Authorization', c['cab'])
+        self.assertIsNone(c['cuerpo'])
+
+    def test_lo_resuelto_a_mano_o_solo_deja_el_mismo_efecto_en_el_calendario(self):
+        self.p.red.al('POST', 'https://bsky.social/xrpc/com.atproto.repo.createRecord', red.ErrorRed('timeout'))
+        self.p.ejecutar()
+        _, plan, _ = self.p.plan()
+        texto = [a for a in plan['acciones'] if a['canal'] == 'bluesky'][0]['datos']['texto']
+        self.red.al('GET', FEED, resp(200, {'feed': [self.post('3kauto', texto, self.p.reloj() - datetime.timedelta(seconds=20))]}))
+        from publicacion import comprobar
+        inf = comprobar.resolver_en_duda(self.libro, self.red, self.p.reloj() + datetime.timedelta(hours=1))
+        self.assertEqual(self.estado(inf), ['salio'])
+        self.p.red = Red.todo_bien()
+        informe, ok = self.p.ejecutar()
+        self.assertTrue(ok, informe)
+        self.assertEqual(self.p.red.a('POST', 'https://bsky.social/xrpc/com.atproto.repo.createRecord'), [])   # no se repite el post
+
+    def test_un_repost_o_un_texto_igual_de_otro_momento_no_cuenta(self):
+        ancla = self.ancla()
+        self.duda()
+        self.feed(self.post('3kajeno', TEXTO_DUDOSO, self.t0 - datetime.timedelta(seconds=30), autor='did:plc:otra'),
+                  self.post('3kantes', TEXTO_DUDOSO, self.t0 - datetime.timedelta(hours=3)), ancla)
+        inf = self.resolver()
+        self.assertEqual(self.estado(inf), ['no-salio'])
+
+    # --- «no salió» ---------------------------------------------------------------------------------------------------
+
+    def test_no_salio_solo_con_lectura_completa_y_un_post_anterior_visible(self):
+        ancla = self.ancla()
+        self.duda()
+        self.feed(ancla)
+        inf = self.resolver()
+        self.assertEqual(self.estado(inf), ['no-salio'])
+        ultima = self.libro.ultima(ACCION_DUDOSA)
+        self.assertEqual(ultima['resultado'], 'descartado')
+        self.assertFalse(self.libro.incierto(ACCION_DUDOSA) or self.libro.hecho(ACCION_DUDOSA))
+
+    def test_un_intento_de_menos_de_30_minutos_sigue_en_duda(self):
+        ancla = self.ancla()
+        self.duda()
+        self.feed(ancla)
+        inf = self.resolver(despues=datetime.timedelta(minutes=10))
+        self.assertEqual(self.estado(inf), ['sigue-en-duda'])
+        self.assertTrue(self.libro.incierto(ACCION_DUDOSA))
+
+    def test_sin_un_post_anterior_que_pruebe_la_lectura_no_se_concluye_que_no_salio(self):
+        self.duda()
+        self.feed()                                   # cuenta «vacía»: ¿no salió, o la lectura no es de esta cuenta?
+        inf = self.resolver()
+        self.assertEqual(self.estado(inf), ['sigue-en-duda'])
+        self.assertIn('mirar la cuenta', inf[0]['motivo'])
+
+    def test_si_la_lectura_no_muestra_un_post_que_si_salio_no_se_fia_de_ella(self):
+        self.ancla()
+        self.duda()
+        self.feed(self.post('3kotro', 'Otro post', self.t0 - datetime.timedelta(days=2)))
+        inf = self.resolver()
+        self.assertEqual(self.estado(inf), ['sigue-en-duda'])
+        self.assertIn('no me fío', inf[0]['motivo'])
+
+    def test_una_lectura_que_no_llega_hasta_antes_del_intento_no_concluye(self):
+        ancla = self.ancla()
+        self.duda()
+        recientes = [self.post('3k%d' % i, 'post %d' % i, self.t0 - datetime.timedelta(minutes=10 + i)) for i in range(3)]
+        self.feed(*recientes, cursor='sigue')        # hay más páginas y todo lo leído es posterior a la ventana
+        inf = self.resolver()
+        self.assertEqual(self.estado(inf), ['sigue-en-duda'])
+        self.assertEqual(len(self.red.a('GET', FEED)), 3)    # se detiene en el tope de páginas
+        self.assertIn('no llegó hasta antes del intento', inf[0]['motivo'])
+        self.assertIsNotNone(ancla)
+
+    def test_un_envio_descartado_una_vez_no_se_descarta_otra_vez_solo(self):
+        ancla = self.ancla()
+        self.duda()
+        self.libro.agregar(self.t0 + datetime.timedelta(minutes=1), accion=ACCION_DUDOSA, canal='bluesky', tipo='post', resultado='descartado', detalle='resuelto por la comprobación automática: no salió')
+        self.duda(ts=self.t0 + datetime.timedelta(hours=2))
+        self.feed(ancla)
+        inf = self.resolver(despues=datetime.timedelta(hours=5))
+        self.assertEqual(self.estado(inf), ['sigue-en-duda'])
+        self.assertIn('ya se descartó una vez', inf[0]['motivo'])
+
+    # --- cuando no se puede, la duda sigue y no se anota nada -----------------------------------------------------------
+
+    def test_sin_red_o_con_error_del_servicio_la_duda_sigue_sin_anotar_nada(self):
+        self.ancla()
+        self.duda()
+        antes = self.libro.ruta.read_text(encoding='utf-8')
+        for respuesta in (red.ErrorRed('timeout'), resp(500), resp(200, {'otra': 'cosa'})):
+            self.red = Red()
+            self.red.al('GET', FEED, respuesta)
+            inf = self.resolver()
+            self.assertEqual(self.estado(inf), ['sigue-en-duda'], respuesta)
+        self.assertEqual(self.libro.ruta.read_text(encoding='utf-8'), antes)
+
+    def test_un_envio_anterior_a_este_comprobador_no_se_adivina(self):
+        self.duda(con_cuenta=False)
+        inf = self.resolver()
+        self.assertEqual(self.estado(inf), ['sigue-en-duda'])
+        self.assertEqual(self.red.llamadas, [])
+        self.assertIn('anterior a este comprobador', inf[0]['motivo'])
+
+    def test_un_canal_sin_comprobador_sigue_en_duda_sin_tocar_la_red(self):
+        self.duda(canal='mastodon', accion='demo:1:mastodon:post')
+        inf = self.resolver()
+        self.assertEqual(self.estado(inf), ['sigue-en-duda'])
+        self.assertEqual(self.red.llamadas, [])
+
+    def test_pedir_una_accion_que_no_esta_en_duda_es_un_error(self):
+        with self.assertRaises(nucleo.ErrorPublicacion):
+            self.resolver(accion='no-existe')
+
+    def test_varios_envios_en_duda_se_resuelven_cada_uno(self):
+        ancla = self.ancla()
+        self.duda()
+        self.duda(accion='demo2:1:bluesky:post', texto='Otro texto', ts=self.t0 + datetime.timedelta(minutes=5))
+        self.feed(self.post('3kdos', 'Otro texto', self.t0 + datetime.timedelta(minutes=5, seconds=-30)), ancla)
+        inf = {r['accion']: r['estado'] for r in self.resolver(despues=datetime.timedelta(hours=2))}
+        self.assertEqual(inf, {ACCION_DUDOSA: 'no-salio', 'demo2:1:bluesky:post': 'salio'})
+
+    # --- verificar la lectura (solo lectura) -----------------------------------------------------------------------------
+
+    def test_verificar_lee_el_ultimo_post_que_si_salio(self):
+        from publicacion import comprobar
+        ancla = self.ancla()
+        self.feed(ancla)
+        estado, texto = comprobar.verificar(self.red, self.libro.entradas())
+        self.assertEqual(estado, 'ok', texto)
+        self.red = Red()
+        self.feed(self.post('3kotro', 'Otro post', self.t0))
+        self.assertEqual(comprobar.verificar(self.red, self.libro.entradas())[0], 'falla')
+        self.red = Red()
+        self.red.al('GET', FEED, red.ErrorRed('sin conexión'))
+        self.assertEqual(comprobar.verificar(self.red, self.libro.entradas())[0], 'falla')
+        self.assertEqual(comprobar.verificar(self.red, [])[0], 'inconcluso')
+
+    # --- la línea de comandos ---------------------------------------------------------------------------------------------
+
+    def fabrica(self, *args):
+        return subprocess.run([sys.executable, '-I', str(self.p.raiz / 'fabrica.py'), *args], capture_output=True, text=True,
+                              env={'PYTHONHASHSEED': '3', 'PATH': '/usr/bin:/bin'}, cwd=str(self.p.raiz))
+
+    def test_la_linea_de_comandos_sin_nada_en_duda_no_toca_la_red(self):
+        r = self.fabrica('resolver', '--auto')
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn('nada en duda', r.stdout)
+
+    def test_la_linea_de_comandos_pide_un_envio_que_no_esta_en_duda(self):
+        r = self.fabrica('resolver', '--auto', 'no-existe')
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn('nada que resolver', r.stderr)
+
+    def test_resolver_a_mano_sigue_funcionando(self):
+        r = self.fabrica('resolver', 'x:1:y:z', 'salio')
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn('nada que resolver', r.stderr)
 
 
 if __name__ == '__main__':

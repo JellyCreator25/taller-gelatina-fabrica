@@ -32,9 +32,10 @@ ORDEN_TIPO = {'desplegar': 0, 'avisar': 1, 'post': 2, 'video': 3, 'empujar': 4}
 class ErrorPublicacion(Exception):
     """Una acción falló. incierto=True cuando pudo haberse hecho aunque no haya respuesta (no se reintenta sola)."""
 
-    def __init__(self, mensaje, incierto=False):
+    def __init__(self, mensaje, incierto=False, extra=None):
         super().__init__(mensaje)
         self.incierto = incierto
+        self.extra = dict(extra or {})   # datos sin secretos que sirven para comprobar después qué pasó (por ejemplo la cuenta, «did»)
 
 
 class ErrorPlan(Exception):
@@ -255,6 +256,8 @@ def compuertas(ctx, plan, plan_problemas, ahora):
     sys.path.insert(0, str(ctx.raiz / 'herramientas'))
     import novedad
     import revisar_kit
+    if novedad.es_beta(ctx.spec):
+        p.append('es una beta (estado «beta» en su ficha): un prototipo para probar con bots no se publica; hay que promoverla primero')
     nov = novedad.evaluar(ctx.raiz, ctx.id)
     p += nov['errores']
     for cat in sorted({a['categoria'] for a in plan['acciones']}):
@@ -265,7 +268,15 @@ def compuertas(ctx, plan, plan_problemas, ahora):
     errores, _ = revisar_kit.revisar(ctx.raiz, ctx.id)
     p += ['kit: %s' % e for e in errores]
     import motor as motor_calidad
-    p += motor_calidad.compuerta(ctx.raiz, ctx.spec, ctx.libro.entradas(), ctx.tipo)
+    razones_motor = motor_calidad.compuerta(ctx.raiz, ctx.spec, ctx.libro.entradas(), ctx.tipo)
+    if ctx.tipo == 'lanzamiento' and _con_excepcion(ctx):
+        # La excepción del dueño también deja salir «en crudo» a estos juegos: no se les exige el nivel mínimo (se suben después). El resto de la calidad sigue igual.
+        razones_motor = [r for r in razones_motor if not r.startswith('calidad: este juego está en el nivel')]
+    p += razones_motor
+    if ctx.tipo == 'lanzamiento' and ctx.id not in (motor_calidad._piso(ctx.raiz).get('heredados') or []):
+        # Todo juego nuevo pasa por la máquina de bots, a escala y sin fallas (lo pidió el dueño). Los heredados salieron antes de que existiera.
+        import bots as maquina_de_bots
+        p += maquina_de_bots.compuerta(ctx.raiz, ctx.spec)
     activos = set(ctx.politica.get('canales', []))
     if 'sitio-propio' in activos:
         if _marca_de_ejemplo(ctx.sitio.get('proyecto')):
@@ -280,13 +291,23 @@ def compuertas(ctx, plan, plan_problemas, ahora):
         if not (en_plan or antes):
             p.append('los textos de redes enlazan al sitio propio, pero este juego todavía no está publicado ahí: activa «sitio-propio» en politica.json')
     if ctx.tipo == 'lanzamiento':
-        dias = (ctx.politica.get('ritmo') or {}).get('min_dias_entre_lanzamientos', 0)
+        ritmo = ctx.politica.get('ritmo') or {}
+        dias = ritmo.get('min_dias_entre_lanzamientos', 0)
+        # Excepción del dueño: solo para los juegos que nombra (y con su origen anotado); para cualquier otro la pausa sigue igual.
+        if _con_excepcion(ctx):
+            dias = 0
         otros = [e for e in ctx.libro.entradas() if e.get('lanzamiento') and e.get('resultado') == 'ok' and e.get('juego') != ctx.id and e.get('tipo') == 'desplegar']
         if dias and otros:
             ult = max(_hora(e['ts']) for e in otros)
             if ahora - ult < datetime.timedelta(days=dias):
                 p.append('ritmo: el último lanzamiento fue el %s; la política pide al menos %d días entre juegos nuevos' % (ult.date().isoformat(), dias))
     return p
+
+
+def _con_excepcion(ctx):
+    """True si el dueño dejó a este juego fuera de la pausa entre lanzamientos y del nivel mínimo (publicacion/politica.json → ritmo.excepcion, con su origen anotado)."""
+    excepcion = (ctx.politica.get('ritmo') or {}).get('excepcion') or {}
+    return bool(str(excepcion.get('origen', '')).strip()) and ctx.id in (excepcion.get('juegos') or [])
 
 
 def revisar_ritmo(ctx, accion, ahora):
@@ -325,10 +346,14 @@ def ejecutar(ctx, plan, plan_problemas, aprobar, ent, adaptadores):
         ad = por_canal[acc['canal']]
         base = {'accion': acc['id'], 'canal': acc['canal'], 'tipo': acc['tipo'], 'juego': ctx.id, 'version': ctx.version, 'huella': plan['huella'],
                 'lanzamiento': ctx.tipo == 'lanzamiento'}
+        texto_post = (acc.get('datos') or {}).get('texto')
+        if acc['tipo'] == 'post' and isinstance(texto_post, str):
+            base['texto_sha256'] = sha256_texto(texto_post)   # con esto se puede comprobar después, sin las claves, si ese texto llegó a salir
 
-        def anotar(resultado, detalle='', ref=None, url=None):
+        def anotar(resultado, detalle='', ref=None, url=None, mas=None):
             informe.append({'accion': acc['id'], 'canal': acc['canal'], 'resultado': resultado, 'detalle': detalle})
             extra = {k: v for k, v in (('ref', ref), ('url', url)) if v}
+            extra.update({k: v for k, v in (mas or {}).items() if isinstance(v, (str, int)) and v != ''})
             ctx.libro.agregar(ent.ahora(), resultado=resultado, detalle=detalle, **dict(base, **extra))
         if ctx.libro.hecho(acc['id']):
             informe.append({'accion': acc['id'], 'canal': acc['canal'], 'resultado': 'ya hecho', 'detalle': 'esta misma acción ya salió (libro)'})
@@ -356,7 +381,7 @@ def ejecutar(ctx, plan, plan_problemas, aprobar, ent, adaptadores):
             r = ad.ejecutar(acc, ent, ctx) or {}
             anotar('ok', red.redactar(r.get('detalle', ''), valores), r.get('ref'), r.get('url'))
         except ErrorPublicacion as e:
-            anotar('incierto' if e.incierto else 'error', red.redactar(str(e), valores))
+            anotar('incierto' if e.incierto else 'error', red.redactar(str(e), valores), mas=e.extra if e.incierto else None)
             todo_ok = False
             if acc['categoria'] == 'sitio':
                 break
@@ -368,12 +393,14 @@ def ejecutar(ctx, plan, plan_problemas, aprobar, ent, adaptadores):
     return informe, todo_ok
 
 
-def resolver(libro, accion_id, salio, ahora, quien='persona'):
-    """Una persona dice qué pasó con una acción dudosa. salio=True → se da por hecha; False → se descarta y podrá reintentarse."""
+def resolver(libro, accion_id, salio, ahora, quien='persona', extra=None):
+    """Una persona (o la comprobación automática, publicacion/comprobar.py) dice qué pasó con una acción dudosa.
+    salio=True → se da por hecha; False → se descarta y podrá reintentarse. `extra`: datos que se anotan (por ejemplo ref y url del post hallado)."""
     u = libro.ultima(accion_id)
     if not u or u.get('resultado') != 'incierto':
         raise ErrorPublicacion('«%s» no tiene un resultado dudoso en el libro; nada que resolver' % accion_id)
-    campos = {k: u[k] for k in ('accion', 'canal', 'tipo', 'juego', 'version', 'huella', 'lanzamiento') if k in u}
+    campos = {k: u[k] for k in ('accion', 'canal', 'tipo', 'juego', 'version', 'huella', 'lanzamiento', 'texto_sha256') if k in u}
+    campos.update({k: v for k, v in (extra or {}).items() if v})
     libro.agregar(ahora, resultado='ok' if salio else 'descartado', detalle='resuelto por %s: %s' % (quien, 'sí salió' if salio else 'no salió'), **campos)
 
 

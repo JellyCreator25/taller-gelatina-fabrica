@@ -28,6 +28,11 @@
       "texto": "Módulo «marca»: el sello de la gelatina (entrada, sonido y distintivo) que reconoce a un juego del Taller (declarado en «motor» y llamado por el código del juego).",
       "modulo": "marca",
       "uso": "GGX\\.marca\\."
+    },
+    "retos": {
+      "texto": "Módulo «retos»: reto diario con la misma semilla para todos y un texto corto para compartir el resultado (declarado en «motor» y llamado por el código del juego).",
+      "modulo": "retos",
+      "uso": "GGX\\.retos\\.(registrar|rng|texto|compartir)\\("
     }
   },
   "niveles": [
@@ -65,6 +70,13 @@
       "nombre": "Con marca",
       "requiere": [
         "marca"
+      ]
+    },
+    {
+      "n": 6,
+      "nombre": "Con retos",
+      "requiere": [
+        "retos"
       ]
     }
   ]

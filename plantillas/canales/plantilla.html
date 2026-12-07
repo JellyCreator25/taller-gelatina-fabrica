@@ -1,0 +1,924 @@
+<style>
+/* Plantilla «canales» (reparto): unas gelaterías sueltan repartidores de gelatina y cada uno debe llegar a una casa que pidió su sabor. Las calles las construyes tú sobre una
+   rejilla, son de un solo sentido y se pagan con «gelatina de obra», que se recupera con el tiempo. Los cruces son el juego: las calles se unen por los lados (capacidad
+   limitada), un puente deja cruzar dos calles, una glorieta reparte el flujo entre sus salidas (se le fija una con un toque) y un desvío manda un sabor por la calle de al lado.
+   Las casas piden con paciencia: un pedido que se enfría, una gelatina derramada o una gelatería desbordada bajan la reputación; se gana aguantando la hora pico hasta el día final.
+   Lo que conserva del andamio:
+   · colores como variables, con tema claro y oscuro (el fondo del body siempre explícito)
+   · todo texto visible sale de X.t('clave') y se rellena de nuevo con X.onLang (los textos viven en juego.json → textos, en cada idioma)
+   · números con X.num; fuente del lienzo con FONT() (trae la tipografía china del sistema)
+   · el estado para las pruebas se expone en window.__canales; los bots juegan con el adaptador de GGX.bots (tiempo simulado, determinista)
+   · sin conexiones externas, sin Google Fonts: la fábrica incrusta las tipografías */
+:root {
+  --bg: #f1f5ff; --surface: #ffffff; --ink: #15203b; --ink-soft: #4a5a7e; --line: #cfd9f0; --accent: #2f6bdc; --accent-ink: #ffffff; --focus: #1b5fe0; --ok: #1f8f50; --warn: #b4531a; --card: #f7f9ff;
+  --pasto-a: #e3f3da; --pasto-b: #d8ecce; --calle: #6d7694; --calle-borde: #474f6d; --raya: #fff3b8; --roca: #b9a6c9; --noche: 18, 24, 70;
+  --cjk: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", "WenQuanYi Micro Hei";
+  --font-display: 'Fredoka', var(--cjk), 'Trebuchet MS', system-ui, sans-serif;
+  --font-body: 'Nunito Sans', var(--cjk), system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #0b1020; --surface: #141b33; --ink: #e6ecff; --ink-soft: #9fb0d9; --line: #29345c; --focus: #8db0ff; --ok: #5fd08f; --warn: #ffb27a; --card: #101730;
+    --pasto-a: #17321f; --pasto-b: #12291a; --calle: #4a5273; --calle-borde: #2b324f; --raya: #e9d98a; --roca: #6f5f86; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #0b1020; --surface: #141b33; --ink: #e6ecff; --ink-soft: #9fb0d9; --line: #29345c; --focus: #8db0ff; --ok: #5fd08f; --warn: #ffb27a; --card: #101730;
+  --pasto-a: #17321f; --pasto-b: #12291a; --calle: #4a5273; --calle-borde: #2b324f; --raya: #e9d98a; --roca: #6f5f86; color-scheme: dark; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); min-height: 100vh; }
+.app { box-sizing: border-box; max-width: 980px; margin: 0 auto; padding-block: 10px 22px; padding-left: max(14px, env(safe-area-inset-left, 0px)); padding-right: max(14px, env(safe-area-inset-right, 0px)); }
+header { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+h1 { margin: 0; font: 700 1.5rem/1.1 var(--font-display); text-wrap: balance; }
+h2 { margin: 0; font: 700 1.2rem/1.2 var(--font-display); text-wrap: balance; }
+.tools { display: flex; gap: 8px; }
+.hud { display: grid; grid-template-columns: auto 1fr auto; gap: 6px 16px; align-items: center; margin-top: 10px; }
+.hud p { margin: 0; font-weight: 700; }
+.hud .grande { font: 700 1.35rem/1 var(--font-display); }
+.rep { min-width: 0; }
+.rep span { display: block; font-weight: 700; font-size: .92rem; }
+.barra { height: 12px; border-radius: 99px; background: var(--line); overflow: hidden; margin-top: 4px; }
+.barra > i { display: block; height: 100%; width: 0; border-radius: 99px; background: linear-gradient(90deg, #ff7fb6, #9b6bff); transition: width .15s linear; }
+#rellenoRep { background: #4fd18b; }
+canvas { display: block; width: min(100%, max(340px, calc((100vh - 270px) * 14 / 11))); height: auto; margin: 10px auto 0; border-radius: 18px; background: var(--surface); border: 2px solid var(--line); touch-action: none; cursor: crosshair; }
+canvas:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.herr { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 10px; }
+.herr button { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 6px 4px; min-height: 58px; border: 2px solid var(--line); border-radius: 14px; background: var(--card); color: var(--ink); font: 700 .9rem/1.1 var(--font-display); cursor: pointer; }
+.herr button .ic { font-size: 1.25rem; line-height: 1; }
+.herr button .co { font: 700 .75rem/1 var(--font-body); color: var(--ink-soft); }
+.herr button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); }
+.herr button[aria-pressed="true"] .co { color: var(--accent-ink); opacity: .85; }
+.herr button[aria-disabled="true"] { opacity: .45; cursor: not-allowed; }
+.herr button:focus-visible, .btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.cifras { display: flex; align-items: baseline; justify-content: space-between; gap: 6px 16px; flex-wrap: wrap; margin-top: 10px; }
+.cifras p { margin: 0; font-weight: 700; }
+.cifras .suave { color: var(--ink-soft); }
+.btn { font: 700 1rem var(--font-display); border: 0; border-radius: 14px; padding: .6em 1.3em; background: var(--accent); color: var(--accent-ink); cursor: pointer; min-height: 44px; }
+.btn.suave { background: transparent; color: var(--ink-soft); border: 2px solid var(--line); font-size: .9rem; padding: .4em 1em; min-height: 40px; }
+.pista { margin: 10px 0 0; color: var(--ink-soft); font-size: .98rem; line-height: 1.35; min-height: 1.35em; }
+.fin { margin-top: 12px; padding: 14px; border: 2px solid var(--warn); border-radius: 16px; background: var(--card); text-align: center; }
+.fin.gano { border-color: var(--ok); }
+.fin p { margin: 6px 0; }
+.fin .botones { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.pie { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+.ayuda { margin: 10px 0 0; color: var(--ink-soft); font-size: .85rem; line-height: 1.35; }
+.sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+[hidden] { display: none !important; }
+@media (max-width: 560px) { .hud { grid-template-columns: 1fr 1fr; } .rep { grid-column: 1 / -1; order: 3; } .herr button { min-height: 54px; font-size: .8rem; } }
+</style>
+
+<div class="app">
+  <header>
+    <h1 id="titulo"></h1>
+    <div class="tools" id="tools"></div>
+  </header>
+  <div class="hud">
+    <p class="grande" id="dia"></p>
+    <div class="rep"><span id="repTxt"></span><div class="barra" role="progressbar" id="barraRep" aria-valuemin="0" aria-valuemax="100"><i id="rellenoRep"></i></div></div>
+    <p id="entregas"></p>
+  </div>
+  <canvas id="cv" width="672" height="528" role="img" tabindex="0"></canvas>
+  <div class="herr" id="herr" role="toolbar"></div>
+  <div class="cifras">
+    <p id="obra"></p>
+    <p class="suave" id="meta"></p>
+  </div>
+  <div class="barra" role="progressbar" id="barraObra" aria-valuemin="0" aria-valuemax="100"><i id="rellenoObra"></i></div>
+  <p class="pista" id="pista"></p>
+  <section class="fin" id="fin" aria-labelledby="finTitulo" hidden>
+    <h2 id="finTitulo"></h2>
+    <p id="finMotivo"></p>
+    <p id="finDatos"></p>
+    <div class="botones">
+      <button class="btn" id="btnReintentar" type="button"></button>
+      <button class="btn suave" id="btnLibre" type="button"></button>
+    </div>
+  </section>
+  <div class="pie">
+    <button class="btn suave" id="btnReiniciar" type="button"></button>
+    <span class="cifras" style="margin:0"><p class="suave" id="record"></p><p class="suave" id="mapa"></p></span>
+  </div>
+  <p class="ayuda" id="ayuda"></p>
+  <p class="sr" id="aviso" role="status" aria-live="polite"></p>
+</div>
+
+<script>
+const X = window.GGX, PJ = (window.JUEGO && window.JUEGO.parametros) || {};
+const $ = (id) => document.getElementById(id);
+const cv = $('cv'), g = cv.getContext('2d');
+const BOT = !!(X.bots && X.bots.activo);
+const FONT = (px, w) => w + ' ' + px + 'px Fredoka, ' + X.cjk + ', "Trebuchet MS", sans-serif';
+const reduce = () => !!(X.a11y && X.a11y.reducedMotion && X.a11y.reducedMotion());
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+// ---- las reglas: deterministas (el azar sale de GGX.rng con la semilla del mapa) --------------------------------------------------------------------
+// El mapa: gelaterías en la columna 0, casas en la última columna, calles en medio. Cada celda de en medio guarda a lo más una pieza:
+//   calle {k:'calle', d}   un sentido (0 este, 1 sur, 2 oeste, 3 norte); recibe por atrás y por los lados, nunca de frente
+//   puente {k:'puente'}    el repartidor sigue derecho (dos carriles: uno horizontal y otro vertical)
+//   glorieta {k:'glorieta', modo}   reparte por turnos entre todas sus salidas válidas; modo = -1 (turnos) o una dirección fija
+//   desvío {k:'desvio', f}   el sabor f sale por un lado; los demás siguen derecho
+const GW = 14, GH = 11, CELDA = 48, NC = GW * GH, CW = GW * CELDA, CH = GH * CELDA;
+const MS_PASO = 50;
+const DX = [1, 0, -1, 0], DY = [0, 1, 0, -1];
+const opp = (d) => (d + 2) % 4;
+const DEF = { dia_s: 25, hito_dias: 12, velocidad: 2.6, obra_inicial: 16, obra_max: 24, recarga_s: 1.2, c_calle: 1, c_puente: 3, c_glorieta: 4, c_desvio: 5, cola_molde: 6, stock_casa: 2, max_pedidos: 5,
+  paciencia_s: 30, ritmo_inicial_s: 5.5, ritmo_minimo_s: 1.3, ritmo_baja_s: 0.25, pedido_factor: 2.15, casas_por_gelateria: 2, max_moldes: 4, max_casas: 8, rocas: 8, rep_inicial: 70,
+  rep_entrega: 1.2, pena_pedido: 9, pena_derrame: 3, pena_molde: 5, dia_glorieta: 2, dia_puente: 3, dia_desvio: 6, dia_rafaga: 4, rafaga_s: 38, rafaga_pedidos: 3 };
+const K = Object.assign({}, DEF, PJ);
+const SABORES = [
+  { id: 'fresa', color: '#ff5b7f', forma: 'circulo' },
+  { id: 'limon', color: '#f2b705', forma: 'cuadro' },
+  { id: 'uva', color: '#9b6bff', forma: 'triangulo' },
+  { id: 'menta', color: '#1fbf8f', forma: 'rombo' },
+];
+const HERR = [
+  { id: 'calle', dia: 1, ic: '═', costo: 'c_calle' },
+  { id: 'puente', dia: 'dia_puente', ic: '╪', costo: 'c_puente' },
+  { id: 'glorieta', dia: 'dia_glorieta', ic: '◎', costo: 'c_glorieta' },
+  { id: 'desvio', dia: 'dia_desvio', ic: '⑂', costo: 'c_desvio' },
+  { id: 'borrar', dia: 1, ic: '✕', costo: null },
+];
+let S = null;
+
+const celdaDe = (x, y) => y * GW + x;
+const casaDe = (y) => (y >= 0 && y < GH ? S.casaFila[y] : null);
+const ritmoDe = () => Math.max(K.ritmo_minimo_s, K.ritmo_inicial_s - K.ritmo_baja_s * S.dia);
+const pedidoDe = () => K.pedido_factor * ritmoDe();
+const sabores = () => Math.min(SABORES.length, 1 + Math.floor((S.dia + 1) / 2));
+const diaVisible = () => S.dia + 1;
+function ev(o) { if (!BOT && S.evs.length < 300) S.evs.push(o); }
+function aviso(clave, arg) { if (!BOT && S.avisos.length < 20) S.avisos.push(clave + ':' + (arg == null ? '' : arg)); }
+const subirRep = (v) => { S.rep = Math.min(100, S.rep + v); };
+
+function nuevoMapa(semilla, esc) {
+  Object.assign(K, DEF, PJ, (esc && esc.params) || {});       // cada mapa parte de los parámetros de la ficha (las pruebas pueden cambiarlos con esc.params)
+  S = { semilla, rnd: X.rng(semilla), fase: 'juego', t: 0, dia: 0, resto: 0, acc: 0, prio: 0, nextId: 1, tile: new Array(NC).fill(null), roca: new Uint8Array(NC), ocup: new Int32Array(NC * 2),
+    moldes: [], casas: [], moldeFila: new Array(GH).fill(null), casaFila: new Array(GH).fill(null), repartos: [], rep: K.rep_inicial, obra: K.obra_inicial, entregas: 0, derrames: 0, vencidos: 0,
+    desbordes: 0, dmot: {}, dlast: [], completado: false, motivo: '', celebrado: false, evs: [], avisos: [], acciones: 0, tRafaga: -99, proxRafaga: 0, sabDesvio: 0, aviso: '' };
+  if (esc) {                                                         // escenario armado a mano (pruebas): {moldes:[{y,f}], casas:[{y,f}], rocas:[[x,y]], dia}
+    for (const r of esc.rocas || []) S.roca[celdaDe(r[0], r[1])] = 1;
+    for (const m of esc.moldes || []) agregarGelateria(m.f, m.y);
+    for (const h of esc.casas || []) agregarCasa(h.f, h.y);
+    if (esc.dia) S.dia = esc.dia - 1;
+  } else {
+    for (let i = 0, intentos = 0; i < K.rocas && intentos < 200; intentos++) { const x = 5 + Math.floor(S.rnd() * (GW - 10)), y = Math.floor(S.rnd() * GH), c = celdaDe(x, y); if (!S.roca[c]) { S.roca[c] = 1; i++; } }
+    const m = agregarGelateria(0), h = agregarCasa(0, null, m.y);
+    void h;
+  }
+  S.proxRafaga = K.rafaga_s;
+  return S;
+}
+function filaLibre(arr, lejos, col) {                              // una fila sin gelatería (o casa) cuya celda de entrada no esté ya cubierta por una calle
+  const ex = col === 1 ? [3, 4] : [GW - 4, GW - 5];                 // las dos celdas que siguen a la rampa: sin roca y sin una calle atravesada que no se pueda cruzar
+  const salida = (y) => ex.every((x) => { const c = celdaDe(x, y), t = S.tile[c]; return !S.roca[c] && (!t || (t.k === 'calle' && t.d % 2 === 1) || t.k === 'puente'); });
+  const libres = []; for (let y = 0; y < GH; y++) if (!arr[y] && !S.tile[celdaDe(col, y)] && !S.tile[celdaDe(col + (col === 1 ? 1 : -1), y)] && salida(y)) libres.push(y);
+  if (!libres.length) return -1;
+  const sueltas = libres.filter((y) => !arr[y - 1] && !arr[y + 1]);   // si se puede, una fila que no pegue con otra gelatería (o casa): el tráfico necesita calles por donde pasar
+  if (sueltas.length >= 2) { const sel = sueltas[Math.floor(S.rnd() * sueltas.length)]; if (lejos == null || Math.abs(sel - lejos) >= 3) return sel; }
+  if (lejos != null) { const lej = libres.filter((y) => Math.abs(y - lejos) >= 3); if (lej.length) return lej[Math.floor(S.rnd() * lej.length)]; }
+  return libres[Math.floor(S.rnd() * libres.length)];
+}
+function agregarGelateria(f, y) {
+  if (y == null) y = filaLibre(S.moldeFila, null, 1); if (y < 0 || S.moldeFila[y]) return null;
+  const m = { id: S.moldes.length, y, f, reloj: S.rnd() * ritmoDe(), cola: 0, ultimaEmision: -99 };
+  S.moldes.push(m); S.moldeFila[y] = m; return m;
+}
+function agregarCasa(f, y, lejosDe) {
+  if (y == null) y = filaLibre(S.casaFila, lejosDe, GW - 2); if (y < 0 || S.casaFila[y]) return null;
+  const h = { id: S.casas.length, y, f, reloj: 0, sig: pedidoDe() * (0.8 + S.rnd() * 0.4), pedidos: [], stock: 0, feliz: -99, enojo: -99 };
+  S.casas.push(h); S.casaFila[y] = h; return h;
+}
+function nuevoDia() {
+  S.dia++;
+  const dv = diaVisible();
+  for (const h of HERR) if (typeof h.dia === 'string' && dv === K[h.dia]) aviso('herr', h.id);
+  const ms = S.moldes, cs = S.casas, nm = (f) => ms.filter((m) => m.f === f).length, nc = (f) => cs.filter((c) => c.f === f).length;
+  const falta = Array.from(new Set(ms.map((m) => m.f))).find((f) => nc(f) < K.casas_por_gelateria * nm(f));
+  if (falta !== undefined) {
+    if (cs.length < K.max_casas) { const h = agregarCasa(falta); if (h) aviso('casa', falta); }
+  } else if (ms.length < K.max_moldes) {
+    const ns = sabores(); let f = -1;
+    for (let q = ns - 1; q >= 0; q--) if (!ms.some((m) => m.f === q)) { f = q; break; }
+    if (f < 0) f = Math.floor(S.rnd() * ns);
+    const nuevo = !ms.some((m) => m.f === f);
+    let ym = -1, yh = -1;
+    if (nuevo && ms.length === 1 && cs.length >= 1) {            // la segunda ruta nace cruzada con la primera: el puente se vuelve necesario
+      for (let k = 0; k < 60; k++) { const a = filaLibre(S.moldeFila, null, 1), b = filaLibre(S.casaFila, null, GW - 2); if (a < 0 || b < 0) break; if ((a - ms[0].y) * (b - cs[0].y) < 0 && Math.abs(a - ms[0].y) >= 2) { ym = a; yh = b; break; } }
+    }
+    // una gelatería nueva nace con su casa, y solo si ambas tienen sitio (si no, no nace: una gelatería sin casa que la reciba solo desborda)
+    if (!nuevo || cs.length < K.max_casas) {
+      const yc = nuevo ? (yh >= 0 ? yh : filaLibre(S.casaFila, null, GW - 2)) : -1, ymm = ym >= 0 ? ym : filaLibre(S.moldeFila, null, 1);
+      if (ymm >= 0 && (!nuevo || yc >= 0)) {
+        const m = agregarGelateria(f, ymm);
+        if (m) { aviso('gelateria', f); if (nuevo) { const h = agregarCasa(f, yc); if (h) aviso('casa', f); } }
+      }
+    }
+  }
+  if (dv % 5 === 0) aviso('racha', dv);
+  if (K.hito_dias > 0 && dv >= K.hito_dias && !S.completado) S.completado = true;   // hito de prueba: los bots lo usan como meta; quien juega sigue sin final
+}
+
+// ---- cómo se mueve un repartidor ----------------------------------------------------------------------------------------------------------------------
+// ¿la celda vecina de c en la dirección d recibe a quien viaja en d? (sin mirar si está ocupada)
+// (las glorietas y los desvíos son más estrictos: solo alimentan una calle que arranca en ellos, es decir, a la que ninguna otra calle alimenta, o la que seguía de frente antes de ser glorieta; nunca una calle que ya pasa por ahí viniendo de otra parte)
+function alimentada(nx, ny, c) {                                    // ¿hay algo, aparte de la celda c, que le dé de comer a la celda (nx, ny)?
+  for (let dd = 0; dd < 4; dd++) {
+    const mx = nx - DX[dd], my = ny - DY[dd]; if (mx < 0 || my < 0 || mx >= GW || my >= GH || my * GW + mx === c) continue;
+    if (mx === 0) { if (S.moldeFila[my] && dd === 0) return true; continue; }
+    const q = S.tile[my * GW + mx]; if (q && (q.k === 'puente' || (q.k === 'calle' && q.d === dd))) return true;
+  }
+  return false;
+}
+function acepta(c, d, estricto) {
+  const x = c % GW, y = (c - x) / GW, nx = x + DX[d], ny = y + DY[d];
+  if (nx < 0 || ny < 0 || nx >= GW || ny >= GH) return false;
+  if (nx === GW - 1) return d === 0 && !!casaDe(ny);
+  if (nx === 0) return false;
+  const t = S.tile[ny * GW + nx];
+  if (!t) return false;
+  if (t.k !== 'calle') return true;
+  if (t.d === opp(d)) return false;
+  return !estricto || S.tile[c].fd === d || !alimentada(nx, ny, c);
+}
+const carril = (c, din) => (S.tile[c] && S.tile[c].k === 'puente' ? din % 2 : 0);
+function salidaDe(c, din, f) {
+  const t = S.tile[c];
+  if (t.k === 'calle') return t.d;
+  if (t.k === 'puente') return din;
+  if (t.k === 'glorieta') {
+    if (t.modo >= 0 && t.modo !== opp(din) && acepta(c, t.modo, true)) return t.modo;
+    for (let k = 0; k < 4; k++) { const d = (t.rr + k) % 4; if (d === opp(din)) continue; if (acepta(c, d, true)) { t.rr = (d + 1) % 4; return d; } }
+    return din;
+  }
+  if (f === t.f) {                                                  // desvío: el sabor elegido sale por un lado (alternando si hay dos), los demás siguen derecho
+    const lados = [(din + 1 + (t.rr & 1)) % 4, (din + 3 - (t.rr & 1)) % 4];
+    for (const d of lados) if (acepta(c, d, true)) { t.rr++; return d; }
+  }
+  return din;
+}
+function liberar(j) { const i = j.c * 2 + carril(j.c, j.din); if (S.ocup[i] === j.id) S.ocup[i] = 0; }
+function quitar(j) { liberar(j); j.muerto = true; }
+function derramar(j, motivo) {
+  const x = j.c % GW, y = (j.c - x) / GW; quitar(j);
+  S.derrames++; S.rep = Math.max(0, S.rep - K.pena_derrame); S.dmot[motivo] = (S.dmot[motivo] || 0) + 1; S.dlast.push([x, y, motivo, j.f]); if (S.dlast.length > 12) S.dlast.shift();
+  ev({ k: 'derrame', x, y, f: j.f, motivo }); aviso(motivo === 'equivocado' ? 'equivocada' : motivo === 'choque' ? 'choque' : 'derrame', j.f);
+}
+function servir(h, desdeStock) {
+  const i = h.pedidos.length ? h.pedidos.shift() : null; void i;
+  S.entregas++; subirRep(K.rep_entrega); h.feliz = S.t; S.ultimaEntrega = S.t;
+  ev({ k: 'entrega', casa: h.id, y: h.y, f: h.f, stock: !!desdeStock });
+}
+function entregar(j, h) {
+  if (j.f !== h.f) { h.enojo = S.t; derramar(j, 'equivocado'); return; }
+  if (h.pedidos.length) { servir(h, false); quitar(j); return; }
+  if (h.stock < K.stock_casa) { h.stock++; quitar(j); ev({ k: 'guarda', y: h.y, f: h.f }); return; }
+  j.esp = true;                                                     // la casa no cabe más: espera en la fila (si se acumula, se desborda la gelatería)
+}
+function intentarSalir(j) {
+  const x = j.c % GW, y = (j.c - x) / GW, d = j.dout, nx = x + DX[d], ny = y + DY[d];
+  if (nx < 0 || ny < 0 || nx >= GW || ny >= GH) { derramar(j, 'borde'); return; }
+  if (nx === GW - 1) { const h = casaDe(ny); if (d !== 0 || !h) { derramar(j, 'suelta'); return; } entregar(j, h); return; }
+  if (nx === 0) { derramar(j, 'suelta'); return; }
+  const n = ny * GW + nx, t = S.tile[n];
+  if (!t) { derramar(j, 'suelta'); return; }
+  if (t.k === 'calle' && t.d === opp(d)) { derramar(j, 'choque'); return; }
+  const ln = carril(n, d);
+  if (S.ocup[n * 2 + ln]) { j.esp = true; return; }
+  liberar(j); j.c = n; j.p = 0; j.din = d; j.esp = false; S.ocup[n * 2 + ln] = j.id; j.dout = salidaDe(n, d, j.f);
+}
+function emitir(m) {
+  const c = celdaDe(1, m.y), t = S.tile[c];
+  if (!t || (t.k === 'calle' && t.d === 2)) return false;
+  if (S.ocup[c * 2 + carril(c, 0)]) return false;
+  const j = { id: S.nextId++, f: m.f, c, p: 0, din: 0, dout: 0, esp: false, muerto: false };
+  S.ocup[c * 2 + carril(c, 0)] = j.id; j.dout = salidaDe(c, 0, m.f); S.repartos.push(j); m.ultimaEmision = S.t;
+  ev({ k: 'sale', y: m.y, f: m.f });
+  return true;
+}
+function nuevoPedido(h, paciencia) {
+  if (h.stock > 0) { h.stock--; servir(h, true); return; }
+  if (h.pedidos.length >= K.max_pedidos) vencer(h, 0);
+  h.pedidos.push({ e: 0, pac: paciencia });
+}
+function vencer(h, i) {
+  h.pedidos.splice(i, 1); S.vencidos++; S.rep = Math.max(0, S.rep - K.pena_pedido); h.enojo = S.t;
+  ev({ k: 'vencido', y: h.y, f: h.f }); aviso('vencido', h.f);
+}
+function perder(motivo) { S.fase = 'perdido'; S.motivo = motivo; }
+function paso() {
+  if (S.fase !== 'juego') return;
+  const dt = MS_PASO / 1000;
+  S.t += MS_PASO;
+  S.obra = Math.min(K.obra_max, S.obra + dt / K.recarga_s);
+  S.resto += dt; if (S.resto >= K.dia_s) { S.resto -= K.dia_s; nuevoDia(); }
+  const rit = ritmoDe(), ped = pedidoDe();
+  for (const m of S.moldes) {
+    m.reloj += dt;
+    if (m.reloj >= rit) {
+      m.reloj -= rit;
+      if (m.cola >= K.cola_molde) { S.desbordes++; S.rep = Math.max(0, S.rep - K.pena_molde); ev({ k: 'desborde', y: m.y, f: m.f }); aviso('desborde', m.f); } else m.cola++;
+    }
+    if (m.cola > 0 && emitir(m)) m.cola--;
+  }
+  for (const h of S.casas) {
+    h.reloj += dt;
+    if (h.reloj >= h.sig) { h.reloj = 0; h.sig = ped * (0.75 + 0.5 * S.rnd()); nuevoPedido(h, K.paciencia_s); }
+    for (let i = h.pedidos.length - 1; i >= 0; i--) { h.pedidos[i].e += dt; if (h.pedidos[i].e >= h.pedidos[i].pac) vencer(h, i); }
+  }
+  if (diaVisible() >= K.dia_rafaga && S.t / 1000 >= S.proxRafaga && S.casas.length) {   // hora pico: una casa pide a lo grande, con menos paciencia
+    S.proxRafaga = S.t / 1000 + K.rafaga_s * (0.8 + 0.4 * S.rnd());
+    let h = S.casas[0]; for (const c of S.casas) if (c.pedidos.length < h.pedidos.length) h = c;
+    for (let i = 0; i < K.rafaga_pedidos; i++) { if (h.pedidos.length >= K.max_pedidos + 1) break; h.pedidos.push({ e: 0, pac: K.paciencia_s * 0.7 }); }
+    S.tRafaga = S.t; S.rafagaCasa = h.id; ev({ k: 'rafaga', y: h.y, f: h.f }); aviso('rafaga', h.f);
+  }
+  const J = S.repartos, n = J.length;
+  if (n) {
+    const o = S.prio++ % n;
+    for (let k = 0; k < n; k++) {
+      const j = J[(k + o) % n]; if (j.muerto) continue;
+      if (!j.esp) { j.p += K.velocidad * dt; if (j.p >= 1) { j.p = 1; intentarSalir(j); } } else intentarSalir(j);
+    }
+    S.repartos = J.filter((j) => !j.muerto);
+  }
+  if (S.rep <= 0) perder('reputacion');
+}
+function avanzarMs(ms) { S.acc += ms; let n = 0; while (S.acc >= MS_PASO && n < 40000) { paso(); S.acc -= MS_PASO; n++; if (S.fase !== 'juego') { S.acc = 0; break; } } }
+function diaDeHoy() { const d = new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); }
+
+// ---- construir: calles, piezas y borrar ---------------------------------------------------------------------------------------------------------------
+function dirDe(a, b) { const dx = b[0] - a[0], dy = b[1] - a[1]; if (dx === 1 && dy === 0) return 0; if (dx === 0 && dy === 1) return 1; if (dx === -1 && dy === 0) return 2; if (dx === 0 && dy === -1) return 3; return -1; }
+function desbloqueada(id) { const h = HERR.find((q) => q.id === id); if (!h) return false; return diaVisible() >= (typeof h.dia === 'number' ? h.dia : K[h.dia]); }
+const costoDe = (k) => (k === 'calle' ? K.c_calle : k === 'puente' ? K.c_puente : k === 'glorieta' ? K.c_glorieta : K.c_desvio);
+// un trazo es una lista de celdas vecinas; cada celda de en medio se vuelve calle hacia la siguiente, o se une a lo que ya hay
+function planificar(celdas) {
+  if (S.fase !== 'juego') return { ok: false, err: 'fin' };
+  if (!Array.isArray(celdas) || celdas.length < 2) return { ok: false, err: 'corto' };
+  const cambios = [], vistos = new Set(), n = celdas.length; let costo = 0;
+  for (let i = 0; i < n; i++) {
+    const x = celdas[i][0], y = celdas[i][1];
+    if (!Number.isInteger(x) || !Number.isInteger(y) || x < 0 || y < 0 || x >= GW || y >= GH) return { ok: false, err: 'fuera' };
+    const c = celdaDe(x, y); if (vistos.has(c)) return { ok: false, err: 'cruza' }; vistos.add(c);
+    const din = i > 0 ? dirDe(celdas[i - 1], celdas[i]) : -1, dout = i < n - 1 ? dirDe(celdas[i], celdas[i + 1]) : -1, inicio = i === 0, final = i === n - 1;
+    if (i > 0 && din < 0) return { ok: false, err: 'vecinas' };
+    if (x === 0) { if (!(inicio && dout === 0 && S.moldeFila[y])) return { ok: false, err: 'comienzo' }; continue; }
+    if (x === GW - 1) { if (!(final && din === 0 && S.casaFila[y])) return { ok: false, err: 'destino' }; continue; }
+    if (S.roca[c]) return { ok: false, err: 'roca' };
+    // las dos primeras columnas (frente de las gelaterías) y las dos últimas (puertas de las casas) son rampas de entrada: solo se pisan de frente y en filas que ya tienen gelatería o casa; así nunca tapan el solar donde nace otra
+    if (x <= 2 && !(din === 0 && (final || dout === 0))) return { ok: false, err: 'solar' };
+    if (x >= GW - 3 && !(din === 0 && S.casaFila[y] && (final || dout === 0))) return { ok: false, err: 'solar' };
+    const t = S.tile[c], d = final ? din : dout;
+    if (!t) { cambios.push({ c, tile: { k: 'calle', d, costo: K.c_calle } }); costo += K.c_calle; continue; }
+    if (t.k === 'calle') {
+      if (inicio) return { ok: false, err: 'comienzo' };
+      if (final) { if (t.d === opp(din)) return { ok: false, err: 'contraflujo' }; continue; }
+      if (din === dout) {
+        if (t.d === din) continue;
+        if (t.d === opp(din)) return { ok: false, err: 'contraflujo' };
+        if (!desbloqueada('puente')) return { ok: false, err: 'bloqueada' };
+        if (!recta(c)) return { ok: false, err: 'esquina' };
+        cambios.push({ c, tile: { k: 'puente', costo: K.c_puente + t.costo } }); costo += K.c_puente; continue;
+      }
+      return { ok: false, err: 'giro' };
+    }
+    if (t.k === 'puente') { if (!inicio && !final && din === dout) continue; return { ok: false, err: inicio ? 'comienzo' : 'giro' }; }
+  }
+  if (costo > S.obra + 1e-9) return { ok: false, err: 'obra', costo };
+  return { ok: true, cambios, costo };
+}
+// ¿la celda c es un tramo recto de calle? (la alimenta por detrás la celda de atrás y ninguna por los lados: solo ahí cabe un puente sin romper la calle que ya pasa)
+function recta(c) {
+  const t = S.tile[c]; if (!t || t.k !== 'calle') return false;
+  const x = c % GW, y = (c - x) / GW;
+  for (let dd = 0; dd < 4; dd++) {
+    const mx = x - DX[dd], my = y - DY[dd]; if (mx < 0 || my < 0 || mx >= GW || my >= GH) continue;
+    let alimenta = false;
+    if (mx === 0) alimenta = dd === 0 && !!S.moldeFila[my];
+    else { const q = S.tile[my * GW + mx]; alimenta = !!q && (q.k === 'puente' || q.k === 'glorieta' || q.k === 'desvio' || (q.k === 'calle' && q.d === dd)); }
+    if (alimenta !== (dd === t.d)) return false;
+  }
+  return true;
+}
+function reubicar(c) {                                              // cambió la pieza de una celda con repartidores adentro: se les busca carril y salida de nuevo
+  S.ocup[c * 2] = 0; S.ocup[c * 2 + 1] = 0;
+  for (const j of S.repartos) if (j.c === c && !j.muerto) {
+    const i = c * 2 + carril(c, j.din);
+    if (S.ocup[i]) { j.muerto = true; continue; }
+    S.ocup[i] = j.id; j.dout = salidaDe(c, j.din, j.f);
+  }
+  S.repartos = S.repartos.filter((j) => !j.muerto);
+}
+function trazar(celdas) {
+  const pl = planificar(celdas); if (!pl.ok) return { valida: false, motivo: pl.err, costo: pl.costo };
+  for (const ch of pl.cambios) { S.tile[ch.c] = ch.tile; reubicar(ch.c); ev({ k: 'obra', c: ch.c }); }
+  S.obra -= pl.costo; S.acciones++;
+  return { valida: true, costo: pl.costo, celdas: pl.cambios.length };
+}
+function ponerPieza(k, x, y, f) {
+  if (S.fase !== 'juego') return { valida: false, motivo: 'fin' };
+  if (!desbloqueada(k)) return { valida: false, motivo: 'bloqueada' };
+  if (!Number.isInteger(x) || !Number.isInteger(y) || x <= 2 || x >= GW - 3 || y < 0 || y >= GH) return { valida: false, motivo: 'celda' };
+  const c = celdaDe(x, y); if (S.roca[c]) return { valida: false, motivo: 'roca' };
+  const t = S.tile[c], costo = costoDe(k);
+  if (t && t.k === k && k !== 'desvio') return { valida: false, motivo: 'igual' };
+  if (k === 'puente' && t && t.k === 'calle' && !recta(c)) return { valida: false, motivo: 'esquina' };
+  const reembolso = t ? Math.floor((t.costo || 0) / 2) : 0;
+  if (costo - reembolso > S.obra + 1e-9) return { valida: false, motivo: 'obra', costo };
+  S.obra = Math.min(K.obra_max, S.obra - costo + reembolso);
+  const fd = t && t.k === 'calle' ? t.d : t && t.k === 'glorieta' ? t.fd : -1;
+  S.tile[c] = k === 'puente' ? { k, costo } : k === 'glorieta' ? { k, costo, modo: -1, rr: 0, fd } : { k: 'desvio', costo, f: f == null ? S.sabDesvio : f, rr: 0 };
+  reubicar(c); S.acciones++; ev({ k: 'obra', c });
+  return { valida: true, costo };
+}
+function borrar(x, y) {
+  if (S.fase !== 'juego') return { valida: false, motivo: 'fin' };
+  if (!Number.isInteger(x) || !Number.isInteger(y) || x <= 0 || x >= GW - 1 || y < 0 || y >= GH) return { valida: false, motivo: 'celda' };
+  const c = celdaDe(x, y), t = S.tile[c]; if (!t) return { valida: false, motivo: 'vacia' };
+  const reembolso = Math.floor((t.costo || 0) / 2);
+  for (const j of S.repartos) if (j.c === c) { j.muerto = true; }
+  S.ocup[c * 2] = 0; S.ocup[c * 2 + 1] = 0; S.repartos = S.repartos.filter((j) => !j.muerto);
+  S.tile[c] = null; S.obra = Math.min(K.obra_max, S.obra + reembolso); S.acciones++; ev({ k: 'borra', c });
+  return { valida: true, reembolso };
+}
+function salidasValidas(c) { const r = []; for (let d = 0; d < 4; d++) if (acepta(c, d, true)) r.push(d); return r; }
+function ciclarGlorieta(x, y, fija) {                              // la palanca: turnos → cada salida fija → turnos
+  const c = celdaDe(x, y), t = S.tile[c]; if (!t || t.k !== 'glorieta' || S.fase !== 'juego') return { valida: false, motivo: 'no-glorieta' };
+  const opc = [-1].concat(salidasValidas(c));
+  if (fija != null) { if (!opc.includes(fija)) return { valida: false, motivo: 'salida' }; t.modo = fija; } else t.modo = opc[(opc.indexOf(t.modo) + 1) % opc.length];
+  S.acciones++; ev({ k: 'palanca', c });
+  return { valida: true, modo: t.modo };
+}
+function ciclarDesvio(x, y, f) {
+  const c = celdaDe(x, y), t = S.tile[c]; if (!t || t.k !== 'desvio' || S.fase !== 'juego') return { valida: false, motivo: 'no-desvio' };
+  t.f = f != null ? f : (t.f + 1) % sabores(); S.acciones++; ev({ k: 'palanca', c });
+  return { valida: true, sabor: t.f };
+}
+
+// ---- textos ---------------------------------------------------------------------------------------------------------------------------------------
+function anunciar(t) { S.aviso = t; $('aviso').textContent = t; }
+function fechaTxt(sem) { const s = String(sem); return s.length === 8 ? s.slice(0, 4) + '-' + s.slice(4, 6) + '-' + s.slice(6) : '#' + s; }
+const modoDiario = () => S.semilla >= 20000101 && S.semilla <= 29991231;
+const nombreSabor = (f) => X.t('s_' + SABORES[f].id);
+const nombreDir = (d) => X.t('d_' + d);
+let herramienta = 'calle';
+function construirBarra() {
+  const barra = $('herr'); barra.textContent = '';
+  for (const h of HERR) {
+    const b = document.createElement('button'); b.type = 'button'; b.dataset.tool = h.id; b.innerHTML = '<span class="ic" aria-hidden="true"></span><span class="nm"></span><span class="co"></span>';
+    b.querySelector('.ic').textContent = h.ic;
+    b.addEventListener('click', () => elegir(h.id)); barra.appendChild(b);
+  }
+}
+function elegir(id) {
+  if (!S || !desbloqueada(id)) { if (S) { X.sfx('error', 80); anunciar(X.t('bloqueada', { n: X.num(HERR.find((q) => q.id === id).dia === 1 ? 1 : K[HERR.find((q) => q.id === id).dia]) })); } return; }
+  if (id === 'desvio' && herramienta === 'desvio') S.sabDesvio = (S.sabDesvio + 1) % sabores();
+  herramienta = id; trazo = null; X.sfx('click', 0); pintarBarra();
+  if (id === 'desvio') anunciar(X.t('desvio_sel', { sabor: nombreSabor(S.sabDesvio) }));
+}
+function pintarBarra() {
+  for (const b of $('herr').children) {
+    const h = HERR.find((q) => q.id === b.dataset.tool), libre = desbloqueada(h.id);
+    b.setAttribute('aria-pressed', String(herramienta === h.id)); b.setAttribute('aria-disabled', String(!libre));
+    b.querySelector('.nm').textContent = X.t('h_' + h.id);
+    b.querySelector('.co').textContent = !libre ? X.t('desde_dia', { n: X.num(typeof h.dia === 'number' ? h.dia : K[h.dia]) }) : h.costo ? (h.id === 'desvio' ? nombreSabor(S.sabDesvio) + ' · ' : '') + X.num(K[h.costo]) : '';
+    b.title = X.t('hd_' + h.id);
+  }
+}
+function textos() {
+  document.title = X.t('titulo'); $('titulo').textContent = X.t('titulo');
+  cv.setAttribute('aria-label', X.t('aria_juego')); $('herr').setAttribute('aria-label', X.t('aria_herr'));
+  $('ayuda').textContent = X.t('ayuda'); $('btnReintentar').textContent = X.t('reintentar'); $('btnLibre').textContent = X.t('mapa_libre'); $('btnReiniciar').textContent = X.t('reiniciar');
+  pintar();
+}
+function pista() {
+  if (S.fase !== 'juego') return '';
+  const sin = S.moldes.find((m) => !S.tile[celdaDe(1, m.y)]);
+  if (sin) return X.t('pista_conectar', { sabor: nombreSabor(sin.f) });
+  const seca = S.casas.find((h) => !S.tile[celdaDe(GW - 2, h.y)]);
+  if (seca) return X.t('pista_casa', { sabor: nombreSabor(seca.f) });
+  if (S.t - S.tRafaga < 12000 && S.casas[S.rafagaCasa]) return X.t('pista_rafaga', { sabor: nombreSabor(S.casas[S.rafagaCasa].f) });
+  if (S.t - (S.ultimoDerrame || -99999) < 8000) return X.t('pista_derrame');
+  return X.t('pista_todo');
+}
+function pintar() {
+  if (!S) return;
+  $('dia').textContent = X.t('dia', { n: X.num(diaVisible()) });
+  $('entregas').textContent = X.t('entregas', { n: X.num(S.entregas) });
+  $('mapa').textContent = modoDiario() ? X.t('mapa_dia', { f: fechaTxt(S.semilla) }) : X.t('mapa_libre_n', { n: X.num(S.semilla) });
+  const rp = Math.round(S.rep);
+  $('repTxt').textContent = X.t('rep', { n: X.num(rp) });
+  $('rellenoRep').style.width = rp + '%'; $('rellenoRep').style.background = rp >= 60 ? '#4fd18b' : rp >= 30 ? '#ffb347' : '#ff5b5b'; $('barraRep').setAttribute('aria-valuenow', String(rp)); $('barraRep').setAttribute('aria-label', X.t('rep_aria'));
+  $('obra').textContent = X.t('obra', { n: X.num(Math.floor(S.obra)), m: X.num(K.obra_max) });
+  $('meta').textContent = X.t('meta');
+  const po = Math.round(S.obra / K.obra_max * 100);
+  $('rellenoObra').style.width = po + '%'; $('barraObra').setAttribute('aria-valuenow', String(po)); $('barraObra').setAttribute('aria-label', X.t('obra_aria'));
+  $('pista').textContent = pista();
+  pintarBarra();
+  const fin = $('fin'); fin.hidden = S.fase !== 'perdido';
+  if (S.fase === 'perdido') {
+    $('finTitulo').textContent = X.t('fin_titulo');
+    fin.classList.remove('gano');
+    $('finMotivo').textContent = X.t('perdiste');
+    $('finDatos').textContent = X.t('fin_datos', { d: X.num(diaVisible()), n: X.num(S.entregas) });
+  }
+  const mejor = X.store.get('mejor_dias', 0);
+  $('record').textContent = mejor ? X.t('mejor', { n: X.num(mejor) }) : '';
+}
+
+// ---- entrada: herramientas sobre el mapa (ratón, dedo o teclado) --------------------------------------------------------------------------------------
+let trazo = null;           // { celdas: [[x,y],...], tap: bool }
+let vistaTrazo = null;      // el plan del trazo en curso, para dibujarlo
+const cursor = { x: 1, y: 1 };
+function celdaPuntero(e) { const r = cv.getBoundingClientRect(); return [clamp(Math.floor((e.clientX - r.left) / r.width * GW), 0, GW - 1), clamp(Math.floor((e.clientY - r.top) / r.height * GH), 0, GH - 1)]; }
+function empezable(x, y) {                                          // un trazo empieza en una gelatería, en una glorieta o desvío, o en un espacio libre
+  if (x === 0) return !!S.moldeFila[y];
+  if (x === GW - 1) return false;
+  if (S.roca[celdaDe(x, y)]) return false;
+  const t = S.tile[celdaDe(x, y)]; return !t || t.k === 'glorieta' || t.k === 'desvio';
+}
+function empezarTrazo(x, y) { if (!empezable(x, y)) return false; trazo = { celdas: [[x, y]] }; vistaTrazo = null; X.sfx('click', 0); return true; }
+function extenderTrazo(x, y) {
+  if (!trazo) return;
+  const u = trazo.celdas[trazo.celdas.length - 1];
+  if (u[0] === x && u[1] === y) return;
+  let cx = u[0], cy = u[1], seguridad = 0;
+  while ((cx !== x || cy !== y) && seguridad++ < GW + GH) {
+    const ult = trazo.celdas[trazo.celdas.length - 1], pen = trazo.celdas.length >= 2 ? trazo.celdas[trazo.celdas.length - 2] : null;
+    if (ult[0] === GW - 1 && !(pen && Math.abs(pen[0] - cx) + Math.abs(pen[1] - cy) === 0)) { /* en la casa el trazo termina; solo se puede volver atrás */ }
+    if (cx !== x) cx += Math.sign(x - cx); else cy += Math.sign(y - cy);
+    if (pen && pen[0] === cx && pen[1] === cy) { trazo.celdas.pop(); continue; }       // volver atrás deshace
+    if (ult[0] === GW - 1) return;
+    if (trazo.celdas.some((q) => q[0] === cx && q[1] === cy)) return;
+    if (cx === 0 || S.roca[celdaDe(cx, cy)]) return;
+    if (cx === GW - 1 && !(S.casaFila[cy] && ult[0] === GW - 2 && ult[1] === cy)) return;
+    trazo.celdas.push([cx, cy]);
+  }
+  vistaTrazo = trazo.celdas.length > 1 ? planificar(trazo.celdas) : null;
+}
+function mensajeError(err, costo) {
+  const claves = { obra: 'error_obra', comienzo: 'error_comienzo', roca: 'error_roca', contraflujo: 'error_contraflujo', giro: 'error_giro', bloqueada: 'error_puente', destino: 'error_destino', cruza: 'error_calle', solar: 'error_solar', esquina: 'error_esquina' };
+  return X.t(claves[err] || 'error_calle', { n: X.num(costo || 0) });
+}
+function terminarTrazo() {
+  if (!trazo) return;
+  const celdas = trazo.celdas; trazo = null; vistaTrazo = null;
+  if (celdas.length < 2) { toqueCelda(celdas[0][0], celdas[0][1]); return; }
+  const r = trazar(celdas);
+  if (r.valida) { X.sfx('merge', 0); anunciar(X.t('calle_ok', { n: X.num(r.costo) })); } else { X.sfx('error', 80); anunciar(mensajeError(r.motivo, r.costo)); }
+  pintar();
+}
+function toqueCelda(x, y) {                                         // un toque sin arrastrar: cambia la palanca de una glorieta o el sabor de un desvío; en otras herramientas, pone o borra
+  if (S.fase !== 'juego') return;
+  if (herramienta === 'calle') {
+    const t = S.tile[celdaDe(x, y)];
+    if (t && t.k === 'glorieta') { const r = ciclarGlorieta(x, y); if (r.valida) { X.sfx('click', 0); anunciar(r.modo < 0 ? X.t('glorieta_auto') : X.t('glorieta_sal', { dir: nombreDir(r.modo) })); pintar(); } }
+    else if (t && t.k === 'desvio') { const r = ciclarDesvio(x, y); if (r.valida) { X.sfx('click', 0); anunciar(X.t('desvio_f', { sabor: nombreSabor(r.sabor) })); pintar(); } }
+    return;
+  }
+  if (herramienta === 'borrar') { const r = borrar(x, y); if (r.valida) { X.sfx('pop', 0); anunciar(X.t('borrado', { n: X.num(r.reembolso) })); } else if (r.motivo !== 'vacia') X.sfx('error', 80); pintar(); return; }
+  const r = ponerPieza(herramienta, x, y);
+  if (r.valida) { X.sfx('merge', 0); anunciar(X.t('pieza_ok', { h: X.t('h_' + herramienta), n: X.num(r.costo) })); }
+  else { X.sfx('error', 80); anunciar(r.motivo === 'obra' ? X.t('error_obra', { n: X.num(r.costo) }) : r.motivo === 'roca' ? X.t('error_roca') : X.t('error_celda')); }
+  pintar();
+}
+let borrando = false;
+cv.addEventListener('pointerdown', (e) => {
+  if (S.fase !== 'juego') return;
+  const [x, y] = celdaPuntero(e); cursor.x = x; cursor.y = y; cv.setPointerCapture(e.pointerId); e.preventDefault();
+  if (herramienta === 'calle') { if (!empezarTrazo(x, y)) { const t = S.tile[celdaDe(x, y)]; if (!t) anunciar(X.t('error_comienzo')); } return; }
+  if (herramienta === 'borrar') { borrando = true; toqueCelda(x, y); return; }
+  toqueCelda(x, y);
+});
+cv.addEventListener('pointermove', (e) => {
+  const [x, y] = celdaPuntero(e);
+  if (trazo) extenderTrazo(x, y);
+  else if (borrando) { if (x !== cursor.x || y !== cursor.y) { cursor.x = x; cursor.y = y; toqueCelda(x, y); } }
+});
+cv.addEventListener('pointerup', () => { borrando = false; terminarTrazo(); });
+cv.addEventListener('pointercancel', () => { trazo = null; vistaTrazo = null; borrando = false; });
+addEventListener('keydown', (e) => {
+  if (e.target && (e.target.tagName === 'BUTTON' || e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT')) return;
+  if (S.fase !== 'juego') return;
+  const mov = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.code];
+  if (mov) {
+    cursor.x = clamp(cursor.x + mov[0], 0, GW - 1); cursor.y = clamp(cursor.y + mov[1], 0, GH - 1);
+    if (trazo) extenderTrazo(cursor.x, cursor.y);
+    e.preventDefault(); anunciarCelda(); return;
+  }
+  const num = { Digit1: 0, Digit2: 1, Digit3: 2, Digit4: 3, Digit5: 4 }[e.code];
+  if (num != null) { elegir(HERR[num].id); e.preventDefault(); return; }
+  if (e.code === 'KeyX' || e.code === 'Delete' || e.code === 'Backspace') { const r = borrar(cursor.x, cursor.y); if (r.valida) { X.sfx('pop', 0); anunciar(X.t('borrado', { n: X.num(r.reembolso) })); pintar(); } e.preventDefault(); return; }
+  if (e.code === 'Space' || e.code === 'Enter') {
+    e.preventDefault();
+    if (herramienta !== 'calle') { toqueCelda(cursor.x, cursor.y); return; }
+    if (trazo) { terminarTrazo(); return; }
+    if (!empezarTrazo(cursor.x, cursor.y)) toqueCelda(cursor.x, cursor.y);
+    else anunciar(X.t('trazando'));
+  } else if (e.code === 'Escape') { if (trazo) { trazo = null; vistaTrazo = null; anunciar(X.t('cancelado')); } }
+});
+function anunciarCelda() {
+  const x = cursor.x, y = cursor.y, c = celdaDe(x, y), t = S.tile[c];
+  if (x === 0 && S.moldeFila[y]) { const m = S.moldeFila[y]; anunciar(X.t('celda_gelateria', { sabor: nombreSabor(m.f), cola: X.num(m.cola) })); return; }
+  if (x === GW - 1 && S.casaFila[y]) { const h = S.casaFila[y]; anunciar(X.t('celda_casa', { sabor: nombreSabor(h.f), pedidos: X.num(h.pedidos.length), stock: X.num(h.stock) })); return; }
+  if (S.roca[c]) { anunciar(X.t('celda_roca')); return; }
+  if (!t) { anunciar(X.t('celda_vacia')); return; }
+  if (t.k === 'calle') anunciar(X.t('celda_calle', { dir: nombreDir(t.d) }));
+  else if (t.k === 'puente') anunciar(X.t('celda_puente'));
+  else if (t.k === 'glorieta') anunciar(t.modo < 0 ? X.t('celda_glorieta') : X.t('celda_glorieta_fija', { dir: nombreDir(t.modo) }));
+  else anunciar(X.t('celda_desvio', { sabor: nombreSabor(t.f) }));
+}
+function reintentar() { nuevoMapa(S.semilla); trazo = null; vistaTrazo = null; X.fx && X.fx.clear(); anunciar(X.t('reintento')); pintar(); }
+function libre() { nuevoMapa(1 + Math.floor(Math.random() * 900000)); trazo = null; vistaTrazo = null; X.fx && X.fx.clear(); anunciar(X.t('mapa_nuevo')); pintar(); }
+$('btnReintentar').addEventListener('click', reintentar);
+$('btnLibre').addEventListener('click', libre);
+$('btnReiniciar').addEventListener('click', reintentar);
+
+// ---- lo que pasa en vivo: efectos, sonido, avisos ---------------------------------------------------------------------------------------------------
+const PENTA = [0, 2, 4, 7, 9, 12, 14, 16];                  // cada entrega toca una nota de la escala pentatónica
+let notaN = 0;
+const cenCel = (c) => [(c % GW) * CELDA + CELDA / 2, Math.floor(c / GW) * CELDA + CELDA / 2];
+function eventos() {
+  const calma = reduce();
+  for (const e of S.evs.splice(0)) {
+    const col = e.f != null ? SABORES[e.f].color : '#ffffff';
+    if (e.k === 'entrega') {
+      X.sfx('coin', 40, Math.pow(2, PENTA[notaN++ % PENTA.length] / 12));
+      if (X.fx) { X.fx.text((GW - 1) * CELDA + 24, e.y * CELDA + 4, '+1', { color: '#ffffff', px: 17 }); X.fx.burst((GW - 1) * CELDA + 24, e.y * CELDA + 26, { n: calma ? 3 : 8, color: [col, '#ffffff', '#ff8fb8'], vel: 90, vida: 0.55, tam: 3, gravedad: 120 }); }
+    } else if (e.k === 'derrame') {
+      X.sfx('hurt', 120, 1.2); S.ultimoDerrame = S.t;
+      if (X.fx) X.fx.burst(e.x * CELDA + 24, e.y * CELDA + 24, { n: calma ? 4 : 12, color: [col, '#ffffff'], vel: 110, vida: 0.5, tam: 3.4, gravedad: 340 });
+    } else if (e.k === 'vencido') {
+      X.sfx('hurt', 150, 0.8);
+      if (X.fx) { X.fx.text((GW - 1) * CELDA + 24, e.y * CELDA + 4, '−' + Math.round(K.pena_pedido), { color: '#ff9a9a', px: 16 }); if (!calma) X.fx.shake(3, 160); }
+    } else if (e.k === 'desborde') {
+      X.sfx('error', 200, 0.7); if (X.fx) { X.fx.text(24, e.y * CELDA + 4, '−' + Math.round(K.pena_molde), { color: '#ff9a9a', px: 16 }); if (!calma) X.fx.shake(3, 160); }
+    } else if (e.k === 'rafaga') {
+      X.sfx('horn', 400, 1.4); if (X.fx && !calma) X.fx.burst((GW - 1) * CELDA + 24, e.y * CELDA + 12, { n: 14, color: ['#ffe66b', '#ff6bd6', '#5ad1ff'], vel: 150, vida: 0.7, tam: 3.4, gravedad: 140 });
+    } else if (e.k === 'obra') {
+      const [x, y] = cenCel(e.c); if (X.fx && !calma) X.fx.burst(x, y, { n: 5, color: ['rgba(255,255,255,.8)', '#ffe66b'], vel: 50, vida: 0.35, tam: 2.6, gravedad: 0 });
+    } else if (e.k === 'palanca') { X.sfx('click', 0, 1.3); }
+  }
+  for (const a of S.avisos.splice(0)) {
+    const [clave, arg] = a.split(':'), f = Number(arg);
+    if (clave === 'racha') { X.sfx('win', 0); anunciar(X.t('racha_aviso', { n: X.num(f) })); if (X.fx) X.fx.preset('confeti', CW / 2, CH / 2); }
+    else if (clave === 'herr') { X.sfx('pop', 0); anunciar(X.t('aviso_herr', { h: X.t('h_' + arg) })); }
+    else if (clave === 'gelateria') { X.sfx('pop', 0); anunciar(X.t('aviso_gelateria', { sabor: nombreSabor(f) })); }
+    else if (clave === 'casa') { X.sfx('pop', 0); anunciar(X.t('aviso_casa', { sabor: nombreSabor(f) })); }
+    else if (clave === 'rafaga') anunciar(X.t('aviso_rafaga', { sabor: nombreSabor(f) }));
+    else if (clave === 'vencido') anunciar(X.t('aviso_vencido', { sabor: nombreSabor(f) }));
+    else if (clave === 'desborde') anunciar(X.t('aviso_desborde', { sabor: nombreSabor(f) }));
+    else if (clave === 'equivocada') anunciar(X.t('aviso_equivocada'));
+    else if (clave === 'choque') anunciar(X.t('aviso_choque'));
+    else anunciar(X.t('aviso_derrame', { sabor: nombreSabor(f) }));
+    pintar();
+  }
+  if (S.fase === 'perdido' && !S.celebrado) {
+    S.celebrado = true; X.sfx('lose', 0); if (X.fx && !calma) X.fx.shake(6, 300);
+    const mejor = X.store.get('mejor_dias', 0); if (diaVisible() > mejor) X.store.set('mejor_dias', diaVisible());
+    anunciar(X.t('perdiste')); pintar();
+  }
+}
+
+// ---- el lienzo ------------------------------------------------------------------------------------------------------------------------------------
+let ESC = 1;
+function ajustar() { const r = cv.getBoundingClientRect(); ESC = clamp((r.width * (window.devicePixelRatio || 1)) / CW, 1, 2.5); cv.width = Math.round(CW * ESC); cv.height = Math.round(CH * ESC); }
+function forma(f, x, y, r, color) {
+  g.fillStyle = color; g.beginPath();
+  if (f === 'circulo') g.arc(x, y, r, 0, Math.PI * 2);
+  else if (f === 'cuadro') g.rect(x - r * 0.85, y - r * 0.85, r * 1.7, r * 1.7);
+  else if (f === 'triangulo') { g.moveTo(x, y - r); g.lineTo(x + r, y + r * 0.8); g.lineTo(x - r, y + r * 0.8); g.closePath(); }
+  else { g.moveTo(x, y - r * 1.1); g.lineTo(x + r * 1.1, y); g.lineTo(x, y + r * 1.1); g.lineTo(x - r * 1.1, y); g.closePath(); }
+  g.fill();
+}
+function carita(x, y, r, mx, my, humor, t, seed) {                  // dos ojos con pupila que mira hacia (mx,my) y una boca según el humor: 1 feliz, 0 normal, -1 preocupado
+  const par = Math.sin(t * 2.3 + seed * 3.1) > 0.97;
+  for (const s of [-1, 1]) {
+    const ex = x + s * r * 0.42, ey = y - r * 0.12;
+    g.fillStyle = '#ffffff'; g.beginPath(); g.ellipse(ex, ey, r * 0.27, par ? r * 0.04 : r * 0.31, 0, 0, Math.PI * 2); g.fill();
+    if (!par) { g.fillStyle = '#1b2240'; g.beginPath(); g.arc(ex + mx * r * 0.09, ey + my * r * 0.09, r * 0.15, 0, Math.PI * 2); g.fill(); }
+  }
+  g.strokeStyle = '#1b2240'; g.lineWidth = Math.max(1.2, r * 0.12); g.lineCap = 'round'; g.beginPath();
+  if (humor > 0) g.arc(x, y + r * 0.1, r * 0.3, 0.15 * Math.PI, 0.85 * Math.PI);
+  else if (humor < 0) g.arc(x, y + r * 0.6, r * 0.25, 1.15 * Math.PI, 1.85 * Math.PI);
+  else { g.moveTo(x - r * 0.18, y + r * 0.38); g.lineTo(x + r * 0.18, y + r * 0.38); }
+  g.stroke();
+}
+function seg(c, d) { const [x, y] = cenCel(c); g.moveTo(x, y); g.lineTo(x + DX[d] * CELDA / 2, y + DY[d] * CELDA / 2); }
+function segmentosDe(c) {                                           // a qué lados se extiende el asfalto de la celda c
+  const t = S.tile[c], x = c % GW, y = (c - x) / GW, r = [];
+  const vecinoApunta = (d) => { const nx = x + DX[d], ny = y + DY[d]; if (nx <= 0 || nx >= GW - 1) return false; const q = S.tile[ny * GW + nx]; return !!q && q.k === 'calle' && q.d === opp(d); };
+  const hayPieza = (d) => { const nx = x + DX[d], ny = y + DY[d]; if (nx < 0 || ny < 0 || nx >= GW || ny >= GH) return false; if (nx === 0) return !!S.moldeFila[ny]; if (nx === GW - 1) return !!S.casaFila[ny]; return !!S.tile[ny * GW + nx]; };
+  if (t.k === 'calle') { r.push(t.d, opp(t.d)); for (let d = 0; d < 4; d++) if (d !== t.d && d !== opp(t.d) && vecinoApunta(d)) r.push(d); }
+  else if (t.k === 'puente') r.push(0, 1, 2, 3);
+  else for (let d = 0; d < 4; d++) if (hayPieza(d)) r.push(d);
+  return r;
+}
+function dibujar(ts) {
+  const css = getComputedStyle(document.documentElement), v = (n, def) => css.getPropertyValue(n).trim() || def;
+  const pastoA = v('--pasto-a', '#e3f3da'), pastoB = v('--pasto-b', '#d8ecce'), calle = v('--calle', '#6d7694'), borde = v('--calle-borde', '#474f6d'), raya = v('--raya', '#fff3b8'), roca = v('--roca', '#b9a6c9');
+  const ink = v('--ink', '#15203b'), foco = v('--focus', '#1b5fe0');
+  const t = ts / 1000, calma = reduce();
+  g.setTransform(ESC, 0, 0, ESC, 0, 0);
+  g.save();
+  if (X.fx) { const o = X.fx.offset(); g.translate(o.x, o.y); }
+  g.fillStyle = pastoA; g.fillRect(-20, -20, CW + 40, CH + 40);
+  g.fillStyle = pastoB; for (let y = 0; y < GH; y++) for (let x = 0; x < GW; x++) if ((x + y) % 2) g.fillRect(x * CELDA, y * CELDA, CELDA, CELDA);
+  g.fillStyle = 'rgba(255,170,220,.12)'; g.fillRect(0, 0, CELDA, CH); g.fillStyle = 'rgba(120,190,255,.14)'; g.fillRect(CW - CELDA, 0, CELDA, CH);
+  // rocas de gominola
+  for (let c = 0; c < NC; c++) if (S.roca[c]) {
+    const [x, y] = cenCel(c); g.fillStyle = 'rgba(0,0,0,.14)'; g.beginPath(); g.ellipse(x, y + 14, 17, 6, 0, 0, Math.PI * 2); g.fill();
+    g.fillStyle = roca; g.beginPath(); g.roundRect(x - 16, y - 12, 32, 26, 12); g.fill();
+    g.fillStyle = 'rgba(255,255,255,.4)'; g.beginPath(); g.ellipse(x - 5, y - 6, 8, 4, -0.3, 0, Math.PI * 2); g.fill();
+  }
+  g.lineCap = 'butt'; g.lineJoin = 'round';
+  const celdasCalle = []; for (let c = 0; c < NC; c++) if (S.tile[c]) celdasCalle.push(c);
+  const lados = new Map(); for (const c of celdasCalle) lados.set(c, segmentosDe(c));
+  // asfalto: primero el borde y luego la superficie, para que las uniones salgan limpias
+  for (const [ancho, color] of [[38, borde], [32, calle]]) {
+    g.strokeStyle = color; g.lineWidth = ancho; g.beginPath();
+    for (const c of celdasCalle) for (const d of lados.get(c)) seg(c, d);
+    g.stroke();
+  }
+  for (const c of celdasCalle) {                                    // la raya de cada calle (se mueve hacia adelante) y su flecha
+    const q = S.tile[c], [x, y] = cenCel(c);
+    if (q.k === 'calle') {
+      g.strokeStyle = raya; g.globalAlpha = 0.65; g.lineWidth = 2.4; g.setLineDash([7, 9]); g.lineDashOffset = calma ? 0 : -t * 26;
+      g.beginPath(); g.moveTo(x - DX[q.d] * CELDA / 2, y - DY[q.d] * CELDA / 2); g.lineTo(x + DX[q.d] * CELDA / 2, y + DY[q.d] * CELDA / 2); g.stroke(); g.setLineDash([]); g.globalAlpha = 1;
+      g.save(); g.translate(x, y); g.rotate(q.d * Math.PI / 2); g.fillStyle = 'rgba(255,255,255,.5)'; g.beginPath(); g.moveTo(7, 0); g.lineTo(-3, -6); g.lineTo(-3, 6); g.closePath(); g.fill(); g.restore();
+    } else if (q.k === 'puente') {                                  // el puente: una cubierta clara encima, con sus barandas
+      g.fillStyle = 'rgba(0,0,0,.18)'; g.fillRect(x - 17, y - 14, 34, 32);
+      g.fillStyle = calle; g.fillRect(x - CELDA / 2, y - 14, CELDA, 28); g.strokeStyle = borde; g.lineWidth = 3; g.beginPath(); g.moveTo(x - CELDA / 2, y - 14); g.lineTo(x + CELDA / 2, y - 14); g.moveTo(x - CELDA / 2, y + 14); g.lineTo(x + CELDA / 2, y + 14); g.stroke();
+      g.strokeStyle = raya; g.globalAlpha = 0.7; g.lineWidth = 2; g.setLineDash([6, 7]); g.beginPath(); g.moveTo(x - CELDA / 2, y); g.lineTo(x + CELDA / 2, y); g.stroke(); g.setLineDash([]); g.globalAlpha = 1;
+      g.fillStyle = 'rgba(255,255,255,.55)'; g.fillRect(x - 9, y - 14, 3, 28); g.fillRect(x + 6, y - 14, 3, 28);
+    } else if (q.k === 'glorieta') {
+      g.strokeStyle = borde; g.lineWidth = 12; g.beginPath(); g.arc(x, y, 17, 0, Math.PI * 2); g.stroke();
+      g.strokeStyle = calle; g.lineWidth = 8; g.beginPath(); g.arc(x, y, 17, 0, Math.PI * 2); g.stroke();
+      g.fillStyle = '#7fd38a'; g.beginPath(); g.arc(x, y, 10, 0, Math.PI * 2); g.fill(); g.fillStyle = 'rgba(255,255,255,.35)'; g.beginPath(); g.arc(x - 3, y - 3, 4, 0, Math.PI * 2); g.fill();
+      if (q.modo >= 0) {                                            // salida fija: una flecha verde apuntando hacia allá
+        g.save(); g.translate(x, y); g.rotate(q.modo * Math.PI / 2); g.fillStyle = '#1f8f50'; g.strokeStyle = '#ffffff'; g.lineWidth = 1.6; g.beginPath(); g.moveTo(16, 0); g.lineTo(5, -8); g.lineTo(5, 8); g.closePath(); g.fill(); g.stroke(); g.restore();
+      } else {
+        for (let k = 0; k < 3; k++) { const a = (calma ? 0 : t * 1.6) + k * 2.094; g.fillStyle = '#ffffff'; g.beginPath(); g.arc(x + Math.cos(a) * 17, y + Math.sin(a) * 17, 2.4, 0, Math.PI * 2); g.fill(); }
+      }
+    } else {                                                        // desvío: cartel del sabor y flechitas a los lados
+      g.fillStyle = 'rgba(255,255,255,.88)'; g.strokeStyle = SABORES[q.f].color; g.lineWidth = 3; g.beginPath(); g.arc(x, y, 12, 0, Math.PI * 2); g.fill(); g.stroke();
+      forma(SABORES[q.f].forma, x, y, 6, SABORES[q.f].color);
+      for (const s of [-1, 1]) { g.fillStyle = SABORES[q.f].color; g.beginPath(); g.moveTo(x, y + s * 20); g.lineTo(x - 5, y + s * 14); g.lineTo(x + 5, y + s * 14); g.closePath(); g.fill(); }
+    }
+  }
+  // lo que estás trazando
+  if (trazo && trazo.celdas.length > 1) {
+    const mal = vistaTrazo && !vistaTrazo.ok;
+    g.strokeStyle = mal ? '#e04a34' : '#ffffff'; g.globalAlpha = 0.85; g.lineWidth = 12; g.lineCap = 'round'; g.setLineDash([2, 12]); g.beginPath();
+    trazo.celdas.forEach((c, i) => { const [x, y] = [c[0] * CELDA + CELDA / 2, c[1] * CELDA + CELDA / 2]; if (i) g.lineTo(x, y); else g.moveTo(x, y); });
+    g.stroke(); g.setLineDash([]); g.globalAlpha = 1;
+    const u = trazo.celdas[trazo.celdas.length - 1], costo = vistaTrazo && vistaTrazo.costo != null ? vistaTrazo.costo : trazo.celdas.length - 1;
+    g.fillStyle = ink; g.font = FONT(15, 700); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('−' + X.num(costo), u[0] * CELDA + 24, u[1] * CELDA - 2);
+  }
+  // gelaterías y casas
+  for (const m of S.moldes) dibujarGelateria(m, t, calma, ink);
+  for (const h of S.casas) dibujarCasa(h, t, calma);
+  for (const j of S.repartos) dibujarReparto(j, t, calma);
+  const noche = 0.16 * (0.5 - 0.5 * Math.cos((S.resto + S.acc / 1000) / K.dia_s * Math.PI * 2)); g.fillStyle = 'rgba(' + v('--noche', '18,24,70') + ',' + noche.toFixed(3) + ')'; g.fillRect(-20, -20, CW + 40, CH + 40);
+  if (document.activeElement === cv && S.fase === 'juego') { g.strokeStyle = foco; g.lineWidth = 3; g.strokeRect(cursor.x * CELDA + 2, cursor.y * CELDA + 2, CELDA - 4, CELDA - 4); }
+  g.restore();
+  if (X.fx) X.fx.draw(g, CW, CH);
+}
+function dibujarReparto(j, t, calma) {
+  const [cx, cy] = cenCel(j.c), pv = j.esp ? 1 : Math.min(1, j.p + K.velocidad * S.acc / 1000);
+  const ex = cx - DX[j.din] * CELDA / 2, ey = cy - DY[j.din] * CELDA / 2, ox = cx + DX[j.dout] * CELDA / 2, oy = cy + DY[j.dout] * CELDA / 2;
+  const x = pv < 0.5 ? ex + (cx - ex) * pv * 2 : cx + (ox - cx) * (pv - 0.5) * 2, y = pv < 0.5 ? ey + (cy - ey) * pv * 2 : cy + (oy - cy) * (pv - 0.5) * 2;
+  const col = SABORES[j.f].color, sq = calma ? 1 : 1 + 0.1 * Math.sin(t * 17 + j.id), r = 11;
+  g.save(); g.translate(x, y - 3);
+  g.fillStyle = 'rgba(0,0,0,.22)'; g.beginPath(); g.ellipse(0, 12, 10, 3.4, 0, 0, Math.PI * 2); g.fill();
+  g.fillStyle = '#2b3150'; for (const s of [-1, 1]) { g.beginPath(); g.arc(s * 6, 10, 3, 0, Math.PI * 2); g.fill(); }
+  g.fillStyle = col; g.strokeStyle = '#ffffff'; g.lineWidth = 2; g.beginPath(); g.ellipse(0, 0, r * sq, r / sq, 0, 0, Math.PI * 2); g.fill(); g.stroke();
+  g.fillStyle = 'rgba(255,255,255,.4)'; g.beginPath(); g.ellipse(-3.5, -5, 4, 2.2, -0.4, 0, Math.PI * 2); g.fill();
+  forma(SABORES[j.f].forma, 0, 5.5, 3.2, '#ffffff');
+  carita(0, -2, 8, DX[j.dout], DY[j.dout], j.esp ? -1 : 0, t, j.id);
+  g.restore();
+}
+function dibujarGelateria(m, t, calma, ink) {
+  const col = SABORES[m.f].color, x0 = 3, y0 = m.y * CELDA + 3, peligro = m.cola >= K.cola_molde - 1, tiembla = peligro && !calma ? Math.sin(t * 40) * 1.2 : 0, rec = t - 0 - (S.t - m.ultimaEmision) / 1000 < 0;
+  void rec; void ink;
+  g.save(); g.translate(tiembla, 0);
+  g.fillStyle = 'rgba(0,0,0,.16)'; g.beginPath(); g.ellipse(24, m.y * CELDA + 45, 21, 4, 0, 0, Math.PI * 2); g.fill();
+  g.fillStyle = '#fff7ec'; g.beginPath(); g.roundRect(x0 + 2, y0 + 12, 38, 29, 7); g.fill();
+  g.fillStyle = col; g.beginPath(); g.roundRect(x0, y0 + 1, 42, 15, 7); g.fill();                 // el toldo de rayas
+  g.fillStyle = 'rgba(255,255,255,.55)'; for (let i = 0; i < 4; i++) g.fillRect(x0 + 5 + i * 10, y0 + 2, 5, 13);
+  g.strokeStyle = peligro ? '#e04a34' : 'rgba(0,0,0,.2)'; g.lineWidth = peligro ? 3 : 1.5; g.beginPath(); g.roundRect(x0 + 2, y0 + 12, 38, 29, 7); g.stroke();
+  const lat = m.cola > 0 && !calma ? 1 + Math.sin(t * 8) * 0.05 : 1;                           // el pastelero asoma por la ventana
+  g.fillStyle = col; g.beginPath(); g.ellipse(x0 + 17, y0 + 27, 9 * lat, 9 / lat, 0, 0, Math.PI * 2); g.fill();
+  carita(x0 + 17, y0 + 26, 8, 0.7, 0.3, peligro ? -1 : 1, t, m.id + 4);
+  g.fillStyle = '#ffffff'; g.beginPath(); g.moveTo(x0 + 9, y0 + 18); g.lineTo(x0 + 25, y0 + 18); g.lineTo(x0 + 22, y0 + 21); g.lineTo(x0 + 12, y0 + 21); g.closePath(); g.fill();
+  g.fillStyle = '#ffffff'; g.beginPath(); g.arc(x0 + 33, y0 + 24, 6, 0, Math.PI * 2); g.fill(); forma(SABORES[m.f].forma, x0 + 33, y0 + 24, 3.4, col);
+  for (let i = 0; i < K.cola_molde; i++) { g.fillStyle = i < m.cola ? col : 'rgba(0,0,0,.12)'; g.strokeStyle = '#ffffff'; g.lineWidth = 1; g.beginPath(); g.arc(x0 + 6 + i * 6.2, y0 + 37, 2.6, 0, Math.PI * 2); g.fill(); if (i < m.cola) g.stroke(); }
+  if (peligro) { g.fillStyle = '#e04a34'; g.font = FONT(15, 700); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('!', x0 + 38, y0 + 9); }
+  g.restore();
+}
+function dibujarCasa(h, t, calma) {
+  const col = SABORES[h.f].color, x0 = (GW - 1) * CELDA + 3, y0 = h.y * CELDA + 3, alegre = S.t - h.feliz < 700, enfado = S.t - h.enojo < 900;
+  const rebote = alegre && !calma ? -Math.abs(Math.sin((S.t - h.feliz) / 700 * Math.PI * 2)) * 4 : 0, tiembla = enfado && !calma ? Math.sin(t * 50) * 1.4 : 0;
+  g.save(); g.translate(tiembla, rebote);
+  g.fillStyle = 'rgba(0,0,0,.16)'; g.beginPath(); g.ellipse(x0 + 20, h.y * CELDA + 45, 21, 4, 0, 0, Math.PI * 2); g.fill();
+  g.fillStyle = '#fff7ec'; g.beginPath(); g.roundRect(x0 + 2, y0 + 17, 36, 25, 5); g.fill();
+  g.fillStyle = col; g.beginPath(); g.moveTo(x0 - 1, y0 + 19); g.lineTo(x0 + 20, y0 + 2); g.lineTo(x0 + 41, y0 + 19); g.closePath(); g.fill(); g.strokeStyle = 'rgba(0,0,0,.18)'; g.lineWidth = 1.5; g.stroke();
+  g.fillStyle = 'rgba(255,255,255,.3)'; g.beginPath(); g.moveTo(x0 + 6, y0 + 15); g.lineTo(x0 + 20, y0 + 5); g.lineTo(x0 + 25, y0 + 9); g.closePath(); g.fill();
+  g.fillStyle = '#8a6a4f'; g.beginPath(); g.roundRect(x0 + 3, y0 + 28, 7, 14, 2); g.fill();                  // la puerta por donde llega el reparto
+  g.fillStyle = '#cfeaff'; g.beginPath(); g.roundRect(x0 + 17, y0 + 23, 17, 13, 4); g.fill();
+  const pend = h.pedidos.length;
+  carita(x0 + 25.5, y0 + 30, 6, -0.6, 0.2, enfado ? -1 : alegre ? 1 : pend > 2 ? -1 : 0, t, h.id + 9);
+  for (let i = 0; i < Math.min(pend, K.max_pedidos + 1); i++) {                                             // un globo por pedido, con un aro que se acaba
+    const p = h.pedidos[i], rest = clamp(1 - p.e / p.pac, 0, 1), cx = x0 + 6 + i * 7.8, cy = y0 + 12 + (i % 2) * 0.5, urg = rest < 0.3;
+    g.fillStyle = '#ffffff'; g.beginPath(); g.arc(cx, cy, 4.2, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = urg ? ((calma || Math.floor(t * 6) % 2) ? '#e04a34' : '#ffb3a8') : rest < 0.6 ? '#f2b705' : '#1f8f50'; g.lineWidth = 1.8; g.beginPath(); g.arc(cx, cy, 5, -Math.PI / 2, -Math.PI / 2 + rest * Math.PI * 2); g.stroke();
+    forma(SABORES[h.f].forma, cx, cy, 2.2, col);
+  }
+  for (let i = 0; i < K.stock_casa; i++) { g.fillStyle = i < h.stock ? col : 'rgba(0,0,0,.12)'; g.strokeStyle = '#ffffff'; g.lineWidth = 1; g.beginPath(); g.arc(x0 + 12 + i * 6.5, y0 + 39.5, 2.4, 0, Math.PI * 2); g.fill(); if (i < h.stock) g.stroke(); }
+  if (S.t - S.tRafaga < 9000 && S.rafagaCasa === h.id && !calma) { g.fillStyle = '#ff6bd6'; g.font = FONT(14, 700); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('★', x0 + 36, y0 + 6 + Math.sin(t * 9) * 2); }
+  g.restore();
+}
+// ---- el reloj ---------------------------------------------------------------------------------------------------------------------------------------
+let ultimo = 0, tPint = 0;
+function bucle(ts) {
+  const d = clamp(ts - (ultimo || ts), 0, 250); ultimo = ts;
+  if (X.fx) X.fx.update(d / 1000);
+  avanzarMs(d); eventos();
+  if (ts - tPint > 150) { tPint = ts; pintar(); }
+  dibujar(ts);
+  requestAnimationFrame(bucle);
+}
+X.ui.muteButton($('tools')); X.ui.langButton($('tools')); X.ui.supportLink($('tools'));
+construirBarra();
+const pedido = Number(new URLSearchParams(location.search).get('mapa'));
+nuevoMapa(pedido > 0 ? Math.floor(pedido) : diaDeHoy());
+X.onLang(textos); textos();
+addEventListener('resize', ajustar); ajustar();
+if (!BOT) requestAnimationFrame(bucle); else dibujar(0);
+
+// ---- interfaz para pruebas y bots -------------------------------------------------------------------------------------------------------------------
+const CH_TILE = ['>', 'v', '<', '^'];
+function foto() {
+  const rej = [];
+  for (let y = 0; y < GH; y++) {
+    let fila = '';
+    for (let x = 0; x < GW; x++) {
+      const c = celdaDe(x, y), t = S.tile[c];
+      fila += x === 0 && S.moldeFila[y] ? 'M' : x === GW - 1 && S.casaFila[y] ? 'H' : S.roca[c] ? '#' : !t ? '.' : t.k === 'calle' ? CH_TILE[t.d] : t.k === 'puente' ? '+' : t.k === 'glorieta' ? 'O' : 'F';
+    }
+    rej.push(fila);
+  }
+  const piezas = []; for (let c = 0; c < NC; c++) { const t = S.tile[c]; if (t) piezas.push({ x: c % GW, y: Math.floor(c / GW), k: t.k, d: t.d == null ? -1 : t.d, modo: t.modo == null ? -2 : t.modo, fd: t.fd == null ? -1 : t.fd, sabor: t.f == null ? -1 : t.f, costo: t.costo }); }
+  return {
+    segundos: Math.round(S.t / 100) / 10, dia: diaVisible(), hito_dias: K.hito_dias, entregas: S.entregas, reputacion: S.rep, obra: S.obra, obra_max: K.obra_max, ancho: GW, alto: GH, fase: S.fase, completado: S.completado, motivo: S.motivo,
+    herramientas: { puente: desbloqueada('puente'), glorieta: desbloqueada('glorieta'), desvio: desbloqueada('desvio') },
+    ritmo_s: ritmoDe(), pedido_s: pedidoDe(), derrames: S.derrames, derrames_motivo: S.dmot, derrames_ultimos: S.dlast, vencidos: S.vencidos, desbordes: S.desbordes, repartos: S.repartos.length,
+    moldes: S.moldes.map((m) => ({ id: m.id, y: m.y, sabor: m.f, cola: m.cola, conectada: !!S.tile[celdaDe(1, m.y)] })),
+    casas: S.casas.map((h) => ({ id: h.id, y: h.y, sabor: h.f, pedidos: h.pedidos.length, stock: h.stock, recibe: !!S.tile[celdaDe(GW - 2, h.y)] })),
+    piezas, rejilla: rej,
+  };
+}
+window.__canales = {
+  estado: foto,
+  avanzar: (ms) => avanzarMs(ms),
+  trazar: (celdas) => { const r = trazar(celdas); pintar(); return r; },
+  pieza: (k, x, y, f) => { const r = ponerPieza(k, x, y, f); pintar(); return r; },
+  borrar: (x, y) => { const r = borrar(x, y); pintar(); return r; },
+  nuevoMapa: (semilla, esc) => { nuevoMapa(semilla, esc); pintar(); return foto(); },
+  celda: (x, y) => { const c = document.getElementById('cv').getBoundingClientRect(); return [c.x + (x + 0.5) / GW * c.width, c.y + (y + 0.5) / GH * c.height]; },
+  herramienta: () => herramienta,
+};
+if (X.bots) {
+  X.bots.registrar({
+    juego: (window.JUEGO && window.JUEGO.id) || 'canales', version: (window.JUEGO && window.JUEGO.version) || '',
+    reiniciar(semilla) { nuevoMapa(Math.max(1, Math.floor(semilla) || 1)); S.celebrado = true; return {}; },
+    estado: foto,
+    acciones: () => [{ tipo: 'trazar', celdas: 'lista de [x, y] vecinas: empieza en una gelatería (x = 0), una glorieta o un espacio libre y termina en una casa (x = 13), en una calle ya existente o en un espacio libre' },
+      { tipo: 'pieza', pieza: 'puente | glorieta | desvio', x: 'columna', y: 'fila', sabor: 'solo desvío' }, { tipo: 'borrar', x: 'columna', y: 'fila' },
+      { tipo: 'palanca', x: 'columna de una glorieta', y: 'fila', salida: '-1 (turnos) o 0 este, 1 sur, 2 oeste, 3 norte' }, { tipo: 'esperar' }],
+    actuar(a) {
+      if (!a) return { valida: false, motivo: 'acción vacía' };
+      if (a.tipo === 'trazar') return trazar(a.celdas);
+      if (a.tipo === 'pieza') return ponerPieza(a.pieza, a.x, a.y, a.sabor);
+      if (a.tipo === 'borrar') return borrar(a.x, a.y);
+      if (a.tipo === 'palanca') return ciclarGlorieta(a.x, a.y, a.salida);
+      return { valida: false, motivo: 'acción desconocida' };
+    },
+    avanzar(ms) { avanzarMs(ms); },
+    terminado() { const fin = S.fase === 'perdido' || S.completado; return { fin, exito: S.completado, motivo: S.completado ? 'reparto-completo' : S.motivo }; },
+    puntaje: () => S.entregas,
+    invariantes() {
+      const v = [];
+      if (!Number.isFinite(S.obra) || S.obra < -1e-6 || S.obra > K.obra_max + 1e-6) v.push('la gelatina de obra quedó fuera de rango: ' + S.obra);
+      if (!Number.isFinite(S.rep) || S.rep < 0 || S.rep > 100 + 1e-6) v.push('la reputación quedó fuera de rango: ' + S.rep);
+      const ocupadas = new Map();
+      for (const j of S.repartos) {
+        if (!S.tile[j.c]) { v.push('un repartidor está sobre una celda sin pieza'); continue; }
+        const i = j.c * 2 + carril(j.c, j.din); if (S.ocup[i] !== j.id) v.push('el repartidor ' + j.id + ' no tiene su carril marcado'); if (ocupadas.has(i)) v.push('dos repartidores en el mismo carril'); ocupadas.set(i, j.id);
+        if (!(j.p >= 0 && j.p <= 1 + 1e-9)) v.push('progreso fuera de la celda: ' + j.p);
+      }
+      let marcas = 0; for (let i = 0; i < NC * 2; i++) if (S.ocup[i]) marcas++;
+      if (marcas !== ocupadas.size) v.push('carriles marcados (' + marcas + ') que no coinciden con los repartidores (' + ocupadas.size + ')');
+      for (const m of S.moldes) { if (m.cola < 0 || m.cola > K.cola_molde || !Number.isInteger(m.cola)) v.push('cola inválida en la gelatería ' + m.id); if (S.moldeFila[m.y] !== m) v.push('la fila de la gelatería ' + m.id + ' no coincide'); }
+      for (const h of S.casas) { if (h.stock < 0 || h.stock > K.stock_casa) v.push('stock inválido en la casa ' + h.id); if (h.pedidos.length > K.max_pedidos + K.rafaga_pedidos + 1) v.push('demasiados pedidos en la casa ' + h.id); if (S.casaFila[h.y] !== h) v.push('la fila de la casa ' + h.id + ' no coincide'); }
+      for (let c = 0; c < NC; c++) { const t = S.tile[c], x = c % GW; if (t && (x === 0 || x === GW - 1)) v.push('una pieza en la columna de las gelaterías o las casas'); if (t && S.roca[c]) v.push('una pieza sobre una roca'); }
+      return v;
+    },
+    resumen: () => ({ dias: S.dia + 1, entregas: S.entregas, reputacion: S.rep, derrames: S.derrames, vencidos: S.vencidos, desbordes: S.desbordes, moldes: S.moldes.length, casas: S.casas.length, piezas: S.tile.filter(Boolean).length, acciones: S.acciones, completado: S.completado ? 1 : 0 }),
+  });
+}
+</script>
