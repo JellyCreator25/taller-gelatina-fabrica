@@ -45,7 +45,8 @@ class Inventario(unittest.TestCase):
     def test_solo_estan_autorizadas_las_reglas_que_max_eligio(self):
         """Max eligió «Reserva perenne» y «Construir el siguiente juego» el 18 de noviembre de 2026; los lotes de cuatro semanas no."""
         estados = {x['id']: x['estado'] for x in self.cat['propuestas']}
-        self.assertEqual(estados, {'lotes-de-4-semanas': 'propuesta', 'reserva-de-contenido-perenne': 'autorizada', 'construir-el-siguiente-recomendado': 'autorizada'})
+        self.assertEqual(estados, {'lotes-de-4-semanas': 'propuesta', 'episodios-sobre-un-juego-bandera': 'propuesta', 'reserva-de-contenido-perenne': 'autorizada',
+                                   'construir-el-siguiente-recomendado': 'autorizada'})
 
     def test_una_propuesta_que_se_hace_pasar_por_autorizacion_se_nota(self):
         cat = copy.deepcopy(self.cat)

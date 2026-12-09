@@ -95,6 +95,7 @@ con pocas sesiones dicen que no se concluya nada.
 ## Sesgos que ya conocemos (para leerlo con cuidado)
 
 - El modelo premia ganar, actuar y variar; no ve nada de lo que el jugador *ve* en pantalla. Mide dinámica, no encanto.
+- Tampoco ve los **momentos compartibles**: lo que movió a Small Magic fue un clip de 10 segundos de un hechizo, y eso no se mide con decisiones por minuto (ver `difusion/estudios/small-magic-2026-12.md`). Un juego puede sacar buena nota aquí y no tener ningún momento que valga un clip.
 - Las anclas dependen de las políticas de cada `bots.js`: si la política `humano` de un juego es demasiado torpe o demasiado lista, todo el mundo se desplaza con ella.
 - Los pesos del disfrute son una apuesta; se pueden cambiar en la configuración. Cuando haya datos reales de jugadores (visitas, retención), el paso honesto es **calibrarlos contra ellos**.
 - Los habitantes no se comunican ni aprenden unos de otros: no hay boca a boca.

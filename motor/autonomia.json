@@ -118,6 +118,16 @@
       "riesgo": "Se puede gastar trabajo en un juego que Max vete. No hay costo público: nada sale sin su aprobación.",
       "cambia_la_politica": false,
       "requiere": "Que Max lo autorice. Nada se publica, así que no toca ningún límite."
+    },
+    {
+      "id": "episodios-sobre-un-juego-bandera",
+      "estado": "propuesta",
+      "titulo": "Episodios semanales sobre el juego que mejor responda, además de un juego nuevo cada 14 días",
+      "como_funciona": "Cuando `rumbo` pase a modo «aprender» y un juego publicado salga claramente por encima del promedio de la cartera, la fábrica lo trata como juego bandera: cada semana prepara un «episodio» (un poder, un nivel o un modo nuevo) con un clip real de juego, y lo presenta como actualización con su huella. Mantiene la pausa de 14 días entre juegos nuevos. Origen: Small Magic creció por versiones frecuentes y un clip por versión (difusion/estudios/small-magic-2026-12.md).",
+      "ahorra": "Convierte el crecimiento en un hábito semanal que no depende de terminar un juego nuevo; le pide a Max una aprobación por episodio, de contenido que ya se ve.",
+      "riesgo": "Cargar de versiones un juego que quizá solo tuvo suerte de una semana (la muestra es pequeña); quitarle tiempo a los juegos nuevos. Se limita a juegos medibles y se detiene si la métrica del juego bandera cae dos semanas seguidas.",
+      "cambia_la_politica": true,
+      "requiere": "Que Max lo autorice. Después se agrega a la rutina de los lunes la selección del juego bandera y se ajusta el ritmo de actualizaciones en publicacion/politica.json (eso último solo por decisión suya)."
     }
   ],
   "pasos": [

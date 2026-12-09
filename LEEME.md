@@ -147,6 +147,10 @@ python3 fabrica.py mundo informe | arquetipos | linaje ID|NOMBRE | reiniciar --s
 - **Qué da**: `metricas/mundo/INFORME.md` y `.json`, y `mundo/estado.json` (determinista: misma semilla, mismo mundo).
 - **Qué no da**: si a una persona le va a gustar. El disfrute es un modelo declarado (no ve ilustraciones, humor ni animaciones) y **no cambia el puntaje de `rumbo`**: señala dónde mirar. No publica nada ni toca ningún juego.
 
+## Estudios externos
+
+Lo que la fábrica aprende de otros juegos y de otras cuentas se guarda con sus fuentes en `difusion/estudios/` y se vuelca a donde el motor lo lee (reglas del calendario en `difusion/analisis-de-tendencias.md`, capacidades en `motor/ideas.json`, juegos en `ideas/ideas.json`, propuestas de política en `motor/autonomia.json`). Hoy: `small-magic-2026-12.md` (un juego de navegador hecho con IA que llegó a ~840 000 jugadas en unas tres semanas y media, y el ecosistema de sitios que lo rodea). Un estudio es una hipótesis con fuentes, no una receta: se contrasta con nuestras propias métricas (`rumbo`, `mundo`, resultados del calendario).
+
 ## Autonomía y el administrador del motor
 
 Objetivo secundario del motor (después de la calidad): que la fábrica necesite cada vez menos de Max sin cruzar sus límites.

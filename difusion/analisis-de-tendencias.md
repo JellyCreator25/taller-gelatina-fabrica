@@ -50,3 +50,15 @@ Cada publicación guarda sus resultados (likes, reposts, respuestas y citas) a l
 - Bluesky: engagement y reposts (blogs, fiabilidad baja): https://schedulala.com/blog/bluesky-engagement-tips · https://kleoapp.io/platforms/bluesky · https://www.contentdrifter.com/guides/bluesky-growth-playbook
 - Meme marketing y mascotas: https://elioestudio.com/que-es-el-meme-marketing/ · https://www.itdo.com/blog/el-meme-como-cultura/
 - Qué cuenta como spam en automatización: https://opentweet.io/x-automation-rules
+
+## Lo que enseñó Small Magic (9 de diciembre de 2026)
+
+Estudio completo y con fuentes: `difusion/estudios/small-magic-2026-12.md`. Es un caso de un juego de navegador hecho con IA que pasó de 0 a ~840 000 jugadas en unas tres semanas y media; el autor lo lanzó con una audiencia que nosotros no tenemos, así que se copia el oficio, no el alcance. Reglas para el calendario (hipótesis a probar con nuestros resultados, no hechos):
+
+1. **El clip antes que la ficha.** Lo que viajó fue un video de 10 segundos de un solo momento (el hechizo que parte una casa en dos), no la descripción del juego. Cada publicación debería mostrar **un momento** de juego real, de preferencia en video corto (Bluesky admite un video por publicación en mp4, webm o mov; comprobar el límite vigente antes de construir la publicación con video). Hoy salen imágenes fijas de `herramientas/escenas.js`: el siguiente paso es el clip.
+2. **Una publicación = un momento = una frase.** El momento se entiende sin sonido y sin leer; el texto solo pone el remate.
+3. **Cada versión nueva es un episodio.** Small Magic subió seis versiones en un día y cada hechizo nuevo fue un clip nuevo. Cuando un juego publicado reciba una actualización, el anuncio muestra *lo nuevo* en acción, no el juego entero.
+4. **Reto por semilla.** Un reto como el de Snow Globe With Friends («supera 11 485 puntos con la misma caída») funciona sin servidor porque la semilla viaja en el enlace; nuestro motor ya es determinista por semilla. En cuanto el módulo `reto` exista, las publicaciones pueden llevar un enlace-reto.
+5. **El comentario es la lista de pendientes.** Lo que la gente pide de un juego viral (móvil, tabla de líderes) y no encuentra es una oportunidad: nuestros juegos son para celular. Cuando haya comentarios propios, `rumbo` ya los cuenta como aceptación; además se leen como ideas.
+6. **No copiar el relato de la IA.** «Hecho con IA en un día» fue gancho para un público técnico, en la semana del lanzamiento de un modelo. La divulgación de la cuenta sigue como decidió Max (clara, sin prominencia); si algún día se quiere usar como gancho, lo decide él.
+7. **Mucho no se puede copiar:** duelos en línea, tablas globales y cuartos de 40 necesitan servidor; el sitio es estático. Solo lo asíncrono (semilla, marca, enlace) aplica.

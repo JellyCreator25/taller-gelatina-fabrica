@@ -24,6 +24,30 @@
       "costo": "bajo"
     },
     {
+      "id": "reto",
+      "modulo": "reto",
+      "titulo": "Reto por semilla: misma partida, tu marca contra la mía, por enlace",
+      "por_que": "Los juegos del motor son deterministas por semilla (los bots lo usan). Un enlace con semilla y marca («supera estos puntos con la misma caída») crea competencia entre amigos sin servidor ni cuentas y da material de publicación; el hub de Small Magic ya lo usa en Snow Globe With Friends. Pide que cada juego exponga su semilla y su marca a través del módulo.",
+      "aporta": [
+        "retos por semilla",
+        "enlace-reto",
+        "marca compartida"
+      ],
+      "costo": "bajo"
+    },
+    {
+      "id": "repeticion",
+      "modulo": "repeticion",
+      "titulo": "Clip de los últimos segundos: grabarlo, descargarlo y compartirlo",
+      "por_que": "Small Magic creció por un clip de 10 segundos de un solo momento (el hechizo que parte una casa), no por su ficha; el segundo pico fue ~5 veces el del lanzamiento (estudio: difusion/estudios/small-magic-2026-12.md). El módulo graba el lienzo (MediaRecorder) y deja guardar o compartir los últimos 8 a 10 segundos; sirve al jugador para presumir y a la fábrica para producir clips reales de juego (con el solucionador de bots) que Bluesky admite como video. Sin servidor.",
+      "aporta": [
+        "clip de los últimos segundos",
+        "video compartible",
+        "repetición"
+      ],
+      "costo": "alto"
+    },
+    {
       "id": "temas",
       "modulo": "temas",
       "titulo": "Temas visuales intercambiables (colores, fondos, estaciones)",
@@ -42,16 +66,6 @@
         "gravedad",
         "rebotes",
         "colisiones"
-      ],
-      "costo": "alto"
-    },
-    {
-      "id": "repeticion",
-      "modulo": "repeticion",
-      "titulo": "Repetición de la última partida en pocos segundos para compartir",
-      "por_que": "El mejor material de difusión es el propio juego; esto lo deja a un toque del jugador.",
-      "aporta": [
-        "repetición de partida"
       ],
       "costo": "alto"
     }

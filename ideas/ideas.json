@@ -113,6 +113,22 @@
       "costo_estimado": "alto",
       "brief": "Gelatinas de varios sabores salen de moldes y deben llegar a platos del mismo sabor por canales que dibuja el jugador; con los días aparecen moldes y platos nuevos y se pierde cuando un plato se satura. Cada sabor tiene su forma además de su color, para que se pueda jugar sin distinguir colores.",
       "gancho": "El giro propio: canales de gelatina que se estiran (su longitud es el recurso), una ciudad que suena (cada entrega toca una nota de la escala y la congestión mete disonancia, con el módulo de música) y un «mapa del día» con semilla por fecha, compartible sin servidor. Sin ese giro es un clon de un juego premiado de un estudio que vigila las copias, y no debe ir a portales. Reglas de diseño (análisis del 18 de noviembre de 2026): nombre sin «Mini», «Motorways» ni «Metro»; estética de mundo gelatina, no cuadros planos sobre un mapa cenital; sin mapas de ciudades reales ni la misma estructura de modos. Max dio su visto bueno al análisis el 18 de noviembre; no se construye hasta que lo pida."
+    },
+    {
+      "id": "rebanada",
+      "titulo": "Rebanada (corta con el tiempo detenido y mira cómo cae todo)",
+      "mecanica": {
+        "genero": "tiro-arcade",
+        "verbo": "cortar",
+        "objetivo": "puntaje-maximo",
+        "entrada": ["arrastrar"],
+        "progresion": "desbloqueos"
+      },
+      "referencias": ["Fruit Ninja", "Slice It!", "Small Magic (el hechizo Cleave, solo como caso de estudio)"],
+      "riesgo_estimado": "medio",
+      "costo_estimado": "alto",
+      "brief": "Torres de gelatina suben por la pantalla; el tiempo se detiene, trazas una línea y todo lo que cruza se parte en dos; el tiempo vuelve y las piezas caen sobre los platos (o sobre lo que no debías tirar). Se juega por cadenas de puntaje. Cada versión trae un poder de corte nuevo (recta, círculo, ráfaga) que se desbloquea con la racha.",
+      "gancho": "Un solo verbo con física que responde y un momento de 10 segundos que es el clip (lección del estudio de Small Magic: difusion/estudios/small-magic-2026-12.md). El costo es la física de piezas que caen, que el motor aún no tiene (idea «fisica» de motor/ideas.json). El riesgo es parecerse a Fruit Ninja o Slice It!: si el corte se siente igual, es un clon de un género conocido y no debe ir a portales."
     }
   ]
 }
