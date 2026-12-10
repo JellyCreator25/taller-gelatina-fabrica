@@ -24,7 +24,8 @@
       "cartas": "Se juega con mazos",
       "roguelike": "Partidas cortas con mapas y mejoras al azar",
       "aventura-narrativa": "Se avanza una historia con decisiones",
-      "trivia": "Preguntas y respuestas"
+      "trivia": "Preguntas y respuestas",
+      "simulador-colonia": "Personajes autónomos con necesidades trabajan solos en un mundo que el jugador dirige y construye"
     },
     "verbo": {
       "colocar": "Poner piezas o unidades en un sitio",
@@ -74,6 +75,17 @@
       "sin-progresion": "Sin progresión"
     }
   },
-  "libres": ["ambientacion", "arte", "sistemas"],
-  "ampliaciones": []
+  "libres": [
+    "ambientacion",
+    "arte",
+    "sistemas"
+  ],
+  "ampliaciones": [
+    {
+      "fecha": "2026-12-10",
+      "eje": "genero",
+      "valor": "simulador-colonia",
+      "motivo": "Colonia Gelatina 0.2.0 deja de ser un idle: es un simulador de colonia con personajes autónomos con ánimo, carácter y oficio que se dirigen arrastrándolos. No es «gestion» (administrar recursos en una red, como en Canales) porque lo que se decide es dónde pone el jugador a cada personaje y a qué prestar atención en tiempo real."
+    }
+  ]
 }

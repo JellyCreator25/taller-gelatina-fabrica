@@ -1,29 +1,37 @@
-Informe de pruebas · colonia-gelatina v0.1.0
+Informe de pruebas · colonia-gelatina v0.2.0
 
 — escritorio 1280×800
 ok     · el motor común (GGX) está cargado
-ok     · tipografías incrustadas: 3 en uso, 0 con error
+ok     · tipografías incrustadas: 4 en uso, 0 con error
 ok     · sin desplazamiento horizontal al abrir (0 px de más)
-  batir: botón, espacio y toque → 3 de jalea
-  compras: botón y tecla 1 → 2 cucharones, jalea 6.2
-  decreto 1 → «A» (batida ×5.0)
-  guardado → la partida vuelve al recargar (1 decreto, 9/0/0/0 edificios)
-  coronación → «Reinado Equilibrista» a los 687.8 s de juego, decretos abab
-  reiniciar → pide confirmar y luego borra
+  arrastrar: Palacio → repartidor, Cocina → cocinero, Charco → recolector, suelo → sin cambio
+  toque: recoge una gota a mano
+  toque: espanta una mosca a los 36.8 s
+  decreto 1 → «B» con la tecla 2, a los 163.8 s (paciencia del Rey 60)
+  construir: casita con la tecla 1 y sombrilla con el botón
+  adoptar → 5 gelatinitos; siesta activa
+  guardado → vuelve la colonia al recargar (5 gelatinitos, 2 lotes, 197 s)
+  sin manos → el Rey se harta a los 261.4 s: «¡El Rey se hartó!»
+  Banquete → «Reinado Atrevido» a los 703.7 s de juego, decretos bbab
+  reiniciar → pide confirmar y luego empieza de nuevo
 ok     · escenario completo {"segundos":0}
 ok     · sin desplazamiento horizontal al terminar (0 px de más)
 ok     · sin errores de consola ni de página
 ok     · sin conexiones externas
 — celular 390×844
 ok     · el motor común (GGX) está cargado
-ok     · tipografías incrustadas: 3 en uso, 0 con error
+ok     · tipografías incrustadas: 4 en uso, 0 con error
 ok     · sin desplazamiento horizontal al abrir (0 px de más)
-  batir: botón, espacio y toque → 3 de jalea
-  compras: botón y tecla 1 → 2 cucharones, jalea 6.2
-  decreto 1 → «A» (batida ×5.0)
-  guardado → la partida vuelve al recargar (1 decreto, 9/0/0/0 edificios)
-  coronación → «Reinado Equilibrista» a los 695.9 s de juego, decretos abab
-  reiniciar → pide confirmar y luego borra
+  arrastrar: Palacio → repartidor, Cocina → cocinero, Charco → recolector, suelo → sin cambio
+  toque: recoge una gota a mano
+  toque: espanta una mosca a los 66.6 s
+  decreto 1 → «B» con la tecla 2, a los 161 s (paciencia del Rey 55)
+  construir: casita con la tecla 1 y sombrilla con el botón
+  adoptar → 5 gelatinitos; siesta activa
+  guardado → vuelve la colonia al recargar (5 gelatinitos, 2 lotes, 180.8 s)
+  sin manos → el Rey se harta a los 261.4 s: «¡El Rey se hartó!»
+  Banquete → «Reinado Atrevido» a los 703.7 s de juego, decretos bbab
+  reiniciar → pide confirmar y luego empieza de nuevo
 ok     · escenario completo {"segundos":0}
 ok     · sin desplazamiento horizontal al terminar (0 px de más)
 ok     · sin errores de consola ni de página
@@ -31,8 +39,8 @@ ok     · sin conexiones externas
 — portada
 ok     · portada.png generada (1260×1000)
 — clip principal 960×600
-ok     · clip.mp4 generado (13.7 s, 254 KB) y clip.gif (599 KB)
+ok     · clip.mp4 generado (29.8 s, 1153 KB) y clip.gif (632 KB)
 — clip vertical (Shorts, Reels, TikTok)
-ok     · clip-vertical.mp4 generado (12.8 s, 269 KB)
+ok     · clip-vertical.mp4 generado (29.8 s, 884 KB)
 
 Todo en orden

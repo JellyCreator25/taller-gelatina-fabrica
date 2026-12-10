@@ -1,4 +1,4 @@
-# Ficha de itch.io · Colonia Gelatina (v0.1.0)
+# Ficha de itch.io · Colonia Gelatina (v0.2.0)
 
 Se copia y pega en «Edit game». Los ajustes salen de la documentación de itch.io (revísalos si su panel cambió).
 
@@ -15,6 +15,7 @@ Se copia y pega en «Edit game». Los ajustes salen de la documentación de itch
 
 ## Medios para subir
 
+- `medios/captura-final-escritorio.png` — captura para la galería de la página
 - `medios/captura-juego-celular.png` — captura para la galería de la página
 - `medios/captura-juego-escritorio.png` — captura para la galería de la página
 - `medios/clip-vertical.mp4` — video vertical para Shorts, Reels y TikTok
@@ -26,32 +27,33 @@ Se copia y pega en «Edit game». Los ajustes salen de la documentación de itch
 
 **Título:** Colonia Gelatina
 
-**Descripción corta:** Bate una gelatina gigante, compra edificios que producen solos y decreta (sin marcha atrás) hasta coronarte.
+**Descripción corta:** Dirige una colonia de gelatinitos: arrástralos a su puesto, espanta moscas, aguanta el calor y sirve el Banquete antes de que el Rey se harte.
 
-**Controles:** Toca la gelatina o pulsa Batir (barra espaciadora) para juntar jalea. Teclas 1 a 4 para comprar edificios y 5 o 6 para elegir decreto. Con ratón, dedo o solo teclado.
+**Controles:** Arrastra a los gelatinitos con el dedo o el ratón; toca moscas y gotas. Teclas: A adoptar, S siesta, Q y E elegir gelatinito, 1 a 3 oficio, L elegir lote, 1 a 6 construir, barra espaciadora para espantar moscas y recoger gotas.
 
 **Descripción larga (Markdown, copiar tal cual):**
 
 ```markdown
-Un juego incremental con final que se juega directo en el navegador, sin descargas ni registro. Bates una gelatina gigante, compras cucharones, cuencos, moldes y palacios que producen solos, y en cuatro momentos el Consejo te exige un decreto.
+Un juego de gestión en tiempo real que se juega directo en el navegador, sin descargas ni registro. Tienes una colonia de gelatinitos chiquitos y graciosos que caminan, cargan jalea del charco, la cocinan y llevan las gelatinas al Palacio, donde un Rey impaciente espera su Banquete.
 
 **Cómo funciona**
 
-- Batir da jalea; la jalea compra edificios que producen aunque no hagas nada.
-- Hay cuatro decretos, cada uno con dos opciones que se excluyen entre sí. Una vez elegida, no se puede deshacer.
-- La partida termina en la Coronación (unos 10 a 15 minutos).
-- Según cuántos decretos atrevidos elegiste, reinas de una de cinco maneras: Prudente, Previsor, Equilibrista, Atrevido o Temerario. Se pueden coleccionar.
-- Se guarda solo.
+- Arrastra a cada gelatinito a su puesto: al Charco recolecta, a la Cocina cocina, al Palacio reparte. Con la jalea que juntas adoptas más gelatinitos y construyes en seis lotes: casitas, plazas para descansar, sombrillas, ranas que atrapan moscas, otra cocina u otro almacén.
+- Cada gelatinito tiene su carácter: el glotón se come lo que carga, el despistado se queda mirando mariposas, el valiente espanta moscas y el bailarín anima a los demás.
+- Las moscas se llevan jalea y gelatinas; la ola de calor derrite a quien se queda al sol; un gelatinito sin ánimo se pone en huelga.
+- La paciencia del Rey baja sin parar y sube con cada gelatina entregada. Si llega a cero, se come el Banquete él solo.
+- Cuatro veces el Consejo te pide un decreto: dos opciones que no se pueden deshacer. Según qué tan atrevido fuiste reinas de una de cinco maneras, y se pueden coleccionar.
+- Una partida dura unos 10 minutos y se guarda sola.
 
 **Detalles**
 
-- Funciona en celular y en computadora, con dedo, ratón o teclado (teclas 1 a 4 para comprar y 5 o 6 para decretar).
+- Funciona en celular y en computadora, con dedo, ratón o teclado.
 - Español, inglés y chino.
 - Sin anuncios, sin cuentas, sin compras dentro del juego.
 
-**Versión inicial**
+**Versión 0.2.0**
 
-Es una primera versión, en crudo: todavía le faltan música, más decretos y más maneras de reinar. La seguimos mejorando.
+La colonia ya no es una pantalla que se mira: se juega sobre la pantalla. Seguimos mejorándola.
 
 Hecho con ayuda de IA (código, gráficos y texto).
 ```
@@ -60,32 +62,33 @@ Hecho con ayuda de IA (código, gráficos y texto).
 
 **Título:** Jelly Colony
 
-**Descripción corta:** Stir a giant jelly, buy buildings that make more on their own, and issue decrees (no take-backs) until you are crowned.
+**Descripción corta:** Run a colony of tiny jellies: drag them to their posts, swat flies, survive the heat and serve the Banquet before the King loses his patience.
 
-**Controles:** Tap the jelly or press Stir (space bar) to collect jelly. Keys 1 to 4 buy buildings and 5 or 6 choose a decree. Mouse, finger or keyboard only.
+**Controles:** Drag the jellies with a finger or the mouse; tap flies and drops. Keys: A adopt, S siesta, Q and E pick a jelly, 1 to 3 its job, L picks a plot, 1 to 6 build, space bar swats flies and picks up drops.
 
 **Descripción larga (Markdown, copiar tal cual):**
 
 ```markdown
-An idle game with an ending that you play right in the browser, with no downloads or sign-up. You stir a giant jelly, buy ladles, bowls, molds and palaces that make more on their own, and at four moments the Council demands a decree.
+A real-time management game that you play right in the browser, with no downloads and no sign-up. You run a colony of tiny, funny jellies that walk around, carry jelly from the pond, cook it and bring the desserts to the Palace, where an impatient King waits for his Banquet.
 
 **How it works**
 
-- Stirring gives jelly; jelly buys buildings that keep producing even when you do nothing.
-- There are four decrees, each with two options that exclude each other. Once chosen, it cannot be undone.
-- A game ends at the Coronation (about 10 to 15 minutes).
-- Depending on how many bold decrees you picked, you reign in one of five ways: Prudent, Careful, Tightrope, Bold or Reckless. You can collect them.
-- It saves by itself.
+- Drag each jelly to its post: to the Pond it collects, to the Kitchen it cooks, to the Palace it delivers. With the jelly you gather you adopt more jellies and build on six plots: cottages, plazas to rest, parasols, frogs that catch flies, another kitchen or another storehouse.
+- Every jelly has its own character: the glutton eats what it carries, the absent-minded one stares at butterflies, the brave one swats flies and the dancer cheers the others up.
+- Flies steal jelly and desserts; a heat wave melts whoever stays in the sun; a jelly with no mood goes on strike.
+- The King's patience keeps dropping and rises with every dessert delivered. If it reaches zero, he eats the Banquet all by himself.
+- Four times the Council asks for a decree: two options that cannot be undone. Depending on how bold you were you reign in one of five ways, and you can collect them.
+- A game lasts about 10 minutes and saves itself.
 
 **Details**
 
-- Works on phones and computers, with finger, mouse or keyboard (keys 1 to 4 to buy and 5 or 6 to decree).
+- Works on phones and computers, with finger, mouse or keyboard.
 - Spanish, English and Chinese.
 - No ads, no accounts, no in-game purchases.
 
-**First version**
+**Version 0.2.0**
 
-This is an early, rough version: it still lacks music, more decrees and more ways to reign. We keep improving it.
+The colony is no longer a screen you watch: you play on the screen. We keep improving it.
 
 Made with the help of AI (code, graphics and text).
 ```
@@ -94,39 +97,40 @@ Made with the help of AI (code, graphics and text).
 
 **Título:** 果冻殖民地
 
-**Descripción corta:** 搅拌一团巨大的果冻，购买会自己生产的建筑，颁布不能反悔的法令，直到加冕。
+**Descripción corta:** 管理一群小果冻：把它们拖到岗位上，拍苍蝇，扛过热浪，在国王失去耐心之前端上宴会。
 
-**Controles:** 点击果冻或按“搅拌”（空格键）攒果冻。数字键 1 到 4 购买建筑，5 或 6 选择法令。可用鼠标、手指或只用键盘。
+**Controles:** 用手指或鼠标拖动小果冻；点击苍蝇和果冻滴。按键：A 收养，S 午睡，Q 和 E 选小果冻，1 到 3 选岗位，L 选地块，1 到 6 建造，空格键拍苍蝇、捡果冻滴。
 
 **Descripción larga (Markdown, copiar tal cual):**
 
 ```markdown
-一款直接在浏览器里玩的、有结局的增量游戏，无需下载，无需注册。你搅拌一团巨大的果冻，购买大勺、小碗、模具和宫殿让它们自己生产；在四个时刻，议会会要求你颁布法令。
+一款直接在浏览器里玩的即时经营游戏，无需下载，无需注册。你管理一群又小又好笑的小果冻：它们会走路，从水塘背回果冻，在厨房里做成甜点，再送到宫殿，一位没耐心的国王正等着他的宴会。
 
 **玩法**
 
-- 搅拌得到果冻；果冻用来购买建筑，建筑即使你什么都不做也会产出。
-- 共有四项法令，每项有两个互相排斥的选项，选了就不能撤销。
-- 游戏在加冕时结束（大约 10 到 15 分钟）。
-- 根据你选了几个大胆的法令，你会得到五种统治之一：谨慎、远虑、走钢丝、大胆或鲁莽。可以慢慢收集。
-- 进度会自动保存。
+- 把每只小果冻拖到岗位上：拖到水塘去采集，拖到厨房去烹饪，拖到宫殿去送货。用采到的果冻收养更多小果冻，并在六块空地上建造：小屋、休息用的广场、遮阳伞、会抓苍蝇的青蛙、第二个厨房或第二个仓库。
+- 每只小果冻都有性格：贪吃的会偷吃背着的果冻，糊涂的总盯着蝴蝶，勇敢的会拍苍蝇，爱跳舞的会让大家开心。
+- 苍蝇会偷走果冻和甜点；热浪会融化站在太阳下的小果冻；没有心情的小果冻会罢工。
+- 国王的耐心不停下降，每送到一份甜点就回升一点。降到零，他就一个人把宴会吃光。
+- 议会会四次要求你颁布法令：两个选项，选了不能撤销。根据你有多大胆，你会得到五种统治之一，可以慢慢收集。
+- 一局大约 10 分钟，会自动保存。
 
 **细节**
 
-- 手机和电脑都能玩，可用手指、鼠标或键盘（数字键 1 到 4 购买，5 或 6 颁布法令）。
+- 手机和电脑都能玩，可用手指、鼠标或键盘。
 - 支持西班牙语、英语和中文。
 - 没有广告，不用账号，没有游戏内购买。
 
-**初始版本**
+**版本 0.2.0**
 
-这是粗糙的第一版：还缺少音乐、更多法令和更多统治方式。我们会继续改进。
+殖民地不再只是一块用来看的屏幕：你可以直接在屏幕上玩。我们会继续改进。
 
 借助 AI 制作（代码、图形和文字）。
 ```
 
 ## Etiquetas sugeridas
 
-Casual, Idle, Clicker, Strategy, Cute, Colorful, Singleplayer, 2D, Mouse, Funny
+Casual, Simulation, Management, Strategy, Cute, Colorful, Singleplayer, 2D, Mouse, Funny
 
 Se usan solo estas: itch.io avisa de que marcar todas las clasificaciones posibles puede hacer que trate la página como spam.
 

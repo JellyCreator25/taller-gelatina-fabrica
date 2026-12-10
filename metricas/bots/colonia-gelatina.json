@@ -1,144 +1,234 @@
 {
-  "banderas": [
-    {
-      "codigo": "trivial",
-      "escena": "colonia",
-      "nivel": "aviso",
-      "texto": "la política «aleatorio» gana el 100 % de las veces: se gana a ciegas"
-    }
-  ],
-  "descripcion": "Idle con decretos excluyentes: ¿se llega a la Coronación con cualquier combinación de decretos?, ¿cuánto tarda quien juega bien y quien se distrae?, ¿la jalea se conserva?",
+  "banderas": [],
+  "descripcion": "Colonia con paciencia del Rey: ¿se puede servir el Banquete con cualquier combinación de decretos?, ¿cuánto tarda quien juega bien y quien se distrae?, ¿qué tanto del tiempo se está decidiendo?",
   "determinista": true,
   "escenas": {
     "colonia": {
-      "aleatorio": {
+      "alcalde": {
         "errores": [],
-        "exitos": 300,
+        "exitos": 2,
         "motivos": {
-          "coronacion": 300
+          "banquete": 2
         },
-        "ms_simulados_p50": 809250.0,
-        "partidas": 300,
-        "pasos_p50": 1618.5,
-        "puntaje_prom": 1616536.233,
+        "ms_simulados_p50": 679200.0,
+        "partidas": 2,
+        "pasos_p50": 1698.0,
+        "puntaje_prom": 1099.0,
         "resumen": {
-          "clics": {
-            "n": 300,
-            "p50": 724.0
+          "a_mano": {
+            "n": 2,
+            "p50": 687.5
           },
           "decretos": {
+            "n": 2,
+            "p50": 4.0
+          },
+          "derretidos": {
+            "n": 2,
+            "p50": 0.0
+          },
+          "edificios": {
+            "n": 2,
+            "p50": 4.0
+          },
+          "entregadas": {
+            "n": 2,
+            "p50": 100.0
+          },
+          "gelatinitos": {
+            "n": 2,
+            "p50": 9.0
+          },
+          "gotas_evaporadas": {
+            "n": 2,
+            "p50": 0.0
+          },
+          "jalea_desbordada": {
+            "n": 2,
+            "p50": 0.0
+          },
+          "jalea_robada": {
+            "n": 2,
+            "p50": 0.0
+          },
+          "moscas_espantadas": {
+            "n": 2,
+            "p50": 43.5
+          },
+          "progreso": {
+            "n": 2,
+            "p50": 1.0
+          },
+          "rey_final": {
+            "n": 2,
+            "p50": 99.01856000000001
+          },
+          "riesgo": {
+            "n": 2,
+            "p50": 3.0
+          },
+          "segundos_al_final": {
+            "n": 2,
+            "p50": 678.075
+          }
+        },
+        "tasa": 1.0,
+        "violaciones": []
+      },
+      "aleatorio": {
+        "errores": [],
+        "exitos": 0,
+        "motivos": {
+          "rey": 300
+        },
+        "ms_simulados_p50": 158800.0,
+        "partidas": 300,
+        "pasos_p50": 397.0,
+        "puntaje_prom": 37.667,
+        "resumen": {
+          "a_mano": {
+            "n": 300,
+            "p50": 57.0
+          },
+          "decretos": {
+            "n": 300,
+            "p50": 0.0
+          },
+          "derretidos": {
             "n": 300,
             "p50": 4.0
           },
           "edificios": {
             "n": 300,
-            "p50": 143.0
+            "p50": 0.0
+          },
+          "entregadas": {
+            "n": 300,
+            "p50": 3.0
+          },
+          "gelatinitos": {
+            "n": 300,
+            "p50": 4.0
+          },
+          "gotas_evaporadas": {
+            "n": 300,
+            "p50": 39.0
+          },
+          "jalea_desbordada": {
+            "n": 300,
+            "p50": 0.0
+          },
+          "jalea_robada": {
+            "n": 300,
+            "p50": 0.0
+          },
+          "moscas_espantadas": {
+            "n": 300,
+            "p50": 3.0
           },
           "progreso": {
             "n": 300,
-            "p50": 1.000500156538445
+            "p50": 0.0375
+          },
+          "rey_final": {
+            "n": 300,
+            "p50": 0.0
           },
           "riesgo": {
             "n": 300,
-            "p50": 2.0
+            "p50": 0.0
           },
-          "segundos_a_la_corona": {
+          "segundos_al_final": {
             "n": 300,
-            "p50": 808.95
+            "p50": 158.72500000000002
           }
         },
-        "tasa": 1.0,
+        "tasa": 0.0,
         "violaciones": []
       },
       "distraido": {
         "errores": [],
-        "exitos": 300,
+        "exitos": 147,
         "motivos": {
-          "coronacion": 300
+          "banquete": 147,
+          "rey": 153
         },
-        "ms_simulados_p50": 755500.0,
+        "ms_simulados_p50": 528600.0,
         "partidas": 300,
-        "pasos_p50": 1511.0,
-        "puntaje_prom": 1633404.657,
+        "pasos_p50": 1321.5,
+        "puntaje_prom": 682.213,
         "resumen": {
-          "clics": {
+          "a_mano": {
             "n": 300,
-            "p50": 1208.0
+            "p50": 136.5
           },
           "decretos": {
             "n": 300,
             "p50": 4.0
           },
-          "edificios": {
-            "n": 300,
-            "p50": 144.0
-          },
-          "progreso": {
-            "n": 300,
-            "p50": 1.0005346996538373
-          },
-          "riesgo": {
+          "derretidos": {
             "n": 300,
             "p50": 2.0
           },
-          "segundos_a_la_corona": {
-            "n": 300,
-            "p50": 755.4
-          }
-        },
-        "tasa": 1.0,
-        "violaciones": []
-      },
-      "rey": {
-        "errores": [],
-        "exitos": 1,
-        "motivos": {
-          "coronacion": 1
-        },
-        "ms_simulados_p50": 591000,
-        "partidas": 1,
-        "pasos_p50": 1182,
-        "puntaje_prom": 1820070.0,
-        "resumen": {
-          "clics": {
-            "n": 1,
-            "p50": 1034
-          },
-          "decretos": {
-            "n": 1,
-            "p50": 4
-          },
           "edificios": {
-            "n": 1,
-            "p50": 144
+            "n": 300,
+            "p50": 2.0
+          },
+          "entregadas": {
+            "n": 300,
+            "p50": 72.0
+          },
+          "gelatinitos": {
+            "n": 300,
+            "p50": 7.0
+          },
+          "gotas_evaporadas": {
+            "n": 300,
+            "p50": 0.0
+          },
+          "jalea_desbordada": {
+            "n": 300,
+            "p50": 0.0
+          },
+          "jalea_robada": {
+            "n": 300,
+            "p50": 0.0
+          },
+          "moscas_espantadas": {
+            "n": 300,
+            "p50": 12.0
           },
           "progreso": {
-            "n": 1,
-            "p50": 1.0000387153846149
+            "n": 300,
+            "p50": 0.9722500000000007
+          },
+          "rey_final": {
+            "n": 300,
+            "p50": 0.0
           },
           "riesgo": {
-            "n": 1,
-            "p50": 2
+            "n": 300,
+            "p50": 1.0
           },
-          "segundos_a_la_corona": {
-            "n": 1,
-            "p50": 590.9
+          "segundos_al_final": {
+            "n": 300,
+            "p50": 526.3
           }
         },
-        "tasa": 1.0,
+        "tasa": 0.49,
         "violaciones": []
       }
     }
   },
   "factor": 1,
-  "huella_html": "52bfc24d52ab3008f324f9ea68b5a85a4c4518cb73ab99614d8b0f5c755de81b",
+  "huella_html": "9fab062f188d63abda2f2c0ed460399add72b752a9f292318e6722b3148dbe98",
   "juego": "colonia-gelatina",
   "minimo": 300,
   "politicas": {
     "base": "aleatorio",
     "humano": "distraido",
-    "solucionador": "rey"
+    "solucionador": "alcalde"
   },
   "semilla_base": 1000,
-  "version": "0.1.0"
+  "version": "0.2.0"
 }

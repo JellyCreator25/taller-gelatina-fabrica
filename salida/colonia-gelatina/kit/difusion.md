@@ -1,4 +1,4 @@
-# Difusión · Colonia Gelatina (v0.1.0)
+# Difusión · Colonia Gelatina (v0.2.0)
 
 Qué es: el plan para que este juego llegue a la gente. Trae las reglas de cada canal tal como las leí el 12 de noviembre de 2026 en sus páginas oficiales, el texto que corresponde a cada uno, un calendario y un banco de respuestas. Nada de esto publica por sí solo: lo público lleva tu «sí» (ver `plan-lanzamiento.md`).
 
@@ -10,7 +10,7 @@ Qué es: el plan para que este juego llegue a la gente. Trae las reglas de cada 
 - **Después de 4 semanas de datos:** CrazyGames (portal de juegos web); Poki (portal de juegos web); Playgama (portal) mediante su MCP; Anuncios en tu sitio (AdSense, anuncios para juegos HTML5).
 - **Solo tú, a mano:** Comunidades en Reddit y foros de juegos.
 - **No por ahora:** Newgrounds; Google Play (juego envuelto como app); App Store de Apple (juego envuelto como app); Google GameSnacks; Yandex Games; GameDistribution.
-- **Originalidad (mi evaluación, no la de ninguna plataforma):** riesgo **medio** de que un portal lo vea como variante de un género conocido. Los incrementales son un género muy conocido (Cookie Clicker), así que la base no es nueva. Lo propio es que la partida tiene final, y que los cuatro decretos son elecciones excluyentes y permanentes que cambian las reglas de la economía (no solo números más grandes), con cinco reinados distintos que coleccionar según qué tan atrevido fuiste. Es un diferenciador moderado.
+- **Originalidad (mi evaluación, no la de ninguna plataforma):** riesgo **medio** de que un portal lo vea como variante de un género conocido. Los juegos de gestionar una colonia con personajes autónomos (Oxygen Not Included, RimWorld, Dwarf Fortress, Overcooked en lo frenético) son un género conocido, así que la base no es nueva. Lo propio es la escala y el tono: una sola pantalla, personajes chiquitos que se asignan arrastrándolos, una cadena corta (jalea → cocina → Palacio) que se rompe con moscas, calor, huelgas y un Rey cuya paciencia es el reloj, cuatro decretos excluyentes y permanentes que cambian las reglas, y cinco reinados que coleccionar. Es un diferenciador moderado.
 - **Lo que puede frenarlo:** el juego está hecho con IA en 3 de sus 4 partes (código, gráficos, texto y sonido) e itch.io no acepta proyectos con poca intervención humana. Por eso `registro-creacion.md` deja constancia de quién decidió qué. Detalle en «Página del juego en itch.io».
 - **Se publican sin pasos manuales, después de tus pasos de una sola vez:** Sitio propio multilingüe (Cloudflare Pages); Aviso a buscadores (IndexNow); Bluesky (cuenta dedicada de la fábrica); Mastodon (cuenta de bot en un servidor que lo permita); Canal propio de Telegram (con un bot); Tu propio servidor de Discord (webhook).
 - **Para empezar necesito de ti (una sola vez):** crear las cuentas y los permisos de los canales que quieras usar y guardar sus claves en tu entorno de GitHub; canal por canal, qué hace falta está abajo en «Una sola vez (solo tú)», y el resumen de todos los canales en `difusion/MAPA.md`. Yo nunca pido ni escribo tus contraseñas.
@@ -1075,7 +1075,7 @@ Los portales (CrazyGames, Poki, Playgama) se evalúan desde el D28: cada uno se 
 
 **«Se parece a otro juego»**
 
-> Es cierto, comparte género con Cookie Clicker y Universal Paperclips. Lo que intenta hacer distinto: un idle con final donde cuatro decretos de dos opciones excluyentes y sin marcha atrás cambian las reglas de la economía, cinco reinados que coleccionar según qué tan atrevido fuiste, partidas de 10 a 15 minutos, control solo con teclado y textos en español, inglés y chino.
+> Es cierto, comparte género con Oxygen Not Included, RimWorld y Overcooked. Lo que intenta hacer distinto: una colonia de una sola pantalla donde los gelatinitos trabajan solos y se asignan arrastrándolos, moscas, olas de calor y huelgas rompen la cadena, un Rey impaciente marca el reloj, cuatro decretos sin marcha atrás cambian las reglas y hay cinco reinados que coleccionar; partidas de unos 10 minutos, control con dedo, ratón o teclado y textos en español, inglés y chino.
 
 **«¿Van a agregar más cosas?»**
 
@@ -1113,7 +1113,7 @@ Los portales (CrazyGames, Poki, Playgama) se evalúan desde el D28: cada uno se 
 
 **"It looks like another game"**
 
-> Fair point, it shares a genre with Cookie Clicker and Universal Paperclips. What it tries to do differently: an idle game with an ending where four decrees with two mutually exclusive, irreversible options change the rules of the economy, five reigns to collect depending on how bold you were, games of 10 to 15 minutes, keyboard-only control and text in Spanish, English and Chinese.
+> Fair point, it shares a genre with Oxygen Not Included, RimWorld and Overcooked. What it tries to do differently: a one-screen colony where the jellies work on their own and are assigned by dragging them, flies, heat waves and strikes break the chain, an impatient King sets the clock, four irreversible decrees change the rules and there are five reigns to collect; games of about 10 minutes, finger, mouse or keyboard control and text in Spanish, English and Chinese.
 
 **"Will you add more?"**
 
@@ -1151,7 +1151,7 @@ Los portales (CrazyGames, Poki, Playgama) se evalúan desde el D28: cada uno se 
 
 **「和别的游戏很像」**
 
-> 确实，它和 Cookie Clicker和Universal Paperclips 属于同一类型。我想做得不一样的地方是：一款有结局的增量游戏：四项法令各有两个互相排斥且不能撤销的选项，会改变经济规则；根据大胆程度可收集五种统治；一局约 10 到 15 分钟；可只用键盘操作；支持西班牙语、英语和中文。
+> 确实，它和 Oxygen Not Included、RimWorld和Overcooked 属于同一类型。我想做得不一样的地方是：单屏殖民地：小果冻自己干活，靠拖动分配岗位；苍蝇、热浪和罢工会打断生产链；没耐心的国王就是计时器；四项不能撤销的法令改变规则，还有五种统治可以收集；一局约 10 分钟，可用手指、鼠标或键盘，支持西班牙语、英语和中文。
 
 **「会加更多内容吗？」**
 

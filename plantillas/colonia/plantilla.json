@@ -1,12 +1,13 @@
 {
   "nombre": "colonia",
-  "genero": "idle-incremental",
-  "verbo": "elegir",
+  "genero": "simulador-colonia",
+  "verbo": "arrastrar",
   "objetivo": "construir-algo",
   "entrada": [
     "toque",
+    "arrastrar",
     "teclado"
   ],
   "progresion": "mejoras-permanentes",
-  "descripcion": "Idle con final: batir da jalea, la jalea compra edificios que producen solos y en cuatro momentos hay que firmar un decreto (dos opciones excluyentes y permanentes que cambian las reglas de la economía). La partida acaba en la Coronación y el reinado depende de cuántos decretos atrevidos se eligieron."
+  "descripcion": "Simulador de colonia en tiempo real de una sola pantalla: gelatinitos con carácter que caminan solos, se asignan arrastrándolos al Charco, la Cocina o el Palacio, se ponen en huelga si se cansan y se derriten con el calor. Moscas que roban, seis lotes para construir, un Rey cuya paciencia baja sin parar y cuatro decretos excluyentes y permanentes. Se gana sirviendo el Banquete y se pierde si la paciencia del Rey llega a cero; el reinado depende de cuántos decretos atrevidos se eligieron."
 }

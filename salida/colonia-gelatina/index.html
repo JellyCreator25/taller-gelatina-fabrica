@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Colonia Gelatina</title>
-<meta name="description" content="Bate una gelatina gigante, compra edificios que producen solos y decreta (sin marcha atrás) hasta coronarte.">
+<meta name="description" content="Dirige una colonia de gelatinitos: arrástralos a su puesto, espanta moscas, aguanta el calor y sirve el Banquete antes de que el Rey se harte.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Cellipse%20cx%3D%2732%27%20cy%3D%2737%27%20rx%3D%2727%27%20ry%3D%2722%27%20fill%3D%27%232fbf72%27/%3E%3Cellipse%20cx%3D%2723%27%20cy%3D%2732%27%20rx%3D%276%27%20ry%3D%277%27%20fill%3D%27%23fff%27/%3E%3Cellipse%20cx%3D%2741%27%20cy%3D%2732%27%20rx%3D%276%27%20ry%3D%277%27%20fill%3D%27%23fff%27/%3E%3Ccircle%20cx%3D%2724.5%27%20cy%3D%2733.5%27%20r%3D%273%27%20fill%3D%27%2314251b%27/%3E%3Ccircle%20cx%3D%2742.5%27%20cy%3D%2733.5%27%20r%3D%273%27%20fill%3D%27%2314251b%27/%3E%3C/svg%3E">
 <!-- Tipografías incrustadas para que funcione sin conexión (licencia SIL Open Font License 1.1). -->
 <style>
@@ -20,53 +20,65 @@ img{max-width:100%}
 @font-face{font-family:'Nunito Sans';font-style:normal;font-weight:700;font-display:swap;src:url(data:font/woff2;base64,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) format('woff2')}
 </style>
 <style>
-/* Plantilla «colonia» (idle con final): batir da jalea, la jalea compra edificios que la producen sola, y en cuatro momentos de la partida el Consejo pide un
-   DECRETO: dos opciones que se excluyen entre sí y no se pueden deshacer. La partida acaba en la Coronación; según cuántas veces elegiste el camino atrevido,
-   reinas de una manera u otra (cinco reinados que se van coleccionando).
+/* Plantilla «colonia» 0.2.0 (simulador de colonia): una colina con gelatinitos que caminan, cargan jalea del charco, la cocinan y llevan las gelatinas al Palacio.
+   Quien juega los arrastra a su puesto, espanta moscas, aguanta las olas de calor, construye en seis lotes y firma decretos mientras vigila la paciencia del Rey.
    Lo que conserva del andamio:
-   · colores como variables, con tema claro y oscuro (el fondo del body siempre explícito)
+   · colores como variables, con tema claro y oscuro (el fondo del body siempre explícito); la escena del lienzo tiene su propia paleta de caricatura
    · todo texto visible sale de X.t('clave') y se rellena de nuevo con X.onLang (los textos viven en juego.json → textos, en cada idioma)
    · números con X.num; fuente del lienzo con FONT() (trae la tipografía china del sistema)
+   · las reglas (entre las marcas SIM-INICIO y SIM-FIN) son puras y deterministas: no tocan el dibujo y el azar sale de la semilla de la partida
    · el estado para las pruebas se expone en window.__colonia; los bots juegan con el adaptador de GGX.bots (tiempo simulado, determinista)
    · sin conexiones externas, sin Google Fonts: la fábrica incrusta las tipografías */
 :root {
-  --bg: #f1f5ff; --surface: #ffffff; --ink: #15203b; --ink-soft: #4a5a7e; --line: #cfd9f0; --accent: #2f6bdc; --accent-ink: #ffffff; --focus: #1b5fe0; --ok: #1f8f50; --warn: #b4531a; --card: #f7f9ff;
+  --bg: #f1f5ff; --surface: #ffffff; --ink: #15203b; --ink-soft: #4a5a7e; --line: #cfd9f0; --accent: #2f6bdc; --accent-ink: #ffffff; --focus: #1b5fe0; --ok: #1f8f50; --warn: #b4531a; --card: #f7f9ff; --mal: #c0392b;
   --cjk: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", "WenQuanYi Micro Hei";
   --font-display: 'Fredoka', var(--cjk), 'Trebuchet MS', system-ui, sans-serif;
   --font-body: 'Nunito Sans', var(--cjk), system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) { --bg: #0b1020; --surface: #141b33; --ink: #e6ecff; --ink-soft: #9fb0d9; --line: #29345c; --focus: #8db0ff; --ok: #5fd08f; --warn: #ffb27a; --card: #101730; color-scheme: dark; }
+  :root:not([data-theme="light"]) { --bg: #0b1020; --surface: #141b33; --ink: #e6ecff; --ink-soft: #9fb0d9; --line: #29345c; --focus: #8db0ff; --ok: #5fd08f; --warn: #ffb27a; --card: #101730; --mal: #ff8a7a; color-scheme: dark; }
 }
-:root[data-theme="dark"] { --bg: #0b1020; --surface: #141b33; --ink: #e6ecff; --ink-soft: #9fb0d9; --line: #29345c; --focus: #8db0ff; --ok: #5fd08f; --warn: #ffb27a; --card: #101730; color-scheme: dark; }
+:root[data-theme="dark"] { --bg: #0b1020; --surface: #141b33; --ink: #e6ecff; --ink-soft: #9fb0d9; --line: #29345c; --focus: #8db0ff; --ok: #5fd08f; --warn: #ffb27a; --card: #101730; --mal: #ff8a7a; color-scheme: dark; }
 body { background: var(--bg); color: var(--ink); font-family: var(--font-body); min-height: 100vh; }
-.app { box-sizing: border-box; max-width: 760px; margin: 0 auto; padding-block: 12px 22px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.app { box-sizing: border-box; max-width: 900px; margin: 0 auto; padding-block: 10px 22px; padding-left: max(14px, env(safe-area-inset-left, 0px)); padding-right: max(14px, env(safe-area-inset-right, 0px)); }
 header { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-h1 { margin: 0; font: 700 1.5rem/1.1 var(--font-display); text-wrap: balance; }
+h1 { margin: 0; font: 700 1.45rem/1.1 var(--font-display); text-wrap: balance; }
 h2 { margin: 0; font: 700 1.1rem/1.2 var(--font-display); text-wrap: balance; }
 .tools { display: flex; gap: 8px; }
-canvas { display: block; width: 100%; height: auto; margin-top: 12px; border-radius: 18px; background: var(--surface); border: 2px solid var(--line); touch-action: manipulation; cursor: pointer; }
-.cifras { display: flex; align-items: baseline; justify-content: space-between; gap: 6px 16px; flex-wrap: wrap; margin-top: 10px; }
-.jalea { margin: 0; font: 700 1.9rem/1 var(--font-display); }
-.tasa { margin: 0; color: var(--ink-soft); font-weight: 700; }
-.meta { margin-top: 8px; }
-.meta .texto { display: flex; justify-content: space-between; gap: 10px; color: var(--ink-soft); font-size: .9rem; }
-.barra { height: 12px; border-radius: 99px; background: var(--line); overflow: hidden; margin-top: 4px; }
-.barra > i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #4ad58a, #2f6bdc); border-radius: 99px; transition: width .25s ease; }
-@media (prefers-reduced-motion: reduce) { .barra > i { transition: none; } }
-.btn { font: 700 1.05rem var(--font-display); border: 0; border-radius: 14px; padding: .7em 1.5em; background: var(--accent); color: var(--accent-ink); cursor: pointer; min-height: 44px; }
-.btn.grande { width: 100%; margin-top: 10px; font-size: 1.25rem; padding: .8em 1em; background: #1f8f50; }
-.btn.suave { background: transparent; color: var(--ink-soft); border: 2px solid var(--line); font-size: .9rem; padding: .45em 1em; min-height: 40px; }
-.btn:focus-visible, .edif:focus-visible, .op:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
-.edificios { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
-@media (max-width: 480px) { .edificios { grid-template-columns: minmax(0, 1fr); } }
-.edif { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; text-align: left; border: 2px solid var(--line); border-radius: 14px; padding: .55em .8em; background: var(--card); color: var(--ink); cursor: pointer; font: inherit; min-height: 44px; }
-.edif .n { font: 700 1rem var(--font-display); }
-.edif .c { font: 700 1.2rem var(--font-display); text-align: right; }
-.edif .s { color: var(--ink-soft); font-size: .85rem; }
-.edif[aria-disabled="true"] { opacity: .55; cursor: not-allowed; }
-.edif[aria-disabled="false"] { border-color: var(--ok); }
-.decreto { margin-top: 12px; padding: 12px; border: 2px solid var(--warn); border-radius: 16px; background: var(--card); }
+.marcador { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 14px; margin-top: 8px; }
+@media (max-width: 560px) { .marcador { grid-template-columns: minmax(0, 1fr); gap: 4px; } }
+.medidor .et { display: flex; justify-content: space-between; gap: 8px; font: 700 .92rem var(--font-display); color: var(--ink); }
+.medidor .et b { font-weight: 700; color: var(--ink-soft); }
+.barra { height: 11px; border-radius: 99px; background: var(--line); overflow: hidden; margin-top: 3px; }
+.barra > i { display: block; height: 100%; width: 0; border-radius: 99px; transition: width .2s linear; }
+#rJalea { background: linear-gradient(90deg, #4ad58a, #86f0b2); }
+#rBanquete { background: linear-gradient(90deg, #ffb347, #ffd23f); }
+#rRey { background: linear-gradient(90deg, #ff6b6b, #ffd23f 45%, #4ad58a); background-size: 220% 100%; }
+.barra.baja > i { animation: latido .6s ease-in-out infinite alternate; }
+@keyframes latido { from { opacity: 1; } to { opacity: .45; } }
+@media (prefers-reduced-motion: reduce) { .barra > i { transition: none; } .barra.baja > i { animation: none; } }
+canvas { display: block; width: 100%; height: auto; margin-top: 8px; border-radius: 18px; background: #bfe9ff; border: 2px solid var(--line); touch-action: none; cursor: default; user-select: none; -webkit-user-select: none; }
+canvas:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.btn { font: 700 1rem var(--font-display); border: 0; border-radius: 14px; padding: .6em 1.1em; background: var(--accent); color: var(--accent-ink); cursor: pointer; min-height: 44px; }
+.btn.verde { background: #1f8f50; }
+.btn.suave { background: transparent; color: var(--ink-soft); border: 2px solid var(--line); font-size: .9rem; padding: .4em .9em; min-height: 40px; }
+.btn[disabled], .btn[aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
+.btn:focus-visible, .chip:focus-visible, .op:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.acciones { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; align-items: center; }
+.acciones .nota { color: var(--ink-soft); font-size: .85rem; flex: 1 1 14em; }
+.seleccion { margin-top: 8px; padding: 10px 12px; border: 2px solid var(--line); border-radius: 16px; background: var(--card); min-height: 4.2em; }
+.seleccion .fila { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; margin-top: 6px; }
+.seleccion .nom { font: 700 1.05rem var(--font-display); }
+.seleccion .dato { color: var(--ink-soft); font-size: .88rem; }
+.mini { display: inline-block; width: 70px; height: 8px; background: var(--line); border-radius: 99px; overflow: hidden; vertical-align: middle; }
+.mini > i { display: block; height: 100%; background: linear-gradient(90deg, #ff6b6b, #ffd23f, #4ad58a); }
+.roster { margin: 8px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; font: 700 .85rem var(--font-body); border: 2px solid var(--line); border-radius: 99px; padding: .25em .75em .25em .4em; background: var(--surface); color: var(--ink); cursor: pointer; min-height: 36px; }
+.chip i { width: 18px; height: 18px; border-radius: 50% 50% 45% 45%; border: 2px solid #2b1b3d; display: inline-block; }
+.chip[aria-pressed="true"] { border-color: var(--accent); background: var(--card); }
+.chip .of { font-weight: 600; color: var(--ink-soft); }
+.chip.mal { border-color: var(--warn); }
+.decreto { margin-top: 10px; padding: 12px; border: 2px solid var(--warn); border-radius: 16px; background: var(--card); }
 .decreto p { margin: 4px 0 8px; color: var(--ink-soft); }
 .opciones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 @media (max-width: 480px) { .opciones { grid-template-columns: minmax(0, 1fr); } }
@@ -75,13 +87,16 @@ canvas { display: block; width: 100%; height: auto; margin-top: 12px; border-rad
 .op em { color: var(--ink-soft); font-size: .9rem; }
 .op .ef { color: var(--ok); font-weight: 700; font-size: .9rem; }
 .op .ef.mal { color: var(--warn); }
-.elegidos { margin: 10px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+.elegidos { margin: 8px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
 .elegidos li { font-size: .85rem; padding: .25em .7em; border-radius: 99px; background: var(--card); border: 1px solid var(--line); color: var(--ink-soft); }
-.fin { margin-top: 12px; padding: 14px; border: 2px solid var(--ok); border-radius: 16px; background: var(--card); text-align: center; }
+.fin { margin-top: 10px; padding: 14px; border: 2px solid var(--ok); border-radius: 16px; background: var(--card); text-align: center; }
+.fin.cae { border-color: var(--mal); }
 .fin p { margin: 6px 0; }
 .fin .reino { font: 700 1.5rem/1.1 var(--font-display); }
-.pie { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
-.ayuda { margin: 10px 0 0; color: var(--ink-soft); font-size: .85rem; line-height: 1.35; }
+.fin .botones { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 8px; }
+.pie { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+.pie .tasa { color: var(--ink-soft); font-weight: 700; }
+.ayuda { margin: 8px 0 0; color: var(--ink-soft); font-size: .84rem; line-height: 1.4; }
 .sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 [hidden] { display: none !important; }
 </style>
@@ -93,17 +108,20 @@ canvas { display: block; width: 100%; height: auto; margin-top: 12px; border-rad
     <h1 id="titulo"></h1>
     <div class="tools" id="tools"></div>
   </header>
-  <canvas id="cv" width="640" height="340" role="img"></canvas>
-  <div class="cifras">
-    <p class="jalea" id="jalea"></p>
-    <p class="tasa" id="tasa"></p>
+  <div class="marcador">
+    <div class="medidor"><div class="et"><span id="etJalea"></span><b id="vJalea"></b></div><div class="barra"><i id="rJalea"></i></div></div>
+    <div class="medidor"><div class="et"><span id="etBanquete"></span><b id="vBanquete"></b></div><div class="barra" role="progressbar" id="bBanquete" aria-valuemin="0" aria-valuemax="100"><i id="rBanquete"></i></div></div>
+    <div class="medidor"><div class="et"><span id="etRey"></span><b id="vRey"></b></div><div class="barra" role="progressbar" id="bRey" aria-valuemin="0" aria-valuemax="100"><i id="rRey"></i></div></div>
   </div>
-  <div class="meta">
-    <div class="texto"><span id="metaTxt"></span><span id="metaPct"></span></div>
-    <div class="barra" role="progressbar" id="metaBarra" aria-valuemin="0" aria-valuemax="100"><i id="metaRelleno"></i></div>
+  <canvas id="cv" width="800" height="480" role="img" tabindex="0"></canvas>
+  <div class="acciones">
+    <button class="btn verde" id="btnAdoptar" type="button"></button>
+    <button class="btn" id="btnSiesta" type="button"></button>
+    <button class="btn suave" id="btnMano" type="button"></button>
+    <span class="nota" id="nota"></span>
   </div>
-  <button class="btn grande" id="btnBatir" type="button"></button>
-  <div class="edificios" id="edificios"></div>
+  <section class="seleccion" id="seleccion" aria-live="off"></section>
+  <ul class="roster" id="roster"></ul>
   <section class="decreto" id="decreto" aria-labelledby="decTitulo" hidden>
     <h2 id="decTitulo"></h2>
     <p id="decPista"></p>
@@ -115,7 +133,7 @@ canvas { display: block; width: 100%; height: auto; margin-top: 12px; border-rad
     <p class="reino" id="finReino"></p>
     <p id="finDatos"></p>
     <p id="finReinos"></p>
-    <button class="btn" id="btnNueva" type="button"></button>
+    <div class="botones"><button class="btn" id="btnReintentar" type="button"></button><button class="btn verde" id="btnNueva" type="button"></button></div>
   </section>
   <div class="pie">
     <button class="btn suave" id="btnReiniciar" type="button"></button>
@@ -125,7 +143,7 @@ canvas { display: block; width: 100%; height: auto; margin-top: 12px; border-rad
   <p class="sr" id="aviso" role="status" aria-live="polite"></p>
 </div>
 
-<script>window.GGX_CONFIG={"id":"colonia-gelatina","version":"0.1.0","idiomas":["es","en","zh"],"titulo":"Colonia Gelatina","apoyo_url":""};window.JUEGO={"parametros":{"edificios":[{"id":"cucharon","costo":15,"tasa":0.6},{"id":"cuenco","costo":120,"tasa":5},{"id":"molde","costo":1100,"tasa":45},{"id":"palacio","costo":12000,"tasa":420}],"crecimiento":1.15,"clic_por_tasa":0.04,"meta":1400000,"umbrales":[300,6000,80000,700000],"decretos":[{"a":{"clic":5},"b":{"pasivo":1.12,"clic":0.5}},{"a":{"edif":{"2":1.6}},"b":{"edif":{"3":2,"2":0.8}}},{"a":{"costo":0.85},"b":{"global":1.3,"costo":1.2}},{"a":{"edif":{"3":1.5},"global":1.1},"b":{"global":1.7,"meta":1.3}}]},"textos":{"es":{"titulo":"Colonia Gelatina","aria_juego":"La colonia de gelatina: toca la gelatina grande para batir","batir":"Batir","jalea":"Jalea: {n}","tasa":"{n} por segundo","meta":"Coronación: {n} de {m}","meta_aria":"Avance hacia la Coronación","tienes":"Tienes {n}","da":"Da {n} por segundo","e_cucharon":"Cucharón","e_cuenco":"Cuenco","e_molde":"Molde","e_palacio":"Palacio","ef_clic":"Batir ×{x}","ef_pasivo":"Producción de edificios ×{x}","ef_global":"Todo produce ×{x}","ef_costo":"Costos ×{x}","ef_meta":"La corona pide ×{x}","ef_edif":"{nombre} ×{x}","decreto_pista":"El Consejo exige un decreto. Elige uno: no se puede deshacer.","decreto_nuevo":"El Consejo pide un decreto. Elige una de las dos opciones.","decretaste":"Decretaste: {nombre}","corona":"¡Coronación!","reino_0":"Reinado Prudente","reino_1":"Reinado Previsor","reino_2":"Reinado Equilibrista","reino_3":"Reinado Atrevido","reino_4":"Reinado Temerario","fin_datos":"Tardaste {t} y diste {n} batidas.","reinos":"Reinados descubiertos: {n} de {m}","nueva":"Nueva colonia","nueva_aviso":"Nueva colonia lista","reiniciar":"Empezar de nuevo","reiniciar_seguro":"¿Seguro? Pulsa otra vez","mejor":"Mejor tiempo: {t}","ayuda":"Toca la gelatina o pulsa Batir (barra espaciadora) para juntar jalea. Teclas 1 a 4: comprar edificios. Cuando llegue un decreto, elige con las teclas 5 o 6. Se guarda solo.","dec1_titulo":"Decreto del primer cucharón","dec1_a":"Cucharón de plata","dec1_a_f":"Batir vale más. Tu muñeca firmó su propio contrato.","dec1_b":"Cuenco comunal","dec1_b_f":"Que trabajen los edificios; tú, descansa un poco.","dec2_titulo":"Decreto de la cocina","dec2_a":"Moldes de hierro","dec2_a_f":"Más duros, más rápidos, más difíciles de lavar.","dec2_b":"Palacios a todo vapor","dec2_b_f":"Los palacios trabajan el doble; los moldes se ofenden.","dec3_titulo":"Decreto del mercado","dec3_a":"Mercado de gelatina","dec3_a_f":"Todo en rebaja y nadie pregunta por qué.","dec3_b":"Banquete real","dec3_b_f":"Todos comen, todos producen, nadie revisa la cuenta.","dec4_titulo":"Decreto de la corona","dec4_a":"Guardia dorada","dec4_a_f":"Palacios más brillantes y un poquito de orgullo.","dec4_b":"Corona gigante","dec4_b_f":"Todo rinde casi el doble, pero la corona pide más. Es una corona, ¿qué esperabas?"},"en":{"titulo":"Jelly Colony","aria_juego":"The jelly colony: tap the big jelly to stir","batir":"Stir","jalea":"Jelly: {n}","tasa":"{n} per second","meta":"Coronation: {n} of {m}","meta_aria":"Progress toward the Coronation","tienes":"You have {n}","da":"Makes {n} per second","e_cucharon":"Ladle","e_cuenco":"Bowl","e_molde":"Mold","e_palacio":"Palace","ef_clic":"Stir ×{x}","ef_pasivo":"Building output ×{x}","ef_global":"Everything makes ×{x}","ef_costo":"Costs ×{x}","ef_meta":"The crown asks ×{x}","ef_edif":"{nombre} ×{x}","decreto_pista":"The Council demands a decree. Pick one: it cannot be undone.","decreto_nuevo":"The Council wants a decree. Pick one of the two options.","decretaste":"You decreed: {nombre}","corona":"Coronation!","reino_0":"Prudent Reign","reino_1":"Careful Reign","reino_2":"Tightrope Reign","reino_3":"Bold Reign","reino_4":"Reckless Reign","fin_datos":"It took you {t} and {n} stirs.","reinos":"Reigns discovered: {n} of {m}","nueva":"New colony","nueva_aviso":"New colony ready","reiniciar":"Start over","reiniciar_seguro":"Sure? Press again","mejor":"Best time: {t}","ayuda":"Tap the jelly or press Stir (space bar) to collect jelly. Keys 1 to 4: buy buildings. When a decree arrives, choose with keys 5 or 6. It saves by itself.","dec1_titulo":"Decree of the first ladle","dec1_a":"Silver ladle","dec1_a_f":"Stirring is worth more. Your wrist signed its own contract.","dec1_b":"Communal bowl","dec1_b_f":"Let the buildings work; you take a little rest.","dec2_titulo":"Decree of the kitchen","dec2_a":"Iron molds","dec2_a_f":"Harder, faster, harder to wash.","dec2_b":"Palaces at full steam","dec2_b_f":"Palaces work twice as hard; the molds take offense.","dec3_titulo":"Decree of the market","dec3_a":"Jelly market","dec3_a_f":"Everything on sale and nobody asks why.","dec3_b":"Royal banquet","dec3_b_f":"Everyone eats, everyone makes more, nobody checks the bill.","dec4_titulo":"Decree of the crown","dec4_a":"Golden guard","dec4_a_f":"Shinier palaces and a little pride.","dec4_b":"Giant crown","dec4_b_f":"Everything yields almost double, but the crown asks for more. It is a crown, what did you expect?"},"zh":{"titulo":"果冻殖民地","aria_juego":"果冻殖民地：点击大果冻来搅拌","batir":"搅拌","jalea":"果冻：{n}","tasa":"每秒 {n}","meta":"加冕：{n} / {m}","meta_aria":"距离加冕的进度","tienes":"拥有 {n}","da":"每秒产出 {n}","e_cucharon":"大勺","e_cuenco":"小碗","e_molde":"模具","e_palacio":"宫殿","ef_clic":"搅拌 ×{x}","ef_pasivo":"建筑产量 ×{x}","ef_global":"全部产量 ×{x}","ef_costo":"价格 ×{x}","ef_meta":"王冠要求 ×{x}","ef_edif":"{nombre} ×{x}","decreto_pista":"议会要求颁布一项法令。请选一个，选了就不能撤销。","decreto_nuevo":"议会请你颁布法令。请在两个选项中选一个。","decretaste":"你颁布了：{nombre}","corona":"加冕！","reino_0":"谨慎的统治","reino_1":"远虑的统治","reino_2":"走钢丝的统治","reino_3":"大胆的统治","reino_4":"鲁莽的统治","fin_datos":"用时 {t}，搅拌了 {n} 次。","reinos":"已发现的统治：{n} / {m}","nueva":"新的殖民地","nueva_aviso":"新的殖民地已就绪","reiniciar":"重新开始","reiniciar_seguro":"确定吗？再按一次","mejor":"最快用时：{t}","ayuda":"点击果冻或按“搅拌”（空格键）攒果冻。数字键 1 到 4 购买建筑。法令出现时，按 5 或 6 选择。进度会自动保存。","dec1_titulo":"第一把大勺法令","dec1_a":"银大勺","dec1_a_f":"搅拌更值钱。你的手腕自己签了合同。","dec1_b":"公共小碗","dec1_b_f":"让建筑去干活，你歇一会儿。","dec2_titulo":"厨房法令","dec2_a":"铁模具","dec2_a_f":"更硬，更快，也更难洗。","dec2_b":"宫殿全速运转","dec2_b_f":"宫殿产量翻倍，模具很不高兴。","dec3_titulo":"市场法令","dec3_a":"果冻市场","dec3_a_f":"全场打折，没人问为什么。","dec3_b":"皇家盛宴","dec3_b_f":"大家吃得多，产得多，没人看账单。","dec4_titulo":"王冠法令","dec4_a":"金色卫队","dec4_a_f":"宫殿更闪亮，还多了一点骄傲。","dec4_b":"巨型王冠","dec4_b_f":"什么都几乎翻倍，但王冠要得更多。这可是王冠，不然呢？"}}};</script>
+<script>window.GGX_CONFIG={"id":"colonia-gelatina","version":"0.2.0","idiomas":["es","en","zh"],"titulo":"Colonia Gelatina","apoyo_url":""};window.JUEGO={"parametros":{"meta":80,"umbrales":[12,32,52,68],"jalea_inicial":20,"animo_inicial":0.9,"iniciales":4,"tope_base":4,"tope_por_casita":2,"adoptar_costo":18,"adoptar_crece":1.4,"carga":3,"vel":58,"receta":3,"t_cocina":5.5,"listas_max":8,"reparto_carga":2,"gota_cada":1.2,"gota_vida":16,"gotas_max":14,"almacen_cap":120,"almacen_extra":90,"desgaste":0.005,"descanso":0.07,"plaza_bajo":0.22,"plaza_alto":0.82,"rey_inicio":100,"rey_gracia":45,"rey_drena_gracia":0.3,"rey_drena":1.1,"rey_drena_prog":1.6,"rey_por_gel":15,"calor_primero":110,"calor_cada":[70,110],"calor_aviso":6,"calor_dura":16,"calor_derrite":0.07,"calor_recupera":0.12,"charco_s":10,"mosca_primera":40,"mosca_cada_ini":38,"mosca_cada_fin":13,"mosca_posada":1.4,"mosca_huida":95,"mosca_vuelo":80,"mosca_botin_almacen":3,"siesta_dura":10,"siesta_enfria":50,"costos":{"casita":45,"plaza":70,"rana":60,"sombrilla":40,"cocina":90,"almacen":55},"maximos":{"casita":4,"plaza":2,"rana":2,"sombrilla":3,"cocina":2,"almacen":1},"demoler":0.4,"premio_costo":6,"premio_animo":0.5,"decretos":[{"a":{"desgaste":0.6,"ritmo":0.95},"b":{"ritmo":1.25,"desgaste":1.7}},{"a":{"moscas":0.5},"b":{"moscas":1.8,"gotas":1.4}},{"a":{"receta":0.7},"b":{"receta":2,"valor":1.4}},{"a":{"calor":0.5,"descanso":1.3,"ritmo":1.08},"b":{"meta":1.25,"ritmo":1.15,"paciencia":0.8}}]},"textos":{"es":{"titulo":"Colonia Gelatina","aria_juego":"Colonia de gelatina: {g} gelatinitos, jalea {j}, banquete {e} de {m}, paciencia del Rey {r} por ciento. Arrastra a un gelatinito a un puesto; la barra espaciadora espanta moscas y recoge gotas.","jalea":"Jalea","banquete":"Banquete","rey":"Paciencia del Rey","animo":"Ánimo","adoptar":"Adoptar gelatinito ({c})","adoptar_sin_casa":"Sin casa libre: construye una casita","siesta":"¡Siesta!","siesta_activa":"Siesta…","siesta_enfria":"Siesta en {s} s","mano":"Mano: espanta moscas y recoge gotas","nota_inicio":"Arrastra a un gelatinito al Charco (recolecta), a la Cocina (cocina) o al Palacio (reparte).","nota_calor_aviso":"¡Viene una ola de calor! Pulsa Siesta o construye una sombrilla.","nota_calor":"Calor: lo que está al sol se derrite. Busca la sombra.","sel_nada":"Toca a un gelatinito o un lote vacío. Arrastra a los gelatinitos a su puesto.","lote_n":"Lote {n}","lote_vacio":"Lote vacío","lote_pista":"Construye lo que más falta te haga.","e_casita":"Casita","e_plaza":"Plaza","e_rana":"Rana atrapamoscas","e_sombrilla":"Sombrilla","e_cocina":"Cocina","e_almacen":"Almacén","d_casita":"Da casa a 2 gelatinitos más.","d_plaza":"Aquí descansan y recuperan ánimo; también da sombra.","d_rana":"Atrapa moscas con la lengua, solita.","d_sombrilla":"Da una sombra grande contra el calor.","d_cocina":"Otro fogón: más gelatinas a la vez.","d_almacen":"Más espacio para guardar jalea.","demoler":"Demoler (+{n})","premiar":"Premio ({c})","despertar":"Despertar","of_recolector":"Recolector","of_cocinero":"Cocinero","of_repartidor":"Repartidor","of_libre":"Libre","q_gloton":"Glotón: se come la jalea que carga","q_despistado":"Despistado: lo distraen las mariposas","q_valiente":"Valiente: espanta moscas","q_bailarin":"Bailarín: anima a los que descansan","st_huelga":"En huelga","st_distr":"Distraído","st_der":"Hecho charquito","st_libre":"Libre, sin puesto","st_trabaja":"Trabajando","st_plaza":"Descansando en la plaza","st_siesta":"Durmiendo la siesta","lug_charco":"Charco","lug_almacen":"Almacén","lug_cocina":"Cocina","lug_palacio":"Palacio","z_recolector":"Recolectar","z_cocinero":"Cocinar","z_repartidor":"Repartir","banner_calor":"¡Ola de calor! {s} s","banner_calor_aviso":"Viene calor en {s} s","banner_siesta":"Siesta… Zzz","b_paf":"¡Paf!","b_desborda":"¡Se desborda!","b_roba":"¡Mi jalea!","b_eructo":"¡Buuurp!","b_distr":"¿Eh? ¡Una mariposa!","b_despierta":"¡Ya, ya, ya voy!","b_huelga":"¡HUELGA!","b_vuelve":"¡Ya estoy mejor!","b_derrite":"Me… derrito…","b_rearma":"¡Ya soy yo otra vez!","b_adopta":"¡Hola, soy {n}!","b_premio":"¡Gracias, jefe!","b_suelta":"¡Wiii!","av_adopta":"{n} se unió a la colonia","av_calor_aviso":"Aviso: ola de calor en {s} segundos","av_calor_ini":"¡Ola de calor! Los que están al sol se derriten","av_calor_fin":"Pasó el calor","av_construye":"Construiste: {e}","av_demuele":"Demolido","av_derrite":"{n} se derritió","av_desborda":"El almacén está lleno: la jalea se desborda","av_huelga":"{n} se puso en huelga","av_mosca":"¡Llegó una mosca!","av_oficio":"{n} ahora es {o}","av_rey_bajo":"¡Se le acaba la paciencia al Rey!","av_roba":"¡Una mosca se robó algo!","av_siesta":"¡Siesta general!","av_siesta_fin":"Termina la siesta","ef_ritmo":"Ritmo ×{x}","ef_desgaste":"Cansancio ×{x}","ef_descanso":"Descanso ×{x}","ef_moscas":"Moscas ×{x}","ef_gotas":"Gotas de jalea ×{x}","ef_calor":"Calor ×{x}","ef_receta":"Jalea por gelatina ×{x}","ef_valor":"Cada gelatina vale ×{x}","ef_meta":"Banquete ×{x}","ef_paciencia":"Gasto de paciencia del Rey ×{x}","decreto_pista":"El Consejo pide un decreto. Elige uno: no se puede deshacer.","decreto_nuevo":"El Consejo pide un decreto. Elige una de las dos opciones.","decretaste":"Decretaste: {nombre}","dec1_titulo":"Decreto del reloj","dec1_a":"Siestas largas","dec1_a_f":"Menos cansancio y un poco menos de prisa. Nadie se queja… mucho.","dec1_b":"Turnos dobles","dec1_b_f":"Todos más rápidos y más cansados. El Rey está encantado.","dec2_titulo":"Decreto de las moscas","dec2_a":"Ahuyentamoscas real","dec2_a_f":"Llega la mitad de moscas. Nadie sabe cómo; es magia de palacio.","dec2_b":"Fiesta de moscas","dec2_b_f":"Llegan más, pero también cae más jalea. ¿Quién dijo que era mala idea?","dec3_titulo":"Decreto de la receta","dec3_a":"Receta económica","dec3_a_f":"Menos jalea por gelatina. Dicen que sabe igual.","dec3_b":"Receta de gala","dec3_b_f":"Mucha más jalea, pero cada gelatina vale más en el Banquete.","dec4_titulo":"Decreto de la corona","dec4_a":"Sombra para todos","dec4_a_f":"El calor pega menos, se descansa mejor y se trabaja un poco más rápido.","dec4_b":"Corona de cristal","dec4_b_f":"El Banquete crece y todos corren más, pero el Rey tiene más paciencia.","corona":"¡Coronación!","reino_0":"Reinado Prudente","reino_1":"Reinado Previsor","reino_2":"Reinado Equilibrista","reino_3":"Reinado Atrevido","reino_4":"Reinado Temerario","fin_datos":"Tardaste {t}, entregaste {n} gelatinas y espantaste {m} moscas.","reinos":"Reinados descubiertos: {n} de {m}","cae_titulo":"¡El Rey se hartó!","cae_texto":"Se comió el Banquete él solo y se fue a dormir.","cae_datos":"Aguantaste {t}. Entregaste {n} gelatinas ({m} de {q} del Banquete).","nueva":"Nueva colonia","nueva_aviso":"Nueva colonia lista","reintentar":"Reintentar la misma colonia","reiniciar":"Empezar de nuevo","reiniciar_seguro":"¿Seguro? Pulsa otra vez","mejor":"Mejor tiempo: {t}","no_se_pudo":"No se pudo: falta jalea o lugar, o ya no está.","ayuda":"Arrastra a los gelatinitos al Charco (recolectan), a la Cocina (cocinan) o al Palacio (reparten). Toca las moscas y las gotas con el dedo o el ratón; la barra espaciadora hace lo mismo. Teclas: A adopta, S siesta, Q y E eligen gelatinito, 1 a 3 su oficio, L elige lote y 1 a 6 construyen, P premio, X demoler. Se guarda solo."},"en":{"titulo":"Jelly Colony","aria_juego":"Jelly colony: {g} jellies, jelly {j}, banquet {e} of {m}, King's patience {r} percent. Drag a jelly to a post; the space bar swats flies and picks up drops.","jalea":"Jelly","banquete":"Banquet","rey":"King's patience","animo":"Mood","adoptar":"Adopt a jelly ({c})","adoptar_sin_casa":"No free house: build a cottage","siesta":"Siesta!","siesta_activa":"Siesta…","siesta_enfria":"Siesta in {s} s","mano":"Hand: swat flies and pick up drops","nota_inicio":"Drag a jelly to the Pond (collects), the Kitchen (cooks) or the Palace (delivers).","nota_calor_aviso":"A heat wave is coming! Press Siesta or build a parasol.","nota_calor":"Heat: whatever stands in the sun melts. Find shade.","sel_nada":"Tap a jelly or an empty plot. Drag jellies to their posts.","lote_n":"Plot {n}","lote_vacio":"Empty plot","lote_pista":"Build whatever you miss the most.","e_casita":"Cottage","e_plaza":"Plaza","e_rana":"Fly-catching frog","e_sombrilla":"Parasol","e_cocina":"Kitchen","e_almacen":"Storehouse","d_casita":"Houses 2 more jellies.","d_plaza":"They rest and cheer up here; it also gives shade.","d_rana":"Catches flies with its tongue, all by itself.","d_sombrilla":"Gives big shade against the heat.","d_cocina":"Another stove: more jellies cooked at once.","d_almacen":"More room to store jelly.","demoler":"Demolish (+{n})","premiar":"Treat ({c})","despertar":"Wake up","of_recolector":"Collector","of_cocinero":"Cook","of_repartidor":"Courier","of_libre":"Free","q_gloton":"Glutton: eats the jelly it carries","q_despistado":"Absent-minded: butterflies distract it","q_valiente":"Brave: swats flies","q_bailarin":"Dancer: cheers up those who rest","st_huelga":"On strike","st_distr":"Distracted","st_der":"Melted into a puddle","st_libre":"Free, no post","st_trabaja":"Working","st_plaza":"Resting at the plaza","st_siesta":"Taking a siesta","lug_charco":"Pond","lug_almacen":"Storehouse","lug_cocina":"Kitchen","lug_palacio":"Palace","z_recolector":"Collect","z_cocinero":"Cook","z_repartidor":"Deliver","banner_calor":"Heat wave! {s} s","banner_calor_aviso":"Heat in {s} s","banner_siesta":"Siesta… Zzz","b_paf":"Splat!","b_desborda":"It overflows!","b_roba":"My jelly!","b_eructo":"Buuurp!","b_distr":"Huh? A butterfly!","b_despierta":"Okay, okay, coming!","b_huelga":"STRIKE!","b_vuelve":"I feel better!","b_derrite":"I'm… melting…","b_rearma":"I'm me again!","b_adopta":"Hi, I'm {n}!","b_premio":"Thanks, boss!","b_suelta":"Wheee!","av_adopta":"{n} joined the colony","av_calor_aviso":"Warning: heat wave in {s} seconds","av_calor_ini":"Heat wave! Whoever stands in the sun melts","av_calor_fin":"The heat is over","av_construye":"You built: {e}","av_demuele":"Demolished","av_derrite":"{n} melted","av_desborda":"The storehouse is full: jelly is overflowing","av_huelga":"{n} went on strike","av_mosca":"A fly arrived!","av_oficio":"{n} is now {o}","av_rey_bajo":"The King is running out of patience!","av_roba":"A fly stole something!","av_siesta":"General siesta!","av_siesta_fin":"Siesta is over","ef_ritmo":"Pace ×{x}","ef_desgaste":"Tiredness ×{x}","ef_descanso":"Rest ×{x}","ef_moscas":"Flies ×{x}","ef_gotas":"Jelly drops ×{x}","ef_calor":"Heat ×{x}","ef_receta":"Jelly per dessert ×{x}","ef_valor":"Each dessert is worth ×{x}","ef_meta":"Banquet ×{x}","ef_paciencia":"King's patience drain ×{x}","decreto_pista":"The Council asks for a decree. Pick one: it cannot be undone.","decreto_nuevo":"The Council asks for a decree. Choose one of the two options.","decretaste":"You decreed: {nombre}","dec1_titulo":"Decree of the clock","dec1_a":"Long siestas","dec1_a_f":"Less tiredness and a little less hurry. Nobody complains… much.","dec1_b":"Double shifts","dec1_b_f":"Everyone faster and more tired. The King is delighted.","dec2_titulo":"Decree of the flies","dec2_a":"Royal fly repellent","dec2_a_f":"Half as many flies. Nobody knows how; it's palace magic.","dec2_b":"Fly party","dec2_b_f":"More flies come, but more jelly falls too. Who said it was a bad idea?","dec3_titulo":"Decree of the recipe","dec3_a":"Thrifty recipe","dec3_a_f":"Less jelly per dessert. They say it tastes the same.","dec3_b":"Gala recipe","dec3_b_f":"Much more jelly, but each dessert counts for more at the Banquet.","dec4_titulo":"Decree of the crown","dec4_a":"Shade for everyone","dec4_a_f":"The heat hurts less, resting works better and everyone works a bit faster.","dec4_b":"Crystal crown","dec4_b_f":"The Banquet grows and everyone hurries, but the King is more patient.","corona":"Coronation!","reino_0":"Prudent Reign","reino_1":"Far-sighted Reign","reino_2":"Tightrope Reign","reino_3":"Bold Reign","reino_4":"Reckless Reign","fin_datos":"You took {t}, delivered {n} desserts and swatted {m} flies.","reinos":"Reigns discovered: {n} of {m}","cae_titulo":"The King has had enough!","cae_texto":"He ate the whole Banquet by himself and went to bed.","cae_datos":"You lasted {t}. You delivered {n} desserts ({m} of {q} for the Banquet).","nueva":"New colony","nueva_aviso":"New colony ready","reintentar":"Retry the same colony","reiniciar":"Start over","reiniciar_seguro":"Sure? Press again","mejor":"Best time: {t}","no_se_pudo":"Could not do it: not enough jelly or room, or it is gone.","ayuda":"Drag the jellies to the Pond (they collect), the Kitchen (they cook) or the Palace (they deliver). Tap flies and drops with a finger or the mouse; the space bar does the same. Keys: A adopt, S siesta, Q and E pick a jelly, 1 to 3 its job, L picks a plot and 1 to 6 build, P treat, X demolish. It saves itself."},"zh":{"titulo":"果冻殖民地","aria_juego":"果冻殖民地：{g} 只小果冻，果冻 {j}，宴会 {e}/{m}，国王的耐心 {r}%。把小果冻拖到岗位上；空格键可以拍苍蝇、捡果冻滴。","jalea":"果冻","banquete":"宴会","rey":"国王的耐心","animo":"心情","adoptar":"收养小果冻（{c}）","adoptar_sin_casa":"没有空房：先盖小屋","siesta":"午睡！","siesta_activa":"午睡中…","siesta_enfria":"{s} 秒后可午睡","mano":"动手：拍苍蝇、捡果冻滴","nota_inicio":"把小果冻拖到水塘（采集）、厨房（烹饪）或宫殿（送货）。","nota_calor_aviso":"热浪要来了！按午睡，或者盖一把遮阳伞。","nota_calor":"热浪：晒着太阳的会融化，快找阴凉。","sel_nada":"点一只小果冻或一块空地。把小果冻拖到岗位上。","lote_n":"地块 {n}","lote_vacio":"空地块","lote_pista":"盖最需要的建筑。","e_casita":"小屋","e_plaza":"广场","e_rana":"青蛙捕蝇器","e_sombrilla":"遮阳伞","e_cocina":"厨房","e_almacen":"仓库","d_casita":"再住下 2 只小果冻。","d_plaza":"在这里休息，恢复心情，还有阴凉。","d_rana":"自己用舌头抓苍蝇。","d_sombrilla":"大片阴凉，抵挡热浪。","d_cocina":"多一个灶：同时做更多果冻。","d_almacen":"更大的果冻仓库。","demoler":"拆除（+{n}）","premiar":"奖励（{c}）","despertar":"叫醒","of_recolector":"采集员","of_cocinero":"厨师","of_repartidor":"送货员","of_libre":"闲着","q_gloton":"贪吃：会偷吃背着的果冻","q_despistado":"糊涂：总被蝴蝶吸引","q_valiente":"勇敢：会拍苍蝇","q_bailarin":"爱跳舞：让休息的伙伴更开心","st_huelga":"罢工","st_distr":"走神","st_der":"化成一摊","st_libre":"闲着，没有岗位","st_trabaja":"工作中","st_plaza":"在广场休息","st_siesta":"在睡午觉","lug_charco":"水塘","lug_almacen":"仓库","lug_cocina":"厨房","lug_palacio":"宫殿","z_recolector":"采集","z_cocinero":"烹饪","z_repartidor":"送货","banner_calor":"热浪！{s} 秒","banner_calor_aviso":"{s} 秒后有热浪","banner_siesta":"午睡中… 呼噜","b_paf":"啪！","b_desborda":"满出来了！","b_roba":"我的果冻！","b_eructo":"嗝！","b_distr":"咦？有蝴蝶！","b_despierta":"来了来了！","b_huelga":"罢工！","b_vuelve":"我好多了！","b_derrite":"我…融化了…","b_rearma":"我又回来了！","b_adopta":"大家好，我是{n}！","b_premio":"谢谢老板！","b_suelta":"哇！","av_adopta":"{n} 加入了殖民地","av_calor_aviso":"预警：{s} 秒后有热浪","av_calor_ini":"热浪来了！晒着太阳的会融化","av_calor_fin":"热浪过去了","av_construye":"建好了：{e}","av_demuele":"已拆除","av_derrite":"{n} 融化了","av_desborda":"仓库满了，果冻溢出来了","av_huelga":"{n} 罢工了","av_mosca":"来了一只苍蝇！","av_oficio":"{n} 现在是{o}","av_rey_bajo":"国王快没耐心了！","av_roba":"苍蝇偷走了东西！","av_siesta":"全体午睡！","av_siesta_fin":"午睡结束","ef_ritmo":"速度 ×{x}","ef_desgaste":"疲劳 ×{x}","ef_descanso":"休息 ×{x}","ef_moscas":"苍蝇 ×{x}","ef_gotas":"果冻滴 ×{x}","ef_calor":"热量 ×{x}","ef_receta":"每份果冻用料 ×{x}","ef_valor":"每份价值 ×{x}","ef_meta":"宴会目标 ×{x}","ef_paciencia":"国王耐心消耗 ×{x}","decreto_pista":"议会要求颁布一项法令。请选一个，选了就不能撤销。","decreto_nuevo":"议会请你颁布法令。请在两个选项中选一个。","decretaste":"你颁布了：{nombre}","dec1_titulo":"时钟法令","dec1_a":"长午睡","dec1_a_f":"没那么累，也没那么赶。没人抱怨…不太抱怨。","dec1_b":"双倍轮班","dec1_b_f":"大家更快也更累。国王非常高兴。","dec2_titulo":"苍蝇法令","dec2_a":"皇家驱蝇","dec2_a_f":"苍蝇少一半。没人知道为什么，大概是宫廷魔法。","dec2_b":"苍蝇派对","dec2_b_f":"来的苍蝇更多，掉的果冻也更多。谁说这不是好主意？","dec3_titulo":"食谱法令","dec3_a":"节俭食谱","dec3_a_f":"每份用的果冻更少。听说味道一样。","dec3_b":"盛宴食谱","dec3_b_f":"用的果冻多得多，但每份在宴会上更值钱。","dec4_titulo":"王冠法令","dec4_a":"人人有阴凉","dec4_a_f":"热浪没那么难受，休息更有效，干活也快一点。","dec4_b":"水晶王冠","dec4_b_f":"宴会更大，大家跑得更快，但国王更有耐心。","corona":"加冕！","reino_0":"谨慎的统治","reino_1":"远虑的统治","reino_2":"走钢丝的统治","reino_3":"大胆的统治","reino_4":"鲁莽的统治","fin_datos":"你用了 {t}，送出 {n} 份果冻，拍了 {m} 只苍蝇。","reinos":"已发现的统治：{n} / {m}","cae_titulo":"国王受够了！","cae_texto":"他一个人吃光了宴会，然后去睡觉了。","cae_datos":"你坚持了 {t}。送出 {n} 份果冻（宴会 {m} / {q}）。","nueva":"新殖民地","nueva_aviso":"新殖民地已准备好","reintentar":"重玩这个殖民地","reiniciar":"重新开始","reiniciar_seguro":"确定吗？再按一次","mejor":"最佳时间：{t}","no_se_pudo":"没做成：果冻或空地不够，或者它已经不在了。","ayuda":"把小果冻拖到水塘（采集）、厨房（烹饪）或宫殿（送货）。用手指或鼠标点苍蝇和果冻滴；空格键效果一样。按键：A 收养，S 午睡，Q 和 E 选小果冻，1 到 3 选岗位，L 选地块，1 到 6 建造，P 奖励，X 拆除。会自动保存。"}}};</script>
 <script id="ggx">
 /* GGX · motor común de la fábrica de juegos.
    Todo es opcional: cada plantilla usa lo que necesite. Sin red, sin analítica, sin cookies.
@@ -742,341 +760,1133 @@ const cv = $('cv'), g = cv.getContext('2d');
 const BOT = !!(X.bots && X.bots.activo);
 const FONT = (px, w) => w + ' ' + px + 'px Fredoka, ' + X.cjk + ', "Trebuchet MS", sans-serif';
 const reduce = () => !!(X.a11y && X.a11y.reducedMotion && X.a11y.reducedMotion());
-const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
-// ---- las reglas: puras y deterministas (no hay azar: dos partidas con las mismas decisiones salen idénticas) ---------------------------------------
+// ==SIM-INICIO==
+// ---- las reglas: deterministas (todo el azar sale de la semilla de la partida); el dibujo no las toca -----------------------------------------
+const W = 800, H = 480, DT = 50;                         // el mundo avanza en pasos fijos de 50 ms (igual para el juego y para los bots)
 const DEF = {
-  edificios: [{ id: 'cucharon', costo: 15, tasa: 0.6 }, { id: 'cuenco', costo: 120, tasa: 5 }, { id: 'molde', costo: 1100, tasa: 45 }, { id: 'palacio', costo: 12000, tasa: 420 }],
-  crecimiento: 1.15, clic_por_tasa: 0.04, meta: 1400000, umbrales: [300, 6000, 80000, 700000],
+  meta: 80, umbrales: [12, 32, 52, 68],
+  jalea_inicial: 20, animo_inicial: 0.9, iniciales: 4, tope_base: 4, tope_por_casita: 2,
+  adoptar_costo: 18, adoptar_crece: 1.4,
+  carga: 3, vel: 58, receta: 3, t_cocina: 5.5, listas_max: 8, reparto_carga: 2,
+  gota_cada: 1.2, gota_vida: 16, gotas_max: 14,
+  almacen_cap: 120, almacen_extra: 90,
+  desgaste: 0.005, descanso: 0.07, plaza_bajo: 0.22, plaza_alto: 0.82,
+  rey_inicio: 100, rey_gracia: 45, rey_drena_gracia: 0.3, rey_drena: 1.1, rey_drena_prog: 1.6, rey_por_gel: 15,
+  calor_primero: 110, calor_cada: [70, 110], calor_aviso: 6, calor_dura: 16, calor_derrite: 0.07, calor_recupera: 0.12, charco_s: 10,
+  mosca_primera: 40, mosca_cada_ini: 38, mosca_cada_fin: 13, mosca_posada: 1.4, mosca_huida: 95, mosca_vuelo: 80, mosca_botin_almacen: 3,
+  siesta_dura: 10, siesta_enfria: 50,
+  costos: { casita: 45, plaza: 70, rana: 60, sombrilla: 40, cocina: 90, almacen: 55 },
+  maximos: { casita: 4, plaza: 2, rana: 2, sombrilla: 3, cocina: 2, almacen: 1 },
+  demoler: 0.4, premio_costo: 6, premio_animo: 0.5,
   decretos: [
-    { a: { clic: 5 }, b: { pasivo: 1.12, clic: 0.5 } },
-    { a: { edif: { 2: 1.6 } }, b: { edif: { 3: 2, 2: 0.8 } } },
-    { a: { costo: 0.85 }, b: { global: 1.3, costo: 1.2 } },
-    { a: { edif: { 3: 1.5 }, global: 1.1 }, b: { global: 1.7, meta: 1.3 } },
+    { a: { desgaste: 0.6, ritmo: 0.95 }, b: { ritmo: 1.25, desgaste: 1.7 } },
+    { a: { moscas: 0.5 }, b: { moscas: 1.8, gotas: 1.4 } },
+    { a: { receta: 0.7 }, b: { receta: 2.0, valor: 1.4 } },
+    { a: { calor: 0.5, descanso: 1.3, ritmo: 1.08 }, b: { meta: 1.25, ritmo: 1.15, paciencia: 0.8 } },
   ],
 };
-const EDIF = PJ.edificios || DEF.edificios, CREC = PJ.crecimiento || DEF.crecimiento, CLIC_TASA = PJ.clic_por_tasa != null ? PJ.clic_por_tasa : DEF.clic_por_tasa;
-const META = PJ.meta || DEF.meta, UMBRAL = PJ.umbrales || DEF.umbrales, DECRETOS = PJ.decretos || DEF.decretos, NE = EDIF.length, ND = DECRETOS.length;
-const MS_PASO = 100;                                   // el mundo avanza en pasos fijos de 100 ms (igual para el juego y para los bots)
-const CLAVE = 'colonia-v1';
+const K = Object.assign({}, DEF, PJ);
+const NL = 6, ND = K.decretos.length;
+const LUG = { charco: { x: 130, y: 360, rx: 92, ry: 60 }, almacen: { x: 268, y: 338 }, cocina: { x: 420, y: 318 }, palacio: { x: 668, y: 352 }, arbol: { x: 188, y: 236 } };
+const LOTES = [{ x: 322, y: 234 }, { x: 446, y: 214 }, { x: 568, y: 234 }, { x: 322, y: 436 }, { x: 450, y: 440 }, { x: 576, y: 436 }];
+const EDIF = ['casita', 'plaza', 'rana', 'sombrilla', 'cocina', 'almacen'];
+const OFICIOS = ['recolector', 'cocinero', 'repartidor', 'libre'];
+const QUIRKS = ['gloton', 'despistado', 'valiente', 'bailarin'];
+const NOMBRES = ['Flan', 'Tembleque', 'Gomita', 'Pudín', 'Mermelada', 'Cuajo', 'Blandito', 'Chicle', 'Temblorcito', 'Gelatino', 'Jalea', 'Bamboleo', 'Cremita', 'Brincos', 'Sorbete', 'Manchas'];
+const COLORES = ['#ff7fb6', '#7dffb3', '#ffd23f', '#8fd3ff', '#c9a6ff', '#ff9f68', '#6be3d0', '#ff8c8c'];
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const dist = (ax, ay, bx, by) => Math.hypot(ax - bx, ay - by);
+const lerp = (a, b, u) => a + (b - a) * u;
+function azar(s) { s.rs = (s.rs + 0x6d2b79f5) >>> 0; let t = Math.imul(s.rs ^ (s.rs >>> 15), 1 | s.rs); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }   // mulberry32 con el estado dentro de la partida, para poder guardarla
 
-const S = nuevaPartida();
-function nuevaPartida() { return { j: 0, total: 0, gastado: 0, n: new Array(NE).fill(0), dec: [], t: 0, clics: 0, fase: 'juego', sq: 0, celebrado: false }; }
+function nuevaPartida(semilla) {
+  const s = { semilla: semilla >>> 0 || 1, rs: 0, t: 0, fase: 'juego', jalea: K.jalea_inicial, inicial: K.jalea_inicial, ganada: 0, salida: 0, desbordada: 0, comida: 0, robada: 0, evaporada: 0, manual: 0,
+    ent: 0, entregadas: 0, rey: K.rey_inicio, gel: [], gotas: [], moscas: [], lotes: new Array(NL).fill(null), coc: [{ x: LUG.cocina.x, y: LUG.cocina.y, ocup: 0, listas: 0, lote: -1 }], alm: [{ x: LUG.almacen.x, y: LUG.almacen.y }],
+    dec: [], sig: 1, adoptados: 0, gota_t: 0.8, calor: { est: 'no', t: 0 }, mosca_t: 0, siesta: { act: 0, enf: 0 }, ev: null, motivo: '', soltadas: 0, derretidos: 0, espantadas: 0 };
+  s.rs = s.semilla;
+  s.calor.t = K.calor_primero + (azar(s) - 0.5) * 20;
+  s.mosca_t = K.mosca_primera + (azar(s) - 0.5) * 10;
+  const oficios = ['recolector', 'cocinero', 'repartidor'];
+  for (let i = 0; i < K.iniciales; i++) crearGel(s, oficios[i % oficios.length], 250 + i * 26, 300 + (i % 2) * 18);
+  return s;
+}
+function ev(s, k, o) { if (s.ev) s.ev.push(Object.assign({ k }, o || {})); }
 function mults(s) {
-  const m = { clic: 1, pasivo: 1, global: 1, costo: 1, meta: 1, edif: new Array(NE).fill(1) };
-  s.dec.forEach((o, i) => {
-    const e = DECRETOS[i][o];
-    if (e.clic) m.clic *= e.clic; if (e.pasivo) m.pasivo *= e.pasivo; if (e.global) m.global *= e.global; if (e.costo) m.costo *= e.costo; if (e.meta) m.meta *= e.meta;
-    if (e.edif) for (const k in e.edif) m.edif[k] *= e.edif[k];
-  });
+  const m = { ritmo: 1, desgaste: 1, descanso: 1, moscas: 1, calor: 1, receta: 1, paciencia: 1, valor: 1, meta: 1, gotas: 1 };
+  s.dec.forEach((o, i) => { const e = K.decretos[i][o]; for (const k in e) m[k] *= e[k]; });
   return m;
 }
-function costoDe(s, i) { return Math.ceil(EDIF[i].costo * Math.pow(CREC, s.n[i]) * mults(s).costo); }
-function tasaDe(s) { const m = mults(s); let r = 0; for (let i = 0; i < NE; i++) r += s.n[i] * EDIF[i].tasa * m.edif[i]; return r * m.pasivo * m.global; }
-function clicDe(s) { return (1 + CLIC_TASA * tasaDe(s)) * mults(s).clic; }
-function metaDe(s) { return Math.round(META * mults(s).meta); }
-function pendiente(s) { const k = s.dec.length; return k < ND && s.total >= UMBRAL[k] ? k : -1; }
-function ganado(s) { return s.total >= metaDe(s); }
+function metaDe(s) { return Math.round(K.meta * mults(s).meta); }
+function prog(s) { return clamp(s.ent / metaDe(s), 0, 1); }
+function pendiente(s) { const k = s.dec.length; return k < ND && s.ent >= K.umbrales[k] ? k : -1; }
+function contar(s, tipo) { let n = 0; for (const l of s.lotes) if (l && l.tipo === tipo) n++; return n; }
+function tope(s) { return K.tope_base + K.tope_por_casita * contar(s, 'casita'); }
+function capDe(s) { return K.almacen_cap + K.almacen_extra * (s.alm.length - 1); }
+function costoAdoptar(s) { return Math.round(K.adoptar_costo * Math.pow(K.adoptar_crece, s.adoptados)); }
+function costoEdif(tipo) { return K.costos[tipo]; }
+function recetaDe(s) { return Math.max(1, Math.round(K.receta * mults(s).receta)); }
 function riesgo(s) { return s.dec.filter((o) => o === 'b').length; }
-function dar(s, g) { s.j += g; s.total += g; }
-function paso(s) { if (s.fase !== 'juego') return; dar(s, tasaDe(s) * MS_PASO / 1000); s.t += MS_PASO; if (ganado(s)) s.fase = 'fin'; }
-function batirEn(s) { if (s.fase !== 'juego') return 0; const v = clicDe(s); dar(s, v); s.clics++; if (ganado(s)) s.fase = 'fin'; return v; }
-function comprarEn(s, i) { if (s.fase !== 'juego' || !(i >= 0 && i < NE)) return false; const c = costoDe(s, i); if (s.j < c) return false; s.j -= c; s.gastado += c; s.n[i]++; return true; }
-function decretarEn(s, o) { if (s.fase !== 'juego' || (o !== 'a' && o !== 'b') || pendiente(s) < 0) return false; s.dec.push(o); return true; }
-function simularOpcion(s, o) { const c = { j: s.j, total: s.total, gastado: s.gastado, n: s.n.slice(), dec: s.dec.concat(o), t: s.t, clics: s.clics, fase: s.fase }; return { tasa: tasaDe(c), clic: clicDe(c), meta: metaDe(c) }; }
+function enSombra(s, x, y) {
+  if (dist(x, y, LUG.arbol.x, LUG.arbol.y) < 70) return true;
+  for (let i = 0; i < NL; i++) { const l = s.lotes[i]; if (!l) continue; const r = l.tipo === 'sombrilla' ? 88 : l.tipo === 'plaza' ? 62 : 0; if (r && dist(x, y, LOTES[i].x, LOTES[i].y) < r) return true; }
+  return false;
+}
+function plazas(s) { const p = []; for (let i = 0; i < NL; i++) if (s.lotes[i] && s.lotes[i].tipo === 'plaza') p.push(LOTES[i]); return p; }
+function masCercano(lista, x, y) { let b = null, bd = 1e9; for (const p of lista) { const d = dist(x, y, p.x, p.y); if (d < bd) { bd = d; b = p; } } return b; }
 
-// ---- textos ---------------------------------------------------------------------------------------------------------------------------------------
-const compacto = (n) => (n >= 10000 ? X.num(n, { notation: 'compact', maximumFractionDigits: 2 }) : X.num(Math.floor(n)));
+// el libro de la jalea: todo cambio pasa por aquí, y así se puede comprobar que se conserva
+function jalea(s, d, motivo) {
+  if (d >= 0) { const ok = Math.min(d, capDe(s) - s.jalea); s.jalea += Math.max(0, ok); s.ganada += Math.max(0, ok); s.desbordada += d - Math.max(0, ok); return d - Math.max(0, ok); }
+  s.jalea += d; s.salida -= d; return 0;
+}
+function crearGel(s, oficio, x, y) {
+  let ni = (s.sig * 5 + Math.floor(azar(s) * 16)) % NOMBRES.length;
+  for (let k = 0; k < NOMBRES.length && s.gel.some((q) => q.nombre === NOMBRES[ni]); k++) ni = (ni + 1) % NOMBRES.length;      // sin nombres repetidos mientras alcancen
+  const g = { id: s.sig++, nombre: NOMBRES[ni], quirk: QUIRKS[Math.floor(azar(s) * QUIRKS.length)], color: COLORES[Math.floor(azar(s) * COLORES.length)],
+    oficio, est: 'idle', acc: '', obj: 0, x, y, tx: x, ty: y, animo: K.animo_inicial, der: 0, lleva: 0, tipo: '', tt: 0, pausa: 0, motivo: '', cola: 0 };
+  s.gel.push(g); return g;
+}
+function soltarCarga(s, g) {
+  if (g.lleva > 0) {
+    if (g.tipo === 'jalea') for (let i = 0; i < g.lleva; i++) s.gotas.push({ id: s.sig++, x: clamp(g.x + (i - 1) * 9, 16, W - 16), y: clamp(g.y + 6, 120, H - 10), edad: 0, res: 0 });
+    else if (g.tipo === 'gel') { const c = masCercano(s.coc, g.x, g.y); c.listas = Math.min(K.listas_max, c.listas + g.lleva); }
+    s.soltadas += g.lleva;
+  }
+  g.lleva = 0; g.tipo = '';
+}
+function liberar(s, g) {
+  for (const d of s.gotas) if (d.res === g.id) d.res = 0;
+  for (const c of s.coc) if (c.ocup === g.id) c.ocup = 0;
+  g.obj = 0; g.acc = '';
+}
+function ir(g, x, y, acc, obj) { g.est = 'ir'; g.tx = x; g.ty = y; g.acc = acc; g.obj = obj || 0; }
+
+// ---- el mundo, un paso -----------------------------------------------------------------------------------------------------------------------------
+function paso(s) {
+  if (s.fase !== 'juego' || pendiente(s) >= 0) return;
+  const dt = DT / 1000, m = mults(s), p = prog(s);
+  s.t += DT;
+  // las gotas de jalea del charco
+  s.gota_t -= dt;
+  if (s.gota_t <= 0) {
+    s.gota_t += K.gota_cada * (0.7 + 0.6 * azar(s)) / m.gotas;
+    if (s.gotas.length < K.gotas_max) { const a = azar(s) * Math.PI * 2, r = Math.sqrt(azar(s)); s.gotas.push({ id: s.sig++, x: LUG.charco.x + Math.cos(a) * r * LUG.charco.rx, y: LUG.charco.y + Math.sin(a) * r * LUG.charco.ry, edad: 0, res: 0 }); }
+  }
+  for (let i = s.gotas.length - 1; i >= 0; i--) { const d = s.gotas[i]; d.edad += dt; if (d.edad > K.gota_vida) { s.gotas.splice(i, 1); s.evaporada++; ev(s, 'evapora', { x: d.x, y: d.y }); } }
+  // el calor
+  const c = s.calor; c.t -= dt;
+  if (c.t <= 0) {
+    if (c.est === 'no') { c.est = 'aviso'; c.t = K.calor_aviso; ev(s, 'calor_aviso'); }
+    else if (c.est === 'aviso') { c.est = 'activo'; c.t = K.calor_dura; ev(s, 'calor_ini'); }
+    else { c.est = 'no'; c.t = K.calor_cada[0] + azar(s) * (K.calor_cada[1] - K.calor_cada[0]); ev(s, 'calor_fin'); }
+  }
+  if (s.siesta.act > 0) { s.siesta.act -= dt; if (s.siesta.act <= 0) { s.siesta.act = 0; ev(s, 'siesta_fin'); for (const g of s.gel) if (g.est === 'desc' && g.motivo === 'siesta') { g.est = 'idle'; g.motivo = ''; } } }
+  if (s.siesta.enf > 0) s.siesta.enf = Math.max(0, s.siesta.enf - dt);
+  // las moscas llegan cada vez más seguido
+  s.mosca_t -= dt;
+  if (s.mosca_t <= 0) { s.mosca_t += lerp(K.mosca_cada_ini, K.mosca_cada_fin, p) * (0.8 + 0.4 * azar(s)) / m.moscas; nuevaMosca(s); }
+  // el Rey
+  const gracia = s.t / 1000 < K.rey_gracia;
+  s.rey -= (gracia ? K.rey_drena_gracia : K.rey_drena + K.rey_drena_prog * p) * m.paciencia * dt;
+  // las ranas
+  for (let i = 0; i < NL; i++) {
+    const l = s.lotes[i]; if (!l || l.tipo !== 'rana') continue;
+    l.cd -= dt;
+    if (l.cd <= 0) { const f = moscaCerca(s, LOTES[i].x, LOTES[i].y, 190); if (f) { matarMosca(s, f, 'rana', LOTES[i]); l.cd = 2.2; } else l.cd = 0.3; }
+  }
+  for (const g of s.gel.slice()) actualizarGel(s, g, dt, m);
+  for (const f of s.moscas.slice()) actualizarMosca(s, f, dt);
+  if (s.ent >= metaDe(s)) { s.fase = 'fin'; ev(s, 'corona'); }
+  else if (s.rey <= 0) { s.rey = 0; s.fase = 'caido'; s.motivo = 'rey'; ev(s, 'caido'); }
+}
+function moscaCerca(s, x, y, r) { let b = null, bd = r; for (const f of s.moscas) { const d = dist(x, y, f.x, f.y); if (d < bd) { bd = d; b = f; } } return b; }
+function nuevaMosca(s) {
+  const izq = azar(s) < 0.5, y = 40 + azar(s) * 190, u = azar(s);
+  const f = { id: s.sig++, x: izq ? -20 : W + 20, y, est: 'llega', tipo: 'almacen', obj: 0, tt: 0, botin: 0, bt: '', sx: izq ? -40 : W + 40, sy: y - 60 };
+  if (u < 0.4 && s.gotas.length) { f.tipo = 'gota'; f.obj = s.gotas[Math.floor(azar(s) * s.gotas.length)].id; }
+  else if (u < 0.75) { const con = s.coc.map((c, i) => i).filter((i) => s.coc[i].listas > 0); if (con.length) { f.tipo = 'cocina'; f.obj = con[Math.floor(azar(s) * con.length)]; } }
+  s.moscas.push(f); ev(s, 'mosca', { x: f.x, y: f.y });
+}
+function blancoMosca(s, f) {
+  if (f.tipo === 'gota') { const d = s.gotas.find((q) => q.id === f.obj); return d ? { x: d.x, y: d.y } : null; }
+  if (f.tipo === 'cocina') { const c = s.coc[f.obj]; return c && c.listas > 0 ? { x: c.x, y: c.y - 14 } : null; }
+  return s.jalea >= 1 ? { x: s.alm[0].x, y: s.alm[0].y - 16 } : null;
+}
+function actualizarMosca(s, f, dt) {
+  if (f.est === 'llega') {
+    const t = blancoMosca(s, f);
+    if (!t) { f.est = 'huye'; return; }
+    const d = dist(f.x, f.y, t.x, t.y), v = K.mosca_vuelo * dt;
+    if (d <= v) { f.x = t.x; f.y = t.y; f.est = 'posada'; f.tt = K.mosca_posada; } else { f.x += (t.x - f.x) / d * v; f.y += (t.y - f.y) / d * v + Math.sin(s.t / 90 + f.id) * 0.6; }
+  } else if (f.est === 'posada') {
+    f.tt -= dt;
+    if (f.tt <= 0) {
+      const t = blancoMosca(s, f);
+      if (t) {
+        if (f.tipo === 'gota') { const i = s.gotas.findIndex((q) => q.id === f.obj); const d = s.gotas[i]; for (const g of s.gel) if (g.obj === d.id && g.acc === 'gota') { g.est = 'idle'; g.acc = ''; g.obj = 0; } s.gotas.splice(i, 1); f.botin = 1; f.bt = 'jalea'; }
+        else if (f.tipo === 'cocina') { s.coc[f.obj].listas--; f.botin = 1; f.bt = 'gel'; }
+        else { const n = Math.min(K.mosca_botin_almacen, Math.floor(s.jalea)); jalea(s, -n); f.botin = n; f.bt = 'almacen'; }
+        s.robada += f.bt === 'gel' ? 0 : f.botin; ev(s, 'roba', { x: f.x, y: f.y, bt: f.bt, n: f.botin });
+      }
+      f.est = 'huye';
+    }
+  } else {
+    const dx = f.sx - f.x, dy = f.sy - f.y, d = Math.hypot(dx, dy) || 1, v = K.mosca_huida * dt;
+    f.x += dx / d * v; f.y += dy / d * v;
+    if (f.x < -30 || f.x > W + 30 || f.y < -30) { s.moscas.splice(s.moscas.indexOf(f), 1); if (f.botin) { ev(s, 'perdida', { bt: f.bt }); } }
+  }
+}
+function matarMosca(s, f, quien, desde) {
+  const i = s.moscas.indexOf(f); if (i < 0) return false;
+  s.moscas.splice(i, 1); s.espantadas++;
+  if (f.botin) {
+    if (f.bt === 'gel') { const c = masCercano(s.coc, f.x, f.y); c.listas = Math.min(K.listas_max, c.listas + f.botin); }
+    else for (let k = 0; k < f.botin; k++) s.gotas.push({ id: s.sig++, x: clamp(f.x + (k - 1) * 10, 16, W - 16), y: clamp(f.y + 8, 120, H - 10), edad: 0, res: 0 });
+    s.robada -= f.bt === 'gel' ? 0 : f.botin;
+  }
+  ev(s, 'paf', { x: f.x, y: f.y, quien, ox: desde ? desde.x : 0, oy: desde ? desde.y : 0 });
+  return true;
+}
+
+// ---- los gelatinitos --------------------------------------------------------------------------------------------------------------------------------
+function velDe(s, g, m) { return K.vel * m.ritmo * (0.6 + 0.6 * g.animo) * (1 - 0.5 * clamp(g.der, 0, 1)); }
+function derretir(s, g) {
+  soltarCarga(s, g); liberar(s, g); g.est = 'der'; g.tt = K.charco_s; g.der = 1; s.derretidos++; ev(s, 'derrite', { x: g.x, y: g.y, id: g.id });
+}
+function actualizarGel(s, g, dt, m) {
+  if (g.est === 'der') { g.tt -= dt; if (g.tt <= 0) { g.est = 'idle'; g.der = 0; g.animo = Math.max(g.animo, 0.3); ev(s, 'rearma', { x: g.x, y: g.y, id: g.id }); } return; }
+  if (g.est === 'arrastrado') return;
+  if (s.calor.est === 'activo' && !enSombra(s, g.x, g.y)) g.der += K.calor_derrite * m.calor * dt; else g.der = Math.max(0, g.der - K.calor_recupera * dt);
+  if (g.der >= 1) { derretir(s, g); return; }
+  const activo = g.est === 'ir' || g.est === 'trab';
+  if (activo) g.animo -= K.desgaste * m.desgaste * dt;
+  else if (g.est === 'desc') {
+    let b = 1; if (g.motivo === 'plaza') for (const o of s.gel) if (o !== g && o.quirk === 'bailarin' && o.est === 'desc' && dist(o.x, o.y, g.x, g.y) < 90) { b = 1.5; break; }
+    g.animo += (K.descanso * m.descanso * b + (s.siesta.act > 0 ? 0.03 : 0)) * dt;
+  }
+  g.animo = clamp(g.animo, 0, 1);
+  if (g.est === 'huelga') { if (g.animo >= 0.3) { g.est = 'idle'; ev(s, 'vuelve', { x: g.x, y: g.y, id: g.id }); } return; }
+  if (g.est === 'distr') { g.tt -= dt; if (g.tt <= 0) g.est = 'idle'; return; }
+  if (g.est === 'desc') {
+    if (g.motivo === 'siesta') return;
+    if (g.animo >= K.plaza_alto) { g.est = 'idle'; g.motivo = ''; }
+    return;
+  }
+  if (g.est === 'ir') {
+    const d = dist(g.x, g.y, g.tx, g.ty), v = velDe(s, g, m) * dt;
+    if (d <= v) { g.x = g.tx; g.y = g.ty; llegada(s, g, m); } else { g.x += (g.tx - g.x) / d * v; g.y += (g.ty - g.y) / d * v; }
+  } else if (g.est === 'trab') {
+    g.tt -= dt * (0.6 + 0.6 * g.animo) * m.ritmo * (1 - 0.5 * clamp(g.der, 0, 1));
+    if (g.tt <= 0) terminar(s, g);
+  } else if (g.est === 'idle') decidir(s, g, dt, m);
+  if (g.quirk === 'despistado' && (g.est === 'ir' || g.est === 'trab') && azar(s) < dt / 38) { g.est = 'distr'; g.tt = 6 + azar(s) * 3; liberar(s, g); ev(s, 'distrae', { x: g.x, y: g.y, id: g.id }); }
+  if (g.quirk === 'gloton' && g.lleva > 0 && g.tipo === 'jalea' && azar(s) < dt / 24) { g.lleva--; s.comida++; g.animo = Math.min(1, g.animo + 0.12); ev(s, 'eructo', { x: g.x, y: g.y, id: g.id }); }
+  if (g.quirk === 'valiente') { const f = moscaCerca(s, g.x, g.y, 58); if (f && azar(s) < dt * 0.9) { matarMosca(s, f, 'valiente', g); g.animo = Math.min(1, g.animo + 0.05); } }
+}
+function decidir(s, g, dt, m) {
+  if (g.pausa > 0) { g.pausa -= dt; return; }
+  if (s.siesta.act > 0) { const a = LUG.arbol; ir(g, a.x + (g.id % 5 - 2) * 18, a.y + 18 + (g.id % 3) * 8, 'siesta'); return; }
+  const pl = plazas(s);
+  if (g.animo <= 0.02 && !pl.length) { g.est = 'huelga'; liberar(s, g); ev(s, 'huelga', { x: g.x, y: g.y, id: g.id }); return; }
+  if (g.animo < K.plaza_bajo && pl.length) { const p = masCercano(pl, g.x, g.y); ir(g, p.x + (g.id % 5 - 2) * 14, p.y + 22 + (g.id % 2) * 8, 'plaza'); return; }
+  if (g.oficio === 'recolector') {
+    if (g.lleva >= K.carga || (g.lleva > 0 && !gotaLibre(s, g, 150))) { const a = masCercano(s.alm, g.x, g.y); ir(g, a.x, a.y, 'deposita'); return; }
+    const d = gotaLibre(s, g, 9999);
+    if (d) { d.res = g.id; ir(g, d.x, d.y, 'gota', d.id); return; }
+    if (g.lleva > 0) { const a = masCercano(s.alm, g.x, g.y); ir(g, a.x, a.y, 'deposita'); return; }
+    vagar(s, g, LUG.charco.x, LUG.charco.y + 10, 60);
+  } else if (g.oficio === 'cocinero') {
+    if (g.lleva > 0) {
+      let ci = -1, mejor = 1e9;
+      s.coc.forEach((c, i) => { const q = (c.ocup ? 1000 : 0) + dist(g.x, g.y, c.x, c.y); if (q < mejor) { mejor = q; ci = i; } });
+      const c = s.coc[ci]; ir(g, c.x - 18, c.y + 14, 'cocina', ci); return;
+    }
+    const a = masCercano(s.alm, g.x, g.y);
+    if (s.jalea >= recetaDe(s)) ir(g, a.x + 16, a.y + 12, 'toma'); else vagar(s, g, a.x + 16, a.y + 18, 20);
+  } else if (g.oficio === 'repartidor') {
+    if (g.lleva > 0) { ir(g, LUG.palacio.x, LUG.palacio.y, 'entrega'); return; }
+    let ci = -1, mejor = 0;
+    s.coc.forEach((c, i) => { if (c.listas > mejor) { mejor = c.listas; ci = i; } });
+    if (ci >= 0) { const c = s.coc[ci]; ir(g, c.x + 18, c.y + 14, 'recoge', ci); } else { const c = s.coc[0]; vagar(s, g, c.x + 30, c.y + 22, 24); }
+  } else vagar(s, g, g.x, g.y, 50);
+}
+function gotaLibre(s, g, r) {
+  let b = null, bd = r;
+  for (const d of s.gotas) if (!d.res) { const q = dist(g.x, g.y, d.x, d.y); if (q < bd) { bd = q; b = d; } }
+  return b;
+}
+function vagar(s, g, x, y, r) {
+  g.pausa = 0.6 + azar(s) * 1.4;
+  const a = azar(s) * Math.PI * 2, q = azar(s) * r;
+  ir(g, clamp(x + Math.cos(a) * q, 20, W - 20), clamp(y + Math.sin(a) * q * 0.6, 150, H - 16), 'vaga');
+}
+function llegada(s, g, m) {
+  const acc = g.acc; g.est = 'idle'; g.acc = '';
+  switch (acc) {
+    case 'gota': {
+      const i = s.gotas.findIndex((d) => d.id === g.obj);
+      if (i >= 0) { s.gotas.splice(i, 1); g.lleva++; g.tipo = 'jalea'; ev(s, 'recoge', { x: g.x, y: g.y, id: g.id }); }
+      g.obj = 0; break;
+    }
+    case 'deposita': { if (g.lleva > 0) { const n = g.lleva; const perdido = jalea(s, n); ev(s, 'deposita', { x: g.x, y: g.y, n: n - perdido, perdido, id: g.id }); } g.lleva = 0; g.tipo = ''; break; }
+    case 'toma': {
+      const n = recetaDe(s);
+      if (s.jalea >= n) { jalea(s, -n); g.lleva = n; g.tipo = 'jalea'; if (g.quirk === 'gloton' && s.jalea >= 1 && azar(s) < 0.3) { jalea(s, -1); s.comida++; g.animo = Math.min(1, g.animo + 0.12); ev(s, 'eructo', { x: g.x, y: g.y, id: g.id }); } }
+      else g.pausa = 0.5;
+      break;
+    }
+    case 'cocina': {
+      const c = s.coc[g.obj];
+      if (!c) { g.pausa = 0.4; break; }
+      if (c.ocup && c.ocup !== g.id) { g.pausa = 0.4; break; }
+      c.ocup = g.id; g.est = 'trab'; g.acc = 'hecho'; g.tt = K.t_cocina; g.cola = g.obj; ev(s, 'cocina_ini', { x: c.x, y: c.y, id: g.id });
+      break;
+    }
+    case 'recoge': {
+      const c = s.coc[g.obj];
+      if (c && c.listas > 0) { const n = Math.min(c.listas, K.reparto_carga); c.listas -= n; g.lleva = n; g.tipo = 'gel'; }
+      g.obj = 0; break;
+    }
+    case 'entrega': {
+      if (g.lleva > 0) { const m2 = mults(s), n = g.lleva; s.ent += n * m2.valor; s.entregadas += n; s.rey = Math.min(K.rey_inicio, s.rey + K.rey_por_gel * n * m2.valor); ev(s, 'entrega', { x: g.x, y: g.y, n, id: g.id }); g.lleva = 0; g.tipo = ''; }
+      break;
+    }
+    case 'plaza': g.est = 'desc'; g.motivo = 'plaza'; ev(s, 'descansa', { x: g.x, y: g.y, id: g.id }); break;
+    case 'siesta': g.est = 'desc'; g.motivo = 'siesta'; break;
+    default: break;
+  }
+}
+function terminar(s, g) {
+  const c = s.coc[g.cola];
+  if (c) { c.ocup = 0; c.listas = Math.min(K.listas_max, c.listas + 1); ev(s, 'cocinado', { x: c.x, y: c.y, id: g.id }); }
+  g.lleva = 0; g.tipo = ''; g.est = 'idle'; g.acc = '';
+}
+
+// ---- lo que hace quien juega ------------------------------------------------------------------------------------------------------------------------
+function buscar(s, id) { return s.gel.find((g) => g.id === id); }
+function asignarEn(s, id, oficio) {
+  const g = buscar(s, id);
+  if (s.fase !== 'juego' || !g || OFICIOS.indexOf(oficio) < 0 || g.est === 'der') return false;
+  if (g.oficio === oficio && g.est !== 'arrastrado') return true;
+  liberar(s, g);
+  if (g.lleva > 0 && !((g.tipo === 'jalea' && oficio === 'cocinero') || (g.tipo === 'gel' && oficio === 'repartidor'))) soltarCarga(s, g);
+  g.oficio = oficio; if (g.est === 'ir' || g.est === 'trab' || g.est === 'arrastrado') g.est = 'idle'; g.pausa = 0;
+  ev(s, 'oficio', { id: g.id, oficio, x: g.x, y: g.y });
+  return true;
+}
+function adoptarEn(s) {
+  if (s.fase !== 'juego' || s.gel.length >= tope(s) || s.jalea < costoAdoptar(s)) return false;
+  jalea(s, -costoAdoptar(s)); s.adoptados++;
+  const g = crearGel(s, 'libre', 300 + azar(s) * 30, 290 + azar(s) * 20); ev(s, 'adopta', { id: g.id, x: g.x, y: g.y });
+  return true;
+}
+function construirEn(s, lote, tipo) {
+  if (s.fase !== 'juego' || !(lote >= 0 && lote < NL) || s.lotes[lote] || EDIF.indexOf(tipo) < 0) return false;
+  if (K.maximos[tipo] != null && contar(s, tipo) + (tipo === 'cocina' ? 0 : 0) >= K.maximos[tipo]) return false;
+  if (tipo === 'cocina' && s.coc.length >= 1 + K.maximos.cocina) return false;
+  if (tipo === 'almacen' && s.alm.length >= 1 + K.maximos.almacen) return false;
+  const c = K.costos[tipo]; if (s.jalea < c) return false;
+  jalea(s, -c);
+  s.lotes[lote] = { tipo, cd: 1 };
+  const P = LOTES[lote];
+  if (tipo === 'cocina') s.coc.push({ x: P.x, y: P.y, ocup: 0, listas: 0, lote });
+  if (tipo === 'almacen') s.alm.push({ x: P.x, y: P.y });
+  ev(s, 'construye', { lote, tipo, x: P.x, y: P.y });
+  return true;
+}
+function demolerEn(s, lote) {
+  if (s.fase !== 'juego' || !(lote >= 0 && lote < NL)) return false;
+  const l = s.lotes[lote]; if (!l || l.tipo === 'cocina' || l.tipo === 'almacen') return false;
+  if (l.tipo === 'casita' && s.gel.length > K.tope_base + K.tope_por_casita * (contar(s, 'casita') - 1)) return false;
+  s.lotes[lote] = null; jalea(s, Math.floor(K.costos[l.tipo] * K.demoler)); ev(s, 'demuele', { lote, x: LOTES[lote].x, y: LOTES[lote].y });
+  return true;
+}
+function siestaEn(s) {
+  if (s.fase !== 'juego' || s.siesta.enf > 0 || s.siesta.act > 0) return false;
+  s.siesta.act = K.siesta_dura; s.siesta.enf = K.siesta_enfria + K.siesta_dura;
+  for (const g of s.gel) if (g.est === 'ir' || g.est === 'trab' || g.est === 'idle') { liberar(s, g); g.est = 'idle'; g.pausa = 0; }
+  ev(s, 'siesta'); return true;
+}
+function premiarEn(s, id) {
+  const g = buscar(s, id);
+  if (s.fase !== 'juego' || !g || g.est === 'der' || s.jalea < K.premio_costo || g.animo >= 0.99) return false;
+  jalea(s, -K.premio_costo); g.animo = Math.min(1, g.animo + K.premio_animo);
+  if (g.est === 'huelga' || g.est === 'distr') g.est = 'idle';
+  ev(s, 'premio', { id: g.id, x: g.x, y: g.y }); return true;
+}
+function despertarEn(s, id) { const g = buscar(s, id); if (s.fase !== 'juego' || !g || g.est !== 'distr') return false; g.est = 'idle'; ev(s, 'despierta', { id: g.id, x: g.x, y: g.y }); return true; }
+function recogerEn(s, id) {
+  const i = s.gotas.findIndex((d) => d.id === id); if (s.fase !== 'juego' || i < 0) return false;
+  const d = s.gotas[i]; s.gotas.splice(i, 1);
+  for (const g of s.gel) if (g.obj === id && g.acc === 'gota') { g.est = 'idle'; g.acc = ''; g.obj = 0; }
+  jalea(s, 1); s.manual++; ev(s, 'mano', { x: d.x, y: d.y }); return true;
+}
+function espantarEn(s, id) { const f = s.moscas.find((q) => q.id === id); if (s.fase !== 'juego' || !f) return false; return matarMosca(s, f, 'mano', null); }
+function decretarEn(s, o) { if (s.fase !== 'juego' || (o !== 'a' && o !== 'b') || pendiente(s) < 0) return false; s.dec.push(o); ev(s, 'decreto', { o }); return true; }
+function soltarEn(s, id, x, y) {   // quien juega suelta a un gelatinito en un lugar: sobre un puesto cambia de oficio
+  const g = buscar(s, id); if (!g || g.est === 'der') return false;
+  g.x = clamp(x, 14, W - 14); g.y = clamp(y, 130, H - 12); g.est = 'idle'; g.pausa = 0;
+  const o = puestoEn(s, g.x, g.y);
+  if (o && o !== g.oficio) return asignarEn(s, id, o);
+  liberar(s, g); return true;
+}
+function puestoEn(s, x, y) {
+  const c = LUG.charco; if (((x - c.x) / (c.rx + 22)) ** 2 + ((y - c.y) / (c.ry + 22)) ** 2 <= 1) return 'recolector';
+  for (const k of s.coc) if (dist(x, y, k.x, k.y) < 46) return 'cocinero';
+  if (dist(x, y, LUG.palacio.x, LUG.palacio.y) < 64) return 'repartidor';
+  return null;
+}
+
+// ---- lo que ven y hacen los bots (y las pruebas) ---------------------------------------------------------------------------------------------------------
+function foto(s) {
+  const k = pendiente(s);
+  return {
+    segundos: Math.round(s.t / 100) / 10, fase: s.fase, jalea: s.jalea, cap: capDe(s), ent: s.ent, entregadas: s.entregadas, meta: metaDe(s), progreso: prog(s), rey: s.rey,
+    poblacion: s.gel.length, tope: tope(s), costo_adoptar: costoAdoptar(s),
+    gelatinitos: s.gel.map((g) => ({ id: g.id, nombre: g.nombre, quirk: g.quirk, oficio: g.oficio, est: g.est, animo: g.animo, der: g.der, lleva: g.lleva, tipo: g.tipo, x: g.x, y: g.y })),
+    gotas: s.gotas.length, gotas_lista: s.gotas.map((d) => ({ id: d.id, x: d.x, y: d.y, edad: d.edad, res: d.res > 0 })),
+    moscas: s.moscas.map((f) => ({ id: f.id, x: f.x, y: f.y, est: f.est, botin: f.botin })),
+    lotes: s.lotes.map((l) => (l ? l.tipo : null)), costos: K.costos, maximos: K.maximos,
+    cocinas: s.coc.map((c) => ({ ocupada: !!c.ocup, listas: c.listas })), listas: s.coc.reduce((a, c) => a + c.listas, 0), almacenes: s.alm.length, receta: recetaDe(s),
+    calor: { est: s.calor.est, en: s.calor.t }, siesta: { activa: s.siesta.act > 0, enfria: s.siesta.enf },
+    decreto: k < 0 || s.fase !== 'juego' ? null : { indice: k, opciones: ['a', 'b'].map((o) => ({ id: o, efectos: K.decretos[k][o] })) }, decretos: s.dec.slice(), riesgo: riesgo(s),
+    siguiente_umbral: s.dec.length < ND ? K.umbrales[s.dec.length] : null,
+  };
+}
+function actuar(s, a) {
+  if (!a || typeof a !== 'object') return { valida: false, motivo: 'acción vacía' };
+  const ok = (v, motivo) => (v ? { valida: true } : { valida: false, motivo });
+  switch (a.tipo) {
+    case 'oficio': return ok(Number.isInteger(a.id) && asignarEn(s, a.id, a.oficio), 'no existe ese gelatinito o ese oficio');
+    case 'adoptar': return ok(adoptarEn(s), 'no hay casa libre o no alcanza la jalea');
+    case 'construir': return ok(construirEn(s, a.lote, a.edificio), 'no se puede construir ahí (lote ocupado, tope o falta jalea)');
+    case 'demoler': return ok(demolerEn(s, a.lote), 'no se puede demoler');
+    case 'siesta': return ok(siestaEn(s), 'la siesta se está enfriando');
+    case 'premiar': return ok(premiarEn(s, a.id), 'no se puede premiar (jalea o ánimo)');
+    case 'despertar': return ok(despertarEn(s, a.id), 'ese gelatinito no está distraído');
+    case 'recoger': return ok(recogerEn(s, a.id), 'esa gota ya no está');
+    case 'espantar': return ok(espantarEn(s, a.id), 'esa mosca ya no está');
+    case 'decretar': return ok(decretarEn(s, a.opcion), 'no hay un decreto pendiente');
+    case 'esperar': return { valida: true };
+    default: return { valida: false, motivo: 'acción desconocida' };
+  }
+}
+function invariantes(s) {
+  const v = [];
+  const nums = [s.jalea, s.ganada, s.salida, s.desbordada, s.ent, s.rey, s.t];
+  if (!nums.every(Number.isFinite)) v.push('hay un número que no es finito');
+  if (s.jalea < -1e-6 || s.jalea > capDe(s) + 1e-6) v.push('la jalea quedó fuera de 0 y la capacidad: ' + s.jalea);
+  if (Math.abs(s.inicial + s.ganada - s.salida - s.jalea) > 1e-6) v.push('la jalea no se conserva: inicial ' + s.inicial + ' + ganada ' + s.ganada + ' − gastada ' + s.salida + ' ≠ ' + s.jalea);
+  if (s.rey < -1e-6 || s.rey > K.rey_inicio + 1e-6) v.push('la paciencia del Rey está fuera de rango: ' + s.rey);
+  const ids = new Set();
+  for (const g of s.gel) {
+    if (ids.has(g.id)) v.push('id repetido ' + g.id); ids.add(g.id);
+    if (!(Number.isFinite(g.x) && Number.isFinite(g.y)) || g.x < -1 || g.x > W + 1 || g.y < 100 || g.y > H + 1) v.push('un gelatinito salió del escenario: ' + g.nombre + ' ' + g.x + ',' + g.y);
+    if (!(g.animo >= 0 && g.animo <= 1)) v.push('ánimo fuera de rango: ' + g.animo);
+    if (!(g.lleva >= 0 && Number.isInteger(g.lleva))) v.push('carga inválida: ' + g.lleva);
+    if (OFICIOS.indexOf(g.oficio) < 0) v.push('oficio inválido ' + g.oficio);
+  }
+  for (const c of s.coc) if (!(Number.isInteger(c.listas) && c.listas >= 0 && c.listas <= K.listas_max)) v.push('gelatinas listas fuera de rango: ' + c.listas);
+  for (const d of s.gotas) if (d.res && !s.gel.some((g) => g.id === d.res)) v.push('una gota está reservada por alguien que no existe');
+  let esperados = 0; while (esperados < ND && K.umbrales[esperados] <= s.ent) esperados++;
+  if (s.dec.length > esperados) v.push('hay más decretos (' + s.dec.length + ') que umbrales superados (' + esperados + ')');
+  if (s.gel.length > Math.max(K.iniciales, tope(s)) + 0) v.push('hay más gelatinitos (' + s.gel.length + ') que casas (' + tope(s) + ')');
+  return v;
+}
+// ==SIM-FIN==
+
+// ---- la interfaz: estado, textos, acciones del jugador ----------------------------------------------------------------------------------------------
+const CLAVE = 'colonia-v2';
+const semillaNueva = () => 1 + Math.floor(Math.random() * 2000000000);
+let S = nuevaPartida(semillaNueva());
+if (!BOT) S.ev = [];
+const UI = { sel: null, arr: null, burbujas: [], lenguas: [], humo: [], t: 0, reyAlegre: 0, avisos: {}, ultimoAviso: -99, firmaSel: '', firmaRoster: '', firmaDec: '', rey_bajo: false, celebrado: false, hint: 0, mano: 0, tsay: 0 };
+const compacto = (n) => X.num(Math.floor(n));
 const dec1 = (n) => X.num(n, { maximumFractionDigits: 1 });
+function anunciar(t) { $('aviso').textContent = t; }
+function avisar(clave, texto, cada) {     // un aviso por clave cada tantos segundos de juego, para no saturar a quien usa lector de pantalla
+  const ahora = S.t / 1000;
+  if (UI.avisos[clave] != null && ahora - UI.avisos[clave] < (cada || 4)) return;
+  UI.avisos[clave] = ahora; anunciar(texto);
+}
+function tiempo(ms) { const s = Math.floor(ms / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+const nombreOficio = (o) => X.t('of_' + o);
 function efectos(e) {
-  const out = [];
-  const v = (x) => X.num(x, { maximumFractionDigits: 2 });
-  if (e.clic) out.push({ t: X.t('ef_clic', { x: v(e.clic) }), bien: e.clic >= 1 });
-  if (e.pasivo) out.push({ t: X.t('ef_pasivo', { x: v(e.pasivo) }), bien: e.pasivo >= 1 });
-  if (e.global) out.push({ t: X.t('ef_global', { x: v(e.global) }), bien: e.global >= 1 });
-  if (e.costo) out.push({ t: X.t('ef_costo', { x: v(e.costo) }), bien: e.costo <= 1 });
-  if (e.meta) out.push({ t: X.t('ef_meta', { x: v(e.meta) }), bien: e.meta <= 1 });
-  if (e.edif) for (const k in e.edif) out.push({ t: X.t('ef_edif', { nombre: X.t('e_' + EDIF[k].id), x: v(e.edif[k]) }), bien: e.edif[k] >= 1 });
+  const out = [], v = (x) => X.num(x, { maximumFractionDigits: 2 });
+  const lista = [['ritmo', true], ['desgaste', false], ['descanso', true], ['moscas', false], ['gotas', true], ['calor', false], ['receta', false], ['valor', true], ['meta', false], ['paciencia', false]];
+  for (const [k, masBien] of lista) if (e[k]) out.push({ t: X.t('ef_' + k, { x: v(e[k]) }), bien: masBien ? e[k] >= 1 : e[k] <= 1 });
   return out;
 }
-function anunciar(t) { S.aviso = t; $('aviso').textContent = t; }
-function tiempo(ms) { const s = Math.floor(ms / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+function estadoTexto(g) {
+  if (g.est === 'huelga') return X.t('st_huelga');
+  if (g.est === 'distr') return X.t('st_distr');
+  if (g.est === 'der') return X.t('st_der');
+  if (g.est === 'desc') return X.t(g.motivo === 'siesta' ? 'st_siesta' : 'st_plaza');
+  if (g.oficio === 'libre') return X.t('st_libre');
+  return X.t('st_trabaja');
+}
+function nombreLote(i) { const l = S.lotes[i]; return l ? X.t('e_' + l.tipo) : X.t('lote_vacio'); }
 
-const botonesEdif = [];
-function construir() {
-  const cont = $('edificios'); cont.textContent = '';
-  EDIF.forEach((ed, i) => {
-    const b = document.createElement('button'); b.type = 'button'; b.className = 'edif'; b.dataset.i = String(i); b.setAttribute('aria-disabled', 'true');
-    b.innerHTML = '<span class="n"></span><span class="c"></span><span class="s"></span><span class="s u"></span>';
-    b.addEventListener('click', () => comprar(i));
-    cont.appendChild(b); botonesEdif.push(b);
+// ---- acciones (las mismas que tienen los bots, con su sonido y su aviso) ----------------------------------------------------------------------------
+function accion(a) {
+  const r = actuar(S, a);
+  if (!r.valida) { X.sfx('error', 120); anunciar(X.t('no_se_pudo')); }
+  alRevisar();
+  return r;
+}
+function alRevisar() { procesar(); if (S.fase !== 'juego' && !UI.celebrado) terminarPartida(); pintar(); }
+function seleccionar(sel) { UI.sel = sel; UI.firmaSel = ''; UI.firmaRoster = ''; pintar(); }
+function gelSel() { return UI.sel && UI.sel.t === 'gel' ? S.gel.find((q) => q.id === UI.sel.id) : null; }
+function ciclar(dir) {
+  if (!S.gel.length) return;
+  const i = UI.sel && UI.sel.t === 'gel' ? S.gel.findIndex((q) => q.id === UI.sel.id) : -1;
+  const g = S.gel[(i + dir + S.gel.length * 2) % S.gel.length];
+  seleccionar({ t: 'gel', id: g.id }); anunciar(g.nombre + ': ' + nombreOficio(g.oficio) + ', ' + estadoTexto(g));
+}
+function ciclarLote() {
+  const i = UI.sel && UI.sel.t === 'lote' ? UI.sel.i : -1;
+  seleccionar({ t: 'lote', i: (i + 1) % NL }); anunciar(X.t('lote_n', { n: X.num((UI.sel.i) + 1) }) + ': ' + nombreLote(UI.sel.i));
+}
+function mano() {         // la mano: espanta la mosca más cercana a una gota o, si no hay moscas, recoge la gota más cercana
+  const f = S.moscas.filter((q) => q.est !== 'huye' || q.botin > 0)[0] || S.moscas[0];
+  if (f) { accion({ tipo: 'espantar', id: f.id }); return; }
+  const d = S.gotas.find((q) => !q.res) || S.gotas[0];
+  if (d) accion({ tipo: 'recoger', id: d.id }); else X.sfx('error', 200);
+}
+function nueva(semilla) {
+  S = nuevaPartida(semilla || semillaNueva()); S.ev = [];
+  UI.sel = null; UI.arr = null; UI.burbujas.length = 0; UI.lenguas.length = 0; UI.avisos = {}; UI.celebrado = false; UI.rey_bajo = false; UI.firmaSel = ''; UI.firmaRoster = ''; UI.firmaDec = ''; confirmando = 0;
+  if (X.fx) X.fx.clear(); limpiarGuardado(); anunciar(X.t('nueva_aviso')); pintar();
+}
+let confirmando = 0, tReiniciar = 0;
+function reiniciarPulsado() {
+  if (S.fase !== 'juego' || S.t < 5000) { nueva(); return; }
+  if (!confirmando) { confirmando = 1; pintar(); clearTimeout(tReiniciar); tReiniciar = setTimeout(() => { confirmando = 0; pintar(); }, 4000); return; }
+  clearTimeout(tReiniciar); nueva();
+}
+
+// ---- lo que pasó en el mundo: sonido, partículas y globos de texto -------------------------------------------------------------------------------------
+function burbuja(x, y, clave, vars, color) {
+  if (UI.burbujas.some((b) => Math.abs(b.x - x) < 90 && Math.abs(b.y - y) < 26 && UI.t - b.t0 < 1.2)) return;          // sin globos encimados: si ya hay uno ahí cerca, este se pierde
+  if (UI.burbujas.length > 5) UI.burbujas.shift();
+  UI.burbujas.push({ x, y, txt: X.t(clave, vars), t0: UI.t, dur: 1.9, color: color || '#ffffff' });
+}
+function procesar() {
+  if (!S.ev || !S.ev.length) return;
+  const calma = reduce(), fx = X.fx;
+  const nom = (id) => { const q = S.gel.find((w) => w.id === id); return q ? q.nombre : ''; };
+  for (const e of S.ev) {
+    switch (e.k) {
+      case 'recoge': X.sfx('pop', 140, 1.2); break;
+      case 'mano': X.sfx('pop', 40, 0.9 + Math.random() * 0.5); if (fx) { fx.text(e.x, e.y - 12, '+1', { color: '#d8ffe8', px: 18 }); fx.burst(e.x, e.y, { n: 5, color: ['#7dffb3', '#d8ffe8'], vel: 90, vida: 0.4, tam: 3 }); } break;
+      case 'deposita': X.sfx('coin', 160, 1); if (fx) fx.text(e.x, e.y - 20, '+' + e.n, { color: '#d8ffe8', px: 17 }); if (e.perdido > 0) { burbuja(e.x, e.y - 30, 'b_desborda'); if (fx) fx.text(e.x + 14, e.y - 8, '−' + e.perdido, { color: '#ff9a9a', px: 15 }); avisar('desborda', X.t('av_desborda'), 8); } break;
+      case 'cocinado': X.sfx('merge', 200, 1.1); UI.humo.push({ x: e.x + 18, y: e.y - 56, t: 0 }); if (fx && !calma) fx.preset('chispas', e.x, e.y - 20); break;
+      case 'entrega': X.sfx('coin', 80, 1.25); UI.reyAlegre = 1.6; if (fx) { fx.text(e.x, e.y - 24, '+' + e.n, { color: '#ffe66b', px: 20 }); if (!calma) fx.burst(LUG.palacio.x, LUG.palacio.y - 30, { n: 9, color: ['#ffe66b', '#ffffff', '#ff8fb8'], vel: 120, vida: 0.7, tam: 3.4, gravedad: 160 }); } break;
+      case 'mosca': X.sfx('whoosh', 900, 1.6); avisar('mosca', X.t('av_mosca'), 12); break;
+      case 'roba': X.sfx('hurt', 200, 1.1); burbuja(e.x, e.y - 18, 'b_roba'); avisar('roba', X.t('av_roba'), 8); break;
+      case 'paf': X.sfx(e.quien === 'rana' ? 'zap' : 'hit', 60, 1.1); if (fx) { fx.text(e.x, e.y - 12, X.t('b_paf'), { color: '#ffffff', px: 17 }); fx.burst(e.x, e.y, { n: 8, color: ['#ffffff', '#2b1b3d', '#ffe66b'], vel: 110, vida: 0.4, tam: 2.6 }); }
+        if (e.quien === 'rana') UI.lenguas.push({ x0: e.ox, y0: e.oy - 10, x1: e.x, y1: e.y, t: UI.t }); break;
+      case 'eructo': X.sfx('pop', 200, 0.6); burbuja(e.x, e.y - 22, 'b_eructo'); if (fx && !calma) fx.burst(e.x + 6, e.y - 4, { n: 6, color: ['#9be8b0', '#d8ffe8'], vel: 50, vida: 0.6, tam: 4, gravedad: -30 }); break;
+      case 'distrae': burbuja(e.x, e.y - 22, 'b_distr'); break;
+      case 'despierta': X.sfx('click', 80, 1.4); burbuja(e.x, e.y - 22, 'b_despierta'); break;
+      case 'huelga': X.sfx('error', 300, 0.8); burbuja(e.x, e.y - 22, 'b_huelga', null, '#ffd0c8'); avisar('huelga', X.t('av_huelga', { n: nom(e.id) }), 5); break;
+      case 'vuelve': X.sfx('heal', 300, 1.2); burbuja(e.x, e.y - 22, 'b_vuelve'); break;
+      case 'derrite': X.sfx('hurt', 200, 0.7); burbuja(e.x, e.y - 22, 'b_derrite'); if (fx && !calma) fx.burst(e.x, e.y, { n: 10, color: ['#9be8b0', '#ffffff'], vel: 70, vida: 0.7, tam: 4, gravedad: 120 }); avisar('derrite', X.t('av_derrite', { n: nom(e.id) }), 4); break;
+      case 'rearma': X.sfx('pop', 200, 1.3); burbuja(e.x, e.y - 22, 'b_rearma'); break;
+      case 'calor_aviso': X.sfx('whoosh', 800, 0.7); avisar('calor', X.t('av_calor_aviso', { s: X.num(K.calor_aviso) }), 3); break;
+      case 'calor_ini': X.sfx('horn', 800, 1.5); if (fx && !calma) fx.flash('#ff9a3c', 500, 0.22); avisar('calor_ini', X.t('av_calor_ini'), 3); break;
+      case 'calor_fin': avisar('calor_fin', X.t('av_calor_fin'), 3); break;
+      case 'siesta': X.sfx('heal', 100, 0.8); avisar('siesta', X.t('av_siesta'), 2); break;
+      case 'siesta_fin': avisar('siesta_fin', X.t('av_siesta_fin'), 2); break;
+      case 'adopta': X.sfx('pop', 50, 1.1); burbuja(e.x, e.y - 22, 'b_adopta', { n: nom(e.id) }); if (fx && !calma) fx.preset('chispas', e.x, e.y - 8); anunciar(X.t('av_adopta', { n: nom(e.id) })); break;
+      case 'construye': X.sfx('merge', 100, 0.9); if (fx && !calma) { fx.preset('polvo', e.x, e.y); fx.preset('chispas', e.x, e.y - 20); } anunciar(X.t('av_construye', { e: X.t('e_' + e.tipo) })); break;
+      case 'demuele': X.sfx('pop', 100, 0.6); if (fx && !calma) fx.preset('polvo', e.x, e.y); anunciar(X.t('av_demuele')); break;
+      case 'premio': X.sfx('coin', 60, 1.4); burbuja(e.x, e.y - 22, 'b_premio'); break;
+      case 'oficio': X.sfx('click', 40, 1.1); if (X.fx) X.fx.text(e.x, e.y - 22, nombreOficio(e.oficio), { color: '#ffffff', px: 14 }); anunciar(X.t('av_oficio', { n: nom(e.id), o: nombreOficio(e.oficio) })); break;
+      case 'decreto': X.sfx('horn', 0, 1); if (fx && !calma) { fx.flash('#ffe66b', 260, 0.3); fx.shake(3, 160); } break;
+      default: break;
+    }
+  }
+  S.ev.length = 0;
+}
+function terminarPartida() {
+  UI.celebrado = true;
+  const calma = reduce();
+  if (S.fase === 'fin') {
+    const r = riesgo(S), vistos = reinos();
+    if (vistos.indexOf(r) < 0) { vistos.push(r); vistos.sort(); X.store.set('reinos', vistos); }
+    const mejor = X.store.get('mejor2', 0); if (!mejor || S.t < mejor) X.store.set('mejor2', S.t);
+    X.sfx('win', 0);
+    if (X.fx) { X.fx.preset('confeti', 540, 200); if (!calma) X.fx.flash('#ffe66b', 400, 0.4); }
+    anunciar(X.t('corona') + ' ' + X.t('reino_' + r));
+  } else {
+    X.sfx('lose', 0); if (X.fx && !calma) X.fx.shake(6, 300);
+    anunciar(X.t('cae_titulo'));
+  }
+  limpiarGuardado();
+}
+function reinos() { const v = X.store.get('reinos', []); return Array.isArray(v) ? v : []; }
+
+// ---- guardado (la partida entera: el azar vive dentro del estado) ---------------------------------------------------------------------------------------
+function guardar() { if (BOT || S.fase !== 'juego') return; try { X.store.set(CLAVE, JSON.parse(JSON.stringify(S, (k, v) => (k === 'ev' ? undefined : v)))); } catch (e) { /* el guardado nunca rompe el juego */ } }
+function limpiarGuardado() { if (!BOT) X.store.set(CLAVE, null); }
+function restaurar() {
+  if (BOT) return;
+  const d = X.store.get(CLAVE, null);
+  try {
+    if (!d || !Array.isArray(d.gel) || !Array.isArray(d.gotas) || !Array.isArray(d.moscas) || !Array.isArray(d.lotes) || d.lotes.length !== NL || !Array.isArray(d.coc) || !Array.isArray(d.alm) || !d.calor || !d.siesta || d.fase !== 'juego') return;
+    const nums = [d.rs, d.t, d.jalea, d.ganada, d.salida, d.ent, d.rey, d.sig];
+    if (!nums.every(Number.isFinite) || !d.gel.every((q) => q && Number.isFinite(q.x) && Number.isFinite(q.y) && OFICIOS.indexOf(q.oficio) >= 0 && q.id > 0)) return;
+    const nuevo = Object.assign(nuevaPartida(1), d); nuevo.ev = [];
+    if (invariantes(nuevo).length) return;
+    S = nuevo;
+  } catch (e) { /* un guardado roto se ignora */ }
+}
+
+// ---- el tablero de HTML (cifras, botones, panel del seleccionado, lista y decretos) ---------------------------------------------------------------------
+function enfocarDespues(fn) {   // reconstruir un panel no debe quitarle el foco a quien navega con teclado
+  const a = document.activeElement, k = a && a.dataset ? a.dataset.k : null;
+  fn();
+  if (k) { const n = document.querySelector('[data-k="' + k + '"]'); if (n) n.focus({ preventScroll: true }); }
+}
+function boton(txt, k, fn, cls, desactivado) {
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'btn' + (cls ? ' ' + cls : ''); b.dataset.k = k; b.textContent = txt;
+  if (desactivado) b.setAttribute('aria-disabled', 'true');
+  b.addEventListener('click', fn); return b;
+}
+function pintarSeleccion() {
+  const box = $('seleccion'), q = gelSel(), lote = UI.sel && UI.sel.t === 'lote' ? UI.sel.i : -1;
+  let firma;
+  if (q) firma = 'g' + q.id + q.oficio + q.est + q.motivo + Math.round(q.animo * 20) + (S.jalea >= K.premio_costo ? 1 : 0) + Math.round(q.der * 10);
+  else if (lote >= 0) firma = 'l' + lote + (S.lotes[lote] ? S.lotes[lote].tipo : '-') + EDIF.map((t) => (S.jalea >= K.costos[t] ? 1 : 0) + '' + contar(S, t)).join('') + S.coc.length + S.alm.length;
+  else firma = 'n';
+  if (firma === UI.firmaSel) return;
+  UI.firmaSel = firma;
+  enfocarDespues(() => {
+    box.textContent = '';
+    const cab = document.createElement('div');
+    if (q) {
+      cab.innerHTML = '<span class="nom"></span> <span class="dato"></span>';
+      cab.querySelector('.nom').textContent = q.nombre;
+      cab.querySelector('.dato').textContent = X.t('q_' + q.quirk) + ' · ' + nombreOficio(q.oficio) + ' · ' + estadoTexto(q);
+      box.appendChild(cab);
+      const m = document.createElement('div'); m.className = 'dato'; m.innerHTML = '<span></span> <span class="mini"><i></i></span>';
+      m.firstChild.textContent = X.t('animo') + ' '; m.querySelector('i').style.width = Math.round(q.animo * 100) + '%'; box.appendChild(m);
+      const fila = document.createElement('div'); fila.className = 'fila';
+      ['recolector', 'cocinero', 'repartidor'].forEach((o, i) => {
+        const b = boton((i + 1) + ' · ' + nombreOficio(o), 'of-' + o, () => accion({ tipo: 'oficio', id: q.id, oficio: o }), q.oficio === o ? '' : 'suave');
+        if (q.oficio === o) b.setAttribute('aria-pressed', 'true'); fila.appendChild(b);
+      });
+      fila.appendChild(boton('P · ' + X.t('premiar', { c: X.num(K.premio_costo) }), 'premiar', () => accion({ tipo: 'premiar', id: q.id }), 'suave', S.jalea < K.premio_costo || q.animo >= 0.99));
+      if (q.est === 'distr') fila.appendChild(boton('D · ' + X.t('despertar'), 'despertar', () => accion({ tipo: 'despertar', id: q.id }), 'suave'));
+      box.appendChild(fila);
+    } else if (lote >= 0) {
+      const l = S.lotes[lote];
+      cab.innerHTML = '<span class="nom"></span> <span class="dato"></span>';
+      cab.querySelector('.nom').textContent = X.t('lote_n', { n: X.num(lote + 1) }) + ': ' + nombreLote(lote);
+      cab.querySelector('.dato').textContent = l ? X.t('d_' + l.tipo) : X.t('lote_pista');
+      box.appendChild(cab);
+      const fila = document.createElement('div'); fila.className = 'fila';
+      if (!l) EDIF.forEach((t, i) => {
+        const lleno = contar(S, t) >= K.maximos[t] || (t === 'cocina' && S.coc.length >= 1 + K.maximos.cocina) || (t === 'almacen' && S.alm.length >= 1 + K.maximos.almacen);
+        fila.appendChild(boton((i + 1) + ' · ' + X.t('e_' + t) + ' (' + X.num(K.costos[t]) + ')', 'c-' + t, () => accion({ tipo: 'construir', lote, edificio: t }), 'suave', lleno || S.jalea < K.costos[t]));
+      });
+      else if (l.tipo !== 'cocina' && l.tipo !== 'almacen') fila.appendChild(boton('X · ' + X.t('demoler', { n: X.num(Math.floor(K.costos[l.tipo] * K.demoler)) }), 'demoler', () => accion({ tipo: 'demoler', lote }), 'suave'));
+      box.appendChild(fila);
+    } else {
+      cab.className = 'dato'; cab.textContent = X.t('sel_nada'); box.appendChild(cab);
+    }
   });
 }
-function textos() {
-  document.title = X.t('titulo');
-  $('titulo').textContent = X.t('titulo');
-  $('btnBatir').textContent = X.t('batir');
-  cv.setAttribute('aria-label', X.t('aria_juego'));
-  $('ayuda').textContent = X.t('ayuda');
-  $('btnNueva').textContent = X.t('nueva');
-  $('finTitulo').textContent = X.t('corona');
-  pintar();
+function pintarRoster() {
+  const firma = S.gel.map((q) => q.id + q.oficio + q.est + (q.animo < 0.25 ? 1 : 0)).join('|') + (UI.sel && UI.sel.t === 'gel' ? UI.sel.id : '');
+  if (firma === UI.firmaRoster) return;
+  UI.firmaRoster = firma;
+  enfocarDespues(() => {
+    const ul = $('roster'); ul.textContent = '';
+    S.gel.forEach((q) => {
+      const li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button'; b.className = 'chip' + (q.animo < 0.25 || q.est === 'huelga' ? ' mal' : ''); b.dataset.k = 'chip-' + q.id; b.setAttribute('aria-pressed', UI.sel && UI.sel.t === 'gel' && UI.sel.id === q.id ? 'true' : 'false');
+      b.innerHTML = '<i></i><span class="n"></span><span class="of"></span>';
+      b.querySelector('i').style.background = q.color; b.querySelector('.n').textContent = q.nombre; b.querySelector('.of').textContent = nombreOficio(q.oficio);
+      b.addEventListener('click', () => seleccionar({ t: 'gel', id: q.id }));
+      li.appendChild(b); ul.appendChild(li);
+    });
+  });
 }
-let confirmando = 0;
 function pintar() {
-  const tasa = tasaDe(S), meta = metaDe(S), pct = clamp(S.total / meta * 100, 0, 100);
-  $('jalea').textContent = X.t('jalea', { n: compacto(S.j) });
-  $('tasa').textContent = X.t('tasa', { n: dec1(tasa) });
-  $('metaTxt').textContent = X.t('meta', { n: compacto(S.total), m: compacto(meta) });
-  $('metaPct').textContent = X.num(Math.floor(pct)) + ' %';
-  $('metaRelleno').style.width = pct + '%';
-  $('metaBarra').setAttribute('aria-valuenow', String(Math.floor(pct)));
-  $('metaBarra').setAttribute('aria-label', X.t('meta_aria'));
-  const m = mults(S);
-  botonesEdif.forEach((b, i) => {
-    const c = costoDe(S, i), puede = S.fase === 'juego' && S.j >= c;
-    b.querySelector('.n').textContent = X.t('e_' + EDIF[i].id) + ' · ' + (i + 1);
-    b.querySelector('.c').textContent = compacto(c);
-    b.querySelectorAll('.s')[0].textContent = X.t('tienes', { n: X.num(S.n[i]) });
-    b.querySelectorAll('.s')[1].textContent = X.t('da', { n: dec1(EDIF[i].tasa * m.edif[i] * m.pasivo * m.global) });
-    b.setAttribute('aria-disabled', puede ? 'false' : 'true');
-  });
-  $('btnBatir').textContent = X.t('batir') + ' (+' + compacto(clicDe(S)) + ')';
-  $('btnBatir').disabled = S.fase !== 'juego';
+  const m = metaDe(S), pct = clamp(S.ent / m * 100, 0, 100), rey = clamp(S.rey, 0, 100), cap = capDe(S);
+  $('etJalea').textContent = X.t('jalea'); $('vJalea').textContent = compacto(S.jalea) + ' / ' + compacto(cap); $('rJalea').style.width = (S.jalea / cap * 100) + '%';
+  $('etBanquete').textContent = X.t('banquete'); $('vBanquete').textContent = compacto(S.ent) + ' / ' + compacto(m);
+  $('rBanquete').style.width = pct + '%'; $('bBanquete').setAttribute('aria-valuenow', String(Math.floor(pct))); $('bBanquete').setAttribute('aria-label', X.t('banquete'));
+  $('etRey').textContent = X.t('rey'); $('vRey').textContent = X.num(Math.round(rey)) + ' %';
+  $('rRey').style.width = rey + '%'; $('rRey').style.backgroundPosition = (100 - rey) + '% 0'; $('bRey').setAttribute('aria-valuenow', String(Math.round(rey))); $('bRey').setAttribute('aria-label', X.t('rey'));
+  $('bRey').classList.toggle('baja', rey < 30 && S.fase === 'juego');
+  const juego = S.fase === 'juego';
+  const ba = $('btnAdoptar'); const lleno = S.gel.length >= tope(S);
+  ba.textContent = lleno ? X.t('adoptar_sin_casa') : 'A · ' + X.t('adoptar', { c: X.num(costoAdoptar(S)) });
+  ba.setAttribute('aria-disabled', !juego || lleno || S.jalea < costoAdoptar(S) ? 'true' : 'false');
+  const bs = $('btnSiesta'); const enf = Math.ceil(S.siesta.enf);
+  bs.textContent = S.siesta.act > 0 ? X.t('siesta_activa') : S.siesta.enf > 0 ? X.t('siesta_enfria', { s: X.num(enf) }) : 'S · ' + X.t('siesta');
+  bs.setAttribute('aria-disabled', !juego || S.siesta.enf > 0 ? 'true' : 'false');
+  $('btnMano').textContent = 'Espacio · ' + X.t('mano');
+  $('nota').textContent = S.calor.est === 'aviso' ? X.t('nota_calor_aviso') : S.calor.est === 'activo' ? X.t('nota_calor') : S.t < 40000 ? X.t('nota_inicio') : '';
+  cv.setAttribute('aria-label', X.t('aria_juego', { g: X.num(S.gel.length), j: compacto(S.jalea), e: compacto(S.ent), m: compacto(m), r: X.num(Math.round(rey)) }));
+  pintarSeleccion(); pintarRoster();
   // el decreto pendiente
-  const k = S.fase === 'juego' ? pendiente(S) : -1;
-  const caja = $('decreto');
+  const k = juego ? pendiente(S) : -1, caja = $('decreto');
   if (k >= 0) {
     if (caja.dataset.k !== String(k) || caja.hidden || !$('opciones').childElementCount) {
       caja.dataset.k = String(k); caja.hidden = false;
       const ops = $('opciones'); ops.textContent = '';
-      ['a', 'b'].forEach((o, idx) => {
-        const b = document.createElement('button'); b.type = 'button'; b.className = 'op'; b.dataset.o = o;
-        const efs = efectos(DECRETOS[k][o]).map((e) => '<span class="ef' + (e.bien ? '' : ' mal') + '"></span>');
+      ['a', 'b'].forEach((o) => {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'op'; b.dataset.o = o; b.dataset.k = 'dec-' + o;
+        const efs = efectos(K.decretos[k][o]).map(() => '<span class="ef"></span>');
         b.innerHTML = '<strong></strong><em></em>' + efs.join('');
         b.addEventListener('click', () => decretar(o));
         ops.appendChild(b);
       });
       anunciar(X.t('decreto_nuevo'));
+      const p = ops.querySelector('.op'); if (p && !BOT) p.focus({ preventScroll: true });
     }
     $('decTitulo').textContent = X.t('dec' + (k + 1) + '_titulo');
     $('decPista').textContent = X.t('decreto_pista');
     $('opciones').querySelectorAll('.op').forEach((b) => {
       const o = b.dataset.o;
-      b.querySelector('strong').textContent = X.t('dec' + (k + 1) + '_' + o) + ' · ' + (o === 'a' ? 5 : 6);
+      b.querySelector('strong').textContent = X.t('dec' + (k + 1) + '_' + o) + ' · ' + (o === 'a' ? 1 : 2);
       b.querySelector('em').textContent = X.t('dec' + (k + 1) + '_' + o + '_f');
-      const ef = efectos(DECRETOS[k][o]);
-      b.querySelectorAll('.ef').forEach((el, j) => { el.textContent = ef[j].t; });
+      const ef = efectos(K.decretos[k][o]);
+      b.querySelectorAll('.ef').forEach((el, j) => { el.textContent = ef[j].t; el.classList.toggle('mal', !ef[j].bien); });
     });
   } else { caja.hidden = true; caja.dataset.k = ''; $('opciones').textContent = ''; }
   const el = $('elegidos'); el.textContent = '';
   S.dec.forEach((o, i) => { const li = document.createElement('li'); li.textContent = X.t('dec' + (i + 1) + '_' + o); el.appendChild(li); });
   // el final
-  const fin = $('fin');
-  fin.hidden = S.fase !== 'fin';
+  const fin = $('fin'); fin.hidden = S.fase === 'juego'; fin.classList.toggle('cae', S.fase === 'caido');
   if (S.fase === 'fin') {
-    const r = riesgo(S);
-    $('finReino').textContent = X.t('reino_' + r);
-    $('finDatos').textContent = X.t('fin_datos', { t: tiempo(S.t), n: X.num(S.clics) });
-    const vistos = reinos();
-    $('finReinos').textContent = X.t('reinos', { n: X.num(vistos.length), m: X.num(ND + 1) });
+    $('finTitulo').textContent = X.t('corona'); $('finReino').textContent = X.t('reino_' + riesgo(S));
+    $('finDatos').textContent = X.t('fin_datos', { t: tiempo(S.t), n: X.num(S.entregadas), m: X.num(S.espantadas) });
+    $('finReinos').textContent = X.t('reinos', { n: X.num(reinos().length), m: X.num(ND + 1) });
+  } else if (S.fase === 'caido') {
+    $('finTitulo').textContent = X.t('cae_titulo'); $('finReino').textContent = X.t('cae_texto');
+    $('finDatos').textContent = X.t('cae_datos', { t: tiempo(S.t), n: X.num(S.entregadas), m: X.num(Math.round(S.ent)), q: X.num(metaDe(S)) }); $('finReinos').textContent = '';
   }
   $('btnReiniciar').textContent = confirmando ? X.t('reiniciar_seguro') : X.t('reiniciar');
-  const mejor = X.store.get('mejor', 0);
+  const mejor = X.store.get('mejor2', 0);
   $('record').textContent = mejor ? X.t('mejor', { t: tiempo(mejor) }) : '';
 }
-function reinos() { const v = X.store.get('reinos', []); return Array.isArray(v) ? v : []; }
-
-// ---- acciones del jugador ---------------------------------------------------------------------------------------------------------------------------
-function batir(x, y) {
-  const v = batirEn(S); if (!v) return;
-  S.sq = 1;
-  X.sfx('click', 30, 1 + Math.min(S.clics % 8, 7) * 0.04);
-  if (X.fx) { const px = x == null ? 320 : x, py = y == null ? 150 : y; X.fx.text(px, py - 30, '+' + compacto(v), { color: '#d8ffe8', px: 22 }); X.fx.burst(px, py, { n: 5, color: ['#7dffb3', '#d8ffe8'], vel: 120, vida: 0.5, tam: 3 }); }
-  alRevisar();
-}
-function comprar(i) {
-  if (S.fase !== 'juego') return;
-  if (!comprarEn(S, i)) { X.sfx('error', 120); return; }
-  X.sfx('coin', 0); S.sq = 0.6;
-  if (X.fx) X.fx.preset('chispas', 120 + i * 130, 296);
-  alRevisar(); guardar();
-}
-function decretar(o) {
-  const k = pendiente(S);
-  if (!decretarEn(S, o)) return;
-  X.sfx('horn', 0);
-  if (X.fx) { X.fx.flash(o === 'a' ? '#7dffb3' : '#ffb27a', 220, 0.35); X.fx.shake(4, 160); }
-  anunciar(X.t('decretaste', { nombre: X.t('dec' + (k + 1) + '_' + o) }));
-  alRevisar(); guardar();
-}
-function alRevisar() {
-  if (S.fase === 'fin' && !S.celebrado) coronar();
+function textos() {
+  document.title = X.t('titulo'); $('titulo').textContent = X.t('titulo');
+  $('ayuda').textContent = X.t('ayuda'); $('btnNueva').textContent = X.t('nueva'); $('btnReintentar').textContent = X.t('reintentar');
+  UI.firmaSel = ''; UI.firmaRoster = '';
   pintar();
 }
-function coronar() {
-  S.celebrado = true;
-  const r = riesgo(S), vistos = reinos();
-  if (vistos.indexOf(r) < 0) { vistos.push(r); vistos.sort(); X.store.set('reinos', vistos); }
-  const mejor = X.store.get('mejor', 0); if (!mejor || S.t < mejor) X.store.set('mejor', S.t);
-  X.sfx('win', 0);
-  if (X.fx) { X.fx.preset('confeti', 320, 190); X.fx.flash('#ffe66b', 400, 0.4); }
-  anunciar(X.t('corona') + ' ' + X.t('reino_' + r));
-  limpiarGuardado();
-}
-function nueva() { Object.assign(S, nuevaPartida()); S.celebrado = false; confirmando = 0; limpiarGuardado(); if (X.fx) X.fx.clear(); anunciar(X.t('nueva_aviso')); pintar(); }
-let tReiniciar = 0;
-function reiniciarPulsado() {
-  if (S.fase === 'fin' || S.total === 0) { nueva(); return; }
-  if (!confirmando) { confirmando = 1; pintar(); clearTimeout(tReiniciar); tReiniciar = setTimeout(() => { confirmando = 0; pintar(); }, 4000); return; }
-  clearTimeout(tReiniciar); nueva();
-}
 
-// ---- guardado ---------------------------------------------------------------------------------------------------------------------------------------
-function guardar() { if (BOT || S.fase !== 'juego') return; X.store.set(CLAVE, { j: S.j, total: S.total, gastado: S.gastado, n: S.n, dec: S.dec, t: S.t, clics: S.clics }); }
-function limpiarGuardado() { if (!BOT) X.store.set(CLAVE, null); }
-function restaurar() {
-  if (BOT) return;
-  const d = X.store.get(CLAVE, null);
-  if (!d || !Array.isArray(d.n) || d.n.length !== NE || !Array.isArray(d.dec)) return;
-  const ok = [d.j, d.total, d.gastado, d.t, d.clics].every((v) => Number.isFinite(v) && v >= 0) && d.n.every((v) => Number.isInteger(v) && v >= 0) && d.dec.every((o) => o === 'a' || o === 'b') && d.dec.length <= ND;
-  if (!ok) return;
-  Object.assign(S, nuevaPartida(), { j: d.j, total: d.total, gastado: d.gastado, n: d.n.slice(), dec: d.dec.slice(), t: d.t, clics: d.clics });
-  if (ganado(S)) { S.fase = 'fin'; S.celebrado = true; }
+// ---- el ratón, el dedo y el teclado --------------------------------------------------------------------------------------------------------------------
+function aLienzo(e) { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) / r.width * W, y: (e.clientY - r.top) / r.height * H }; }
+function golpe(x, y) {
+  let mejor = null, md = 1e9;
+  for (const f of S.moscas) { if (f.est === 'huye' && !f.botin) continue; const d = dist(x, y, f.x, f.y); if (d < 32 && d < md) { md = d; mejor = { t: 'mosca', id: f.id }; } }
+  if (mejor) return mejor;
+  for (const q of S.gel) { if (q.est === 'der') continue; const d = dist(x, y, q.x, q.y - 8) * 0.8; if (d < 22 && d < md) { md = d; mejor = { t: 'gel', id: q.id }; } }
+  for (const d of S.gotas) { const q = dist(x, y, d.x, d.y); if (q < 20 && q < md) { md = q; mejor = { t: 'gota', id: d.id }; } }
+  if (mejor) return mejor;
+  for (let i = 0; i < NL; i++) if (dist(x, y, LOTES[i].x, LOTES[i].y - 10) < 44) return { t: 'lote', i };
+  return null;
 }
+cv.addEventListener('pointerdown', (e) => {
+  if (S.fase !== 'juego' || pendiente(S) >= 0) return;
+  const p = aLienzo(e), h = golpe(p.x, p.y);
+  cv.focus({ preventScroll: true });
+  try { cv.setPointerCapture(e.pointerId); } catch (er) { /* sin captura también funciona */ }
+  if (!h) { seleccionar(null); return; }
+  if (h.t === 'mosca') accion({ tipo: 'espantar', id: h.id });
+  else if (h.t === 'gota') accion({ tipo: 'recoger', id: h.id });
+  else if (h.t === 'lote') seleccionar({ t: 'lote', i: h.i });
+  else if (h.t === 'gel') {
+    const q = S.gel.find((w) => w.id === h.id);
+    seleccionar({ t: 'gel', id: q.id });
+    if (q.est === 'distr') accion({ tipo: 'despertar', id: q.id });
+    UI.arr = { id: q.id, x0: p.x, y0: p.y, mov: false, dx: q.x - p.x, dy: q.y - p.y, zona: null };
+  }
+  e.preventDefault();
+});
+cv.addEventListener('pointermove', (e) => {
+  const p = aLienzo(e);
+  if (UI.arr) {
+    const q = S.gel.find((w) => w.id === UI.arr.id); if (!q) { UI.arr = null; return; }
+    if (!UI.arr.mov && dist(p.x, p.y, UI.arr.x0, UI.arr.y0) > 9) { UI.arr.mov = true; liberar(S, q); q.est = 'arrastrado'; X.sfx('pop', 60, 1.5); }
+    if (UI.arr.mov) { q.x = clamp(p.x + UI.arr.dx, 14, W - 14); q.y = clamp(p.y + UI.arr.dy, 130, H - 12); UI.arr.zona = puestoEn(S, q.x, q.y); }
+  } else if (S.fase === 'juego') {
+    const h = golpe(p.x, p.y); UI.hover = h; cv.style.cursor = h ? (h.t === 'gel' ? 'grab' : 'pointer') : 'default';
+  }
+});
+function soltarPuntero(e) {
+  if (!UI.arr) return;
+  const a = UI.arr; UI.arr = null;
+  const q = S.gel.find((w) => w.id === a.id);
+  if (!q || !a.mov) return;
+  const antes = q.oficio, r = soltarEn(S, q.id, q.x, q.y);
+  if (r && q.oficio === antes) { X.sfx('click', 40, 0.8); if (a.zona == null) burbuja(q.x, q.y - 22, 'b_suelta'); }
+  alRevisar();
+}
+cv.addEventListener('pointerup', soltarPuntero);
+cv.addEventListener('pointercancel', soltarPuntero);
+function decretar(o) { const k = pendiente(S); const r = actuar(S, { tipo: 'decretar', opcion: o }); if (!r.valida) return; anunciar(X.t('decretaste', { nombre: X.t('dec' + (k + 1) + '_' + o) })); alRevisar(); guardar(); }
+addEventListener('keydown', (e) => {
+  if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  const c = e.code;
+  if (S.fase !== 'juego') return;
+  if (pendiente(S) >= 0) { if (c === 'Digit1') decretar('a'); else if (c === 'Digit2') decretar('b'); return; }
+  const q = gelSel(), lote = UI.sel && UI.sel.t === 'lote' ? UI.sel.i : -1;
+  if (c === 'Space') { if (e.target && e.target.tagName === 'BUTTON') return; e.preventDefault(); mano(); }
+  else if (c === 'KeyA') accion({ tipo: 'adoptar' });
+  else if (c === 'KeyS') accion({ tipo: 'siesta' });
+  else if (c === 'KeyQ' || (c === 'ArrowLeft' && e.target === cv)) { e.preventDefault(); ciclar(-1); }
+  else if (c === 'KeyE' || (c === 'ArrowRight' && e.target === cv)) { e.preventDefault(); ciclar(1); }
+  else if (c === 'KeyL') ciclarLote();
+  else if (c === 'Escape') seleccionar(null);
+  else if (c === 'KeyP' && q) accion({ tipo: 'premiar', id: q.id });
+  else if (c === 'KeyD' && q) accion({ tipo: 'despertar', id: q.id });
+  else if (c === 'KeyX' && lote >= 0) accion({ tipo: 'demoler', lote });
+  else if (/^Digit[1-6]$/.test(c)) {
+    const d = Number(c.slice(5));
+    if (q && d <= 3) accion({ tipo: 'oficio', id: q.id, oficio: OFICIOS[d - 1] });
+    else if (lote >= 0) accion({ tipo: 'construir', lote, edificio: EDIF[d - 1] });
+  }
+});
+$('btnAdoptar').addEventListener('click', () => accion({ tipo: 'adoptar' }));
+$('btnSiesta').addEventListener('click', () => accion({ tipo: 'siesta' }));
+$('btnMano').addEventListener('click', mano);
+$('btnNueva').addEventListener('click', () => nueva());
+$('btnReintentar').addEventListener('click', () => nueva(S.semilla));
+$('btnReiniciar').addEventListener('click', reiniciarPulsado);
 
-// ---- el lienzo: la colonia -------------------------------------------------------------------------------------------------------------------------
-const W = 640, H = 340;
-function dibujarEdificio(i, x, y, a) {
-  g.save(); g.translate(x, y);
-  if (i === 0) { g.fillStyle = '#a8794a'; g.fillRect(-2, -16, 4, 18); g.fillStyle = '#7dffb3'; g.beginPath(); g.ellipse(0, -18, 7, 6, 0, 0, Math.PI * 2); g.fill(); }
-  else if (i === 1) { g.fillStyle = '#e8a74a'; g.beginPath(); g.arc(0, -8, 12, 0, Math.PI); g.fill(); g.fillStyle = '#7dffb3'; g.beginPath(); g.ellipse(0, -8, 12, 4, 0, 0, Math.PI * 2); g.fill(); }
-  else if (i === 2) { g.fillStyle = '#ff7fb6'; g.beginPath(); g.moveTo(-9, 0); g.lineTo(9, 0); g.lineTo(6, -18); g.lineTo(-6, -18); g.closePath(); g.fill(); g.fillStyle = 'rgba(255,255,255,.55)'; g.fillRect(-4, -14, 3, 9); }
-  else { g.fillStyle = '#b9a6ff'; g.fillRect(-14, -24, 28, 24); g.fillRect(-16, -32, 8, 10); g.fillRect(8, -32, 8, 10); g.fillStyle = '#ffe66b'; g.fillRect(-4, -12, 8, 12); g.beginPath(); g.moveTo(-3, -24); g.lineTo(0, -34); g.lineTo(3, -24); g.fill(); }
+// ---- el dibujo: una colina de caricatura ---------------------------------------------------------------------------------------------------------------
+const INK = '#2b1b3d';
+function trazo(w) { g.lineWidth = w == null ? 2.2 : w; g.strokeStyle = INK; g.lineJoin = 'round'; g.lineCap = 'round'; }
+function rr(x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+function llenar(c) { g.fillStyle = c; g.fill(); g.stroke(); }
+function elipse(x, y, rx, ry, c, borde) { g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2); if (c) { g.fillStyle = c; g.fill(); } if (borde) g.stroke(); }
+function gotita(x, y, r, c) { g.beginPath(); g.moveTo(x, y - r * 1.5); g.bezierCurveTo(x + r * 1.1, y - r * 0.4, x + r, y + r, x, y + r); g.bezierCurveTo(x - r, y + r, x - r * 1.1, y - r * 0.4, x, y - r * 1.5); g.fillStyle = c; g.fill(); g.stroke(); }
+function brillo(x, y, r) { g.fillStyle = 'rgba(255,255,255,.7)'; g.beginPath(); g.ellipse(x, y, r, r * 0.55, -0.6, 0, Math.PI * 2); g.fill(); }
+function texto(t, x, y, px, color, borde, ancla) { g.font = FONT(px, 700); g.textAlign = ancla || 'center'; g.textBaseline = 'middle'; if (borde) { g.lineWidth = 4; g.strokeStyle = borde; g.lineJoin = 'round'; g.strokeText(t, x, y); } g.fillStyle = color; g.fillText(t, x, y); }
+
+let fondo = null;
+function crearFondo() {      // la capa quieta (colinas, suelo, caminos y pasto) se pinta una sola vez en otro lienzo
+  const c = document.createElement('canvas'); c.width = W; c.height = H; const k = c.getContext('2d');
+  k.lineJoin = 'round'; k.lineCap = 'round';
+  const L = (w) => { k.lineWidth = w; k.strokeStyle = INK; };
+  k.fillStyle = '#c4efd6'; k.beginPath(); k.moveTo(0, 150); k.quadraticCurveTo(120, 70, 260, 140); k.quadraticCurveTo(380, 95, 520, 150); k.lineTo(520, 200); k.lineTo(0, 200); k.fill();
+  k.fillStyle = '#b5e8cb'; k.beginPath(); k.moveTo(300, 160); k.quadraticCurveTo(470, 100, 640, 150); k.quadraticCurveTo(720, 120, 800, 160); k.lineTo(800, 220); k.lineTo(300, 220); k.fill();
+  const gr = k.createLinearGradient(0, 150, 0, H); gr.addColorStop(0, '#a6efc0'); gr.addColorStop(1, '#6fd39a');
+  k.fillStyle = gr; L(2.4); k.beginPath(); k.moveTo(0, 178); k.quadraticCurveTo(160, 150, 330, 172); k.quadraticCurveTo(520, 196, 800, 160); k.lineTo(800, H); k.lineTo(0, H); k.closePath(); k.fill(); k.stroke();
+  const camino = (pts) => { k.beginPath(); k.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length; i += 2) k.quadraticCurveTo(pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1]); };
+  const dibCam = (pts) => { camino(pts); k.strokeStyle = '#c9a56a'; k.lineWidth = 34; k.stroke(); camino(pts); k.strokeStyle = '#f2dcab'; k.lineWidth = 28; k.stroke(); };
+  dibCam([[140, 352], [200, 322], [268, 342]]); dibCam([[268, 342], [340, 340], [420, 326]]); dibCam([[420, 326], [540, 372], [668, 356]]);
+  let a = 7; const r = () => { a = (a * 1664525 + 1013904223) >>> 0; return a / 4294967296; };
+  for (let i = 0; i < 46; i++) {
+    const x = 10 + r() * 780, y = 190 + r() * 280;
+    if (dist(x, y, 130, 360) < 120 || (y > 300 && y < 350 && x > 130 && x < 680)) continue;
+    L(1.6); k.fillStyle = '#4fbf80'; k.beginPath(); k.moveTo(x - 5, y); k.lineTo(x - 2, y - 8); k.lineTo(x, y - 2); k.lineTo(x + 3, y - 9); k.lineTo(x + 5, y); k.closePath(); k.fill(); k.stroke();
+    if (r() < 0.35) { const col = ['#ff8fb8', '#ffe66b', '#ffffff', '#c9a6ff'][Math.floor(r() * 4)]; k.fillStyle = col; k.beginPath(); k.arc(x + 9, y - 3, 3, 0, 7); k.fill(); k.stroke(); }
+  }
+  return c;
+}
+function fondoSuelo() { if (!fondo) fondo = crearFondo(); g.drawImage(fondo, 0, 0); }
+
+function cielo(t, calor) {
+  const c = calor === 'activo' ? ['#ffb870', '#ffe6bf'] : calor === 'aviso' ? ['#c9b7d8', '#ffe0e8'] : ['#8fd3ff', '#fff0f7'];
+  const gr = g.createLinearGradient(0, 0, 0, 200); gr.addColorStop(0, c[0]); gr.addColorStop(1, c[1]); g.fillStyle = gr; g.fillRect(0, 0, W, 210);
+  const sx = 96, sy = 62, R = calor === 'activo' ? 40 : 32, calma = reduce();
+  g.save(); g.translate(sx, sy);
+  if (!calma) { g.rotate(t * 0.15); g.fillStyle = calor === 'activo' ? '#ff7a1a' : '#ffd23f'; for (let i = 0; i < 10; i++) { g.rotate(Math.PI / 5); g.beginPath(); g.moveTo(R + 4, -5); g.lineTo(R + 16 + (calor === 'activo' ? 8 : 0), 0); g.lineTo(R + 4, 5); g.fill(); } g.rotate(-t * 0.15 - Math.PI * 2); }
+  trazo(2.4); elipse(0, 0, R, R, calor === 'activo' ? '#ff9a3c' : '#ffd23f', true);
+  if (calor === 'activo') { g.fillStyle = '#1a1a2e'; rr(-R * 0.75, -R * 0.3, R * 0.65, R * 0.4, 6); g.fill(); rr(R * 0.1, -R * 0.3, R * 0.65, R * 0.4, 6); g.fill(); g.beginPath(); g.moveTo(-R * 0.1, -R * 0.15); g.lineTo(R * 0.1, -R * 0.15); g.stroke(); g.beginPath(); g.arc(0, R * 0.2, R * 0.36, 0.2, Math.PI - 0.2); g.stroke(); }
+  else { g.fillStyle = INK; g.beginPath(); g.arc(-R * 0.33, -R * 0.1, 3, 0, 7); g.arc(R * 0.33, -R * 0.1, 3, 0, 7); g.fill(); g.beginPath(); g.arc(0, R * 0.12, R * 0.38, 0.2, Math.PI - 0.2); g.stroke(); }
+  g.restore();
+  const nubes = [[0.0, 52, 1], [0.37, 96, 0.8], [0.7, 40, 1.2]];
+  for (const [o, y, s] of nubes) {
+    const x = ((t * 6 * s + o * (W + 200)) % (W + 200)) - 100; g.save(); g.translate(x, y); g.scale(s, s); trazo(2);
+    g.fillStyle = calor === 'aviso' ? '#b8a8c8' : '#ffffff'; g.beginPath(); g.arc(0, 0, 16, 0, 7); g.arc(20, -8, 20, 0, 7); g.arc(44, 0, 16, 0, 7); g.rect(0, 0, 44, 16); g.fill(); g.restore();
+  }
+}
+function dibujarArbol() {
+  const x = LUG.arbol.x, y = LUG.arbol.y; trazo(2.4);
+  g.beginPath(); g.moveTo(x - 7, y + 8); g.lineTo(x - 4, y - 38); g.lineTo(x + 4, y - 38); g.lineTo(x + 7, y + 8); g.closePath(); llenar('#c58b5a');
+  elipse(x, y - 60, 52, 38, '#ff9fc6', true); elipse(x - 26, y - 44, 26, 20, '#ffb3d2', true); elipse(x + 26, y - 46, 26, 20, '#ffb3d2', true); brillo(x - 18, y - 74, 12);
+  g.fillStyle = '#ffe66b'; for (const [a, b] of [[-20, -62], [12, -78], [26, -54], [-4, -52]]) { g.beginPath(); g.arc(x + a, y + b, 4, 0, 7); g.fill(); }
+}
+function dibujarCharco(t) {
+  const c = LUG.charco; trazo(2.4);
+  g.save(); g.translate(c.x, c.y);
+  g.beginPath(); g.ellipse(0, 6, c.rx + 14, c.ry + 14, 0, 0, 7); g.fillStyle = '#9be5b0'; g.fill();
+  g.beginPath(); g.ellipse(0, 0, c.rx, c.ry, 0, 0, 7); const gr = g.createRadialGradient(-20, -16, 6, 0, 0, c.rx); gr.addColorStop(0, '#d8ffc9'); gr.addColorStop(1, '#52d884'); g.fillStyle = gr; g.fill(); g.stroke();
+  brillo(-30, -22, 18);
+  if (!reduce()) for (let i = 0; i < 5; i++) { const u = (t * 0.3 + i * 0.21) % 1; g.fillStyle = 'rgba(255,255,255,' + (0.7 * (1 - u)).toFixed(2) + ')'; g.beginPath(); g.arc(-50 + i * 26, 10 - u * 26 + (i % 2) * 8, 3 + (i % 3), 0, 7); g.fill(); }
+  g.restore();
+  texto(X.t('lug_charco'), c.x, c.y + c.ry + 26, 12, '#2b1b3d', 'rgba(255,255,255,.85)');
+}
+function dibujarAlmacen(a, i) {
+  const x = a.x, y = a.y; trazo(2.4);
+  g.fillStyle = 'rgba(0,0,0,.12)'; g.beginPath(); g.ellipse(x, y + 4, 30, 7, 0, 0, 7); g.fill();
+  g.beginPath(); g.moveTo(x - 24, y - 44); g.lineTo(x + 24, y - 44); g.lineTo(x + 27, y); g.lineTo(x - 27, y); g.closePath(); llenar('#d79a64');
+  g.lineWidth = 2; for (const yy of [-34, -10]) { g.beginPath(); g.moveTo(x - 25, y + yy); g.lineTo(x + 25, y + yy); g.stroke(); }
+  const cap = capDe(S), u = clamp(S.jalea / cap, 0, 1); trazo(2); rr(x - 15, y - 31, 30, 18, 6); g.fillStyle = '#eaffef'; g.fill(); g.save(); rr(x - 15, y - 31, 30, 18, 6); g.clip();
+  g.fillStyle = u > 0.9 ? '#ffb347' : '#46d17c'; g.fillRect(x - 15, y - 13 - 18 * u, 30, 18 * u + 1); g.restore(); trazo(2); rr(x - 15, y - 31, 30, 18, 6); g.stroke();
+  g.beginPath(); g.ellipse(x, y - 44, 24, 6, 0, 0, 7); llenar('#e8b57e');
+  texto(X.t('lug_almacen'), x, y + 22, 12, '#2b1b3d', 'rgba(255,255,255,.85)');
+}
+function dibujarCocina(c, i, t) {
+  const x = c.x, y = c.y; trazo(2.4);
+  g.fillStyle = 'rgba(0,0,0,.12)'; g.beginPath(); g.ellipse(x, y + 8, 40, 8, 0, 0, 7); g.fill();
+  rr(x - 30, y - 38, 60, 42, 8); llenar('#ffc6e0');
+  g.beginPath(); g.moveTo(x - 38, y - 36); g.lineTo(x, y - 68); g.lineTo(x + 38, y - 36); g.closePath(); llenar('#ff6f8e');
+  rr(x + 14, y - 74, 12, 22, 3); llenar('#c9a6ff');
+  rr(x - 22, y - 24, 18, 28, 6); llenar('#7a4a2b');
+  rr(x + 4, y - 28, 20, 16, 4); llenar('#bfe8ff'); g.beginPath(); g.moveTo(x + 14, y - 28); g.lineTo(x + 14, y - 12); g.moveTo(x + 4, y - 20); g.lineTo(x + 24, y - 20); g.stroke();
+  if (c.ocup && !reduce()) for (let k = 0; k < 3; k++) { const u = (t * 0.7 + k * 0.33) % 1; g.fillStyle = 'rgba(255,255,255,' + (0.8 * (1 - u)).toFixed(2) + ')'; g.beginPath(); g.arc(x + 20 + Math.sin(u * 6 + k) * 5, y - 78 - u * 30, 5 + u * 6, 0, 7); g.fill(); }
+  trazo(2); rr(x + 36, y - 6, 44, 6, 3); llenar('#c58b5a');
+  for (let k = 0; k < Math.min(c.listas, 8); k++) { const gx = x + 42 + (k % 4) * 10, gy = y - 7 - Math.floor(k / 4) * 9; trazo(1.6); g.beginPath(); g.moveTo(gx - 4, gy); g.lineTo(gx + 4, gy); g.lineTo(gx + 3, gy - 8); g.lineTo(gx - 3, gy - 8); g.closePath(); g.fillStyle = ['#ff7fb6', '#ffd23f', '#8fd3ff', '#c9a6ff'][k % 4]; g.fill(); g.stroke(); g.fillStyle = '#e04a34'; g.beginPath(); g.arc(gx, gy - 9, 1.8, 0, 7); g.fill(); }
+  texto(X.t('lug_cocina'), x, y + 22, 12, '#2b1b3d', 'rgba(255,255,255,.85)');
+}
+function dibujarRey(x, y, t) {
+  const m = S.rey, feliz = UI.reyAlegre > 0, furia = m < 15, preo = m < 35, vibra = furia && !reduce() ? Math.sin(t * 40) * 1.5 : 0;
+  g.save(); g.translate(x + vibra, y); trazo(2.2);
+  rr(-17, 8, 34, 22, 8); llenar('#b9a6ff');
+  elipse(0, 0, 17, 16, furia ? '#ff8c7a' : '#ffd9b3', true);
+  g.fillStyle = '#ffd23f'; g.beginPath(); g.moveTo(-13, -10); g.lineTo(-13, -26); g.lineTo(-6, -17); g.lineTo(0, -29); g.lineTo(6, -17); g.lineTo(13, -26); g.lineTo(13, -10); g.closePath(); g.fill(); g.stroke();
+  g.fillStyle = '#e04a34'; g.beginPath(); g.arc(0, -15, 2.4, 0, 7); g.fill();
+  elipse(-6, -1, 4, feliz ? 2.4 : 4.4, '#fff', true); elipse(6, -1, 4, feliz ? 2.4 : 4.4, '#fff', true);
+  g.fillStyle = INK; g.beginPath(); g.arc(-6 + (preo ? 1 : 0), -1, 1.8, 0, 7); g.arc(6 + (preo ? 1 : 0), -1, 1.8, 0, 7); g.fill();
+  g.lineWidth = 2.4; g.beginPath(); g.moveTo(-10, preo ? -9 : -7); g.lineTo(-3, furia ? -5 : preo ? -7 : -8); g.moveTo(10, preo ? -9 : -7); g.lineTo(3, furia ? -5 : preo ? -7 : -8); g.stroke();
+  g.fillStyle = '#5a3a2a'; g.beginPath(); g.ellipse(-5, 5, 6, 3, 0.2, 0, 7); g.ellipse(5, 5, 6, 3, -0.2, 0, 7); g.fill();
+  g.lineWidth = 2.2; g.beginPath(); if (feliz || m > 65) g.arc(0, 8, 5, 0.15, Math.PI - 0.15); else if (furia) { g.moveTo(-5, 13); g.quadraticCurveTo(0, 8, 5, 13); } else { g.moveTo(-4, 11); g.lineTo(4, 11); } g.stroke();
+  if (preo && !furia) gotita(15, -4 + (reduce() ? 0 : Math.sin(t * 4) * 1.5), 2.4, '#8fd3ff');
+  if (furia && !reduce()) { g.fillStyle = 'rgba(255,255,255,.8)'; for (let k = 0; k < 2; k++) { const u = (t * 1.4 + k * 0.5) % 1; g.beginPath(); g.arc(-18 + k * 36, -14 - u * 18, 3 + u * 3, 0, 7); g.fill(); } }
   g.restore();
 }
+function dibujarPalacio(t) {
+  const x = 672; trazo(2.6);
+  g.fillStyle = 'rgba(0,0,0,.12)'; g.beginPath(); g.ellipse(x, 354, 110, 10, 0, 0, 7); g.fill();
+  rr(x - 92, 168, 40, 186, 10); llenar('#ffc6e0'); rr(x + 52, 168, 40, 186, 10); llenar('#ffc6e0');
+  g.beginPath(); g.moveTo(x - 100, 172); g.lineTo(x - 72, 128); g.lineTo(x - 44, 172); g.closePath(); llenar('#b9a6ff');
+  g.beginPath(); g.moveTo(x + 44, 172); g.lineTo(x + 72, 128); g.lineTo(x + 100, 172); g.closePath(); llenar('#b9a6ff');
+  rr(x - 60, 150, 120, 204, 12); llenar('#ffd9ec');
+  rr(x - 24, 92, 48, 70, 10); llenar('#ffc6e0'); g.beginPath(); g.moveTo(x - 32, 96); g.lineTo(x, 52); g.lineTo(x + 32, 96); g.closePath(); llenar('#ff6f8e');
+  g.beginPath(); g.moveTo(x, 52); g.lineTo(x, 34); g.stroke(); g.fillStyle = '#ffd23f'; g.beginPath(); g.moveTo(x, 34); g.lineTo(x + 18 + (reduce() ? 0 : Math.sin(t * 3) * 2), 40); g.lineTo(x, 46); g.closePath(); g.fill(); g.stroke();
+  rr(x - 36, 150, 72, 56, 28); g.fillStyle = '#bfe8ff'; g.fill(); g.stroke();
+  g.save(); rr(x - 36, 150, 72, 56, 28); g.clip(); dibujarRey(x, 176, t); g.restore(); rr(x - 36, 150, 72, 56, 28); g.stroke();
+  rr(x - 40, 202, 80, 10, 4); llenar('#c9a6ff');
+  g.beginPath(); g.moveTo(x - 20, 354); g.lineTo(x - 20, 300); g.quadraticCurveTo(x, 270, x + 20, 300); g.lineTo(x + 20, 354); g.closePath(); llenar('#7a4a2b');
+  for (const wx of [x - 72, x + 72]) { rr(wx - 7, 216, 14, 22, 6); llenar('#bfe8ff'); }
+  trazo(2); rr(x - 68, 382, 136, 12, 5); llenar('#c58b5a');
+  const n = Math.floor(clamp(S.ent / metaDe(S), 0, 1) * 14);
+  for (let k = 0; k < n; k++) { const gx = x - 62 + k * 9.2; trazo(1.6); g.beginPath(); g.moveTo(gx - 4, 382); g.lineTo(gx + 4, 382); g.lineTo(gx + 3, 372); g.lineTo(gx - 3, 372); g.closePath(); g.fillStyle = ['#ff7fb6', '#ffd23f', '#8fd3ff', '#c9a6ff'][k % 4]; g.fill(); g.stroke(); g.fillStyle = '#e04a34'; g.beginPath(); g.arc(gx, 371, 1.8, 0, 7); g.fill(); }
+  texto(X.t('lug_palacio'), x, 408, 12, '#2b1b3d', 'rgba(255,255,255,.85)');
+}
+function dibujarEdificioLote(i, t) {
+  const l = S.lotes[i], P = LOTES[i], x = P.x, y = P.y;
+  const sel = UI.sel && UI.sel.t === 'lote' && UI.sel.i === i;
+  if (!l) {
+    g.save(); g.setLineDash([6, 6]); g.lineWidth = sel ? 3.4 : 2.2; g.strokeStyle = sel ? '#ffffff' : 'rgba(43,27,61,.55)'; g.beginPath(); g.ellipse(x, y + 6, 36, 15, 0, 0, 7); g.stroke(); g.restore();
+    g.fillStyle = 'rgba(255,255,255,.5)'; g.beginPath(); g.ellipse(x, y + 6, 36, 15, 0, 0, 7); g.fill();
+    texto('+', x, y + 6, 22, '#2b1b3d', null); return;
+  }
+  trazo(2.4); g.fillStyle = 'rgba(0,0,0,.12)'; g.beginPath(); g.ellipse(x, y + 8, 34, 8, 0, 0, 7); g.fill();
+  if (l.tipo === 'casita') {
+    rr(x - 24, y - 30, 48, 36, 8); llenar('#ffe8a8'); g.beginPath(); g.moveTo(x - 32, y - 28); g.lineTo(x, y - 58); g.lineTo(x + 32, y - 28); g.closePath(); llenar('#8fd3ff');
+    rr(x - 8, y - 18, 16, 24, 8); llenar('#7a4a2b'); elipse(x + 15, y - 16, 5, 5, '#bfe8ff', true);
+  } else if (l.tipo === 'plaza') {
+    g.beginPath(); g.ellipse(x, y, 44, 17, 0, 0, 7); llenar('#ffb3d2');
+    const col = ['#ff6bd6', '#5ad1ff', '#ffe66b', '#6bff95'];
+    for (let k = 0; k < 6; k++) { g.fillStyle = col[(k + (reduce() ? 0 : Math.floor(t * 3))) % 4]; g.beginPath(); g.ellipse(x - 30 + k * 12, y + (k % 2 ? 4 : -4), 6, 3, 0, 0, 7); g.fill(); }
+    rr(x - 8, y - 38, 16, 30, 4); llenar('#7a4a2b'); elipse(x, y - 28, 5, 5, '#e8e8f0', true);
+    if (!reduce()) { texto('♪', x - 20 + Math.sin(t * 3) * 4, y - 40 - ((t * 20) % 22), 18, '#ff6bd6', '#ffffff'); texto('♫', x + 22 + Math.sin(t * 2.4) * 4, y - 44 - ((t * 16 + 8) % 22), 16, '#5ad1ff', '#ffffff'); }
+  } else if (l.tipo === 'rana') {
+    elipse(x, y - 4, 22, 16, '#6bd96f', true); elipse(x - 10, y - 20, 8, 8, '#8af58f', true); elipse(x + 10, y - 20, 8, 8, '#8af58f', true);
+    g.fillStyle = INK; g.beginPath(); g.arc(x - 10, y - 20, 2.4, 0, 7); g.arc(x + 10, y - 20, 2.4, 0, 7); g.fill();
+    g.lineWidth = 2.2; g.beginPath(); g.arc(x, y - 8, 10, 0.2, Math.PI - 0.2); g.stroke();
+  } else if (l.tipo === 'sombrilla') {
+    g.beginPath(); g.moveTo(x, y + 4); g.lineTo(x, y - 52); g.stroke();
+    g.beginPath(); g.moveTo(x - 46, y - 40); g.quadraticCurveTo(x, y - 86, x + 46, y - 40); g.closePath(); llenar('#ff6f8e');
+    g.fillStyle = '#ffffff'; for (const dx of [-26, 0, 26]) { g.beginPath(); g.ellipse(x + dx, y - 54 + Math.abs(dx) * 0.22, 8, 5, 0, 0, 7); g.fill(); }
+  } else if (l.tipo === 'cocina') { dibujarCocina(S.coc.find((c) => c.lote === i) || { x, y, listas: 0, ocup: 0 }, 1, t); }
+  else if (l.tipo === 'almacen') { dibujarAlmacen({ x, y }, 1); }
+  if (sel) { g.save(); g.lineWidth = 3.4; g.strokeStyle = '#ffffff'; g.setLineDash([6, 5]); g.beginPath(); g.ellipse(x, y + 8, 44, 17, 0, 0, 7); g.stroke(); g.restore(); }
+}
+function sombras() {
+  g.save(); g.setLineDash([8, 6]); g.lineWidth = 2; g.strokeStyle = 'rgba(43,27,61,.55)'; g.fillStyle = 'rgba(60,40,120,.18)';
+  const zona = (x, y, r) => { g.beginPath(); g.ellipse(x, y + 8, r, r * 0.42, 0, 0, 7); g.fill(); g.stroke(); };
+  zona(LUG.arbol.x, LUG.arbol.y + 10, 70);
+  for (let i = 0; i < NL; i++) { const l = S.lotes[i]; if (l && (l.tipo === 'sombrilla' || l.tipo === 'plaza')) zona(LOTES[i].x, LOTES[i].y, l.tipo === 'sombrilla' ? 88 : 62); }
+  g.restore();
+}
+function dibujarGel(q, t) {
+  const calma = reduce(), arr = q.est === 'arrastrado', der = clamp(q.der, 0, 1);
+  if (q.est === 'der') {
+    g.save(); g.translate(q.x, q.y); trazo(2); g.beginPath(); g.ellipse(0, 2, 20, 7, 0, 0, 7); g.fillStyle = q.color; g.fill(); g.stroke(); brillo(-6, 0, 5);
+    g.fillStyle = '#fff'; g.beginPath(); g.arc(-4, -2, 3, 0, 7); g.arc(4, -2, 3, 0, 7); g.fill(); g.fillStyle = INK; g.beginPath(); g.arc(-4, -2, 1.3, 0, 7); g.arc(4, -2, 1.3, 0, 7); g.fill(); g.restore(); return;
+  }
+  const ph = t * 11 + q.id, camina = q.est === 'ir' && !calma;
+  let sx = 1, sy = 1, dy = 0;
+  if (camina) { sx = 1 + 0.09 * Math.sin(ph * 2); sy = 1 - 0.09 * Math.sin(ph * 2); dy = -Math.abs(Math.sin(ph)) * 4.5; }
+  else if (q.est === 'trab' && !calma) { sx = 1 + 0.1 * Math.sin(t * 14 + q.id); sy = 1 - 0.1 * Math.sin(t * 14 + q.id); dy = -Math.abs(Math.sin(t * 7 + q.id)) * 2; }
+  else if (!calma) { sy = 1 + 0.035 * Math.sin(t * 3 + q.id); sx = 1 - 0.025 * Math.sin(t * 3 + q.id); }
+  if (q.quirk === 'bailarin' && q.est === 'desc' && !calma) dy = -Math.abs(Math.sin(t * 8 + q.id)) * 7;
+  sy *= 1 - 0.4 * der; sx *= 1 + 0.3 * der; if (arr) { sx *= 1.12; sy *= 1.12; dy -= 14; }
+  const R = 11 * (q.quirk === 'gloton' ? 1.18 : 1);
+  g.fillStyle = 'rgba(0,0,0,' + (arr ? 0.1 : 0.2) + ')'; g.beginPath(); g.ellipse(q.x, q.y + 3, R * 0.95, 3.6, 0, 0, 7); g.fill();
+  const seleccionado = UI.sel && UI.sel.t === 'gel' && UI.sel.id === q.id;
+  if (seleccionado) { g.save(); g.lineWidth = 3; g.strokeStyle = '#ffffff'; g.setLineDash([5, 4]); g.beginPath(); g.ellipse(q.x, q.y + 3, R + 7, 7.5, 0, 0, 7); g.stroke(); g.restore(); }
+  g.save(); g.translate(q.x, q.y + dy); g.scale(sx, sy); trazo(2);
+  g.beginPath(); g.moveTo(-R, 0); g.bezierCurveTo(-R, -R * 1.9, R, -R * 1.9, R, 0); g.bezierCurveTo(R, R * 0.28, -R, R * 0.28, -R, 0); g.closePath();
+  g.fillStyle = q.color; g.fill(); g.stroke();
+  g.fillStyle = 'rgba(255,255,255,.4)'; g.beginPath(); g.ellipse(-R * 0.45, -R * 1.05, R * 0.22, R * 0.12, -0.7, 0, 7); g.fill();
+  const mira = q.est === 'ir' ? clamp((q.tx - q.x) / 40, -1, 1) : 0, triste = q.animo < 0.3 || q.est === 'huelga', parp = !calma && Math.floor(t * 1000 + q.id * 397) % 3300 < 130;
+  const ojo = (ex, r) => { g.fillStyle = '#fff'; g.beginPath(); g.ellipse(ex, -R * 0.78, r, parp ? 0.8 : r * 1.15, 0, 0, 7); g.fill(); g.lineWidth = 1.4; g.stroke(); if (!parp) { g.fillStyle = INK; g.beginPath(); g.arc(ex + mira * r * 0.45, -R * 0.74, r * 0.5, 0, 7); g.fill(); } };
+  ojo(-R * 0.36, q.quirk === 'despistado' ? 2.6 : 3.2); ojo(R * 0.36, q.quirk === 'despistado' ? 3.8 : 3.2);
+  g.lineWidth = 1.8; g.beginPath();
+  if (q.est === 'huelga') { g.moveTo(-3, -R * 0.28); g.quadraticCurveTo(0, -R * 0.5, 3, -R * 0.28); }
+  else if (triste) { g.moveTo(-3.2, -R * 0.3); g.quadraticCurveTo(0, -R * 0.48, 3.2, -R * 0.3); }
+  else if (q.est === 'trab') g.arc(0, -R * 0.42, 2.8, 0.1, Math.PI - 0.1);
+  else g.arc(0, -R * 0.5, 3.6, 0.2, Math.PI - 0.2);
+  g.stroke();
+  if (q.quirk === 'valiente') { g.fillStyle = '#e04a34'; rr(-R * 0.98, -R * 1.2, R * 1.96, 3.6, 1.8); g.fill(); g.stroke(); }
+  if (q.quirk === 'gloton') { g.fillStyle = '#fff'; g.beginPath(); g.moveTo(-5, -R * 0.12); g.lineTo(5, -R * 0.12); g.lineTo(0, R * 0.34); g.closePath(); g.fill(); g.lineWidth = 1.4; g.stroke(); }
+  if (q.quirk === 'bailarin') { g.fillStyle = '#ff6bd6'; g.beginPath(); g.moveTo(R * 0.55, -R * 1.5); g.lineTo(R * 1.15, -R * 1.78); g.lineTo(R * 1.1, -R * 1.2); g.closePath(); g.moveTo(R * 0.55, -R * 1.5); g.lineTo(-R * 0.05, -R * 1.8); g.lineTo(0, -R * 1.2); g.closePath(); g.fill(); g.lineWidth = 1.4; g.stroke(); }
+  if (q.quirk === 'despistado') { g.lineWidth = 1.4; g.beginPath(); g.moveTo(0, -R * 1.5); g.quadraticCurveTo(R * 0.4, -R * 2.1, R * 0.9, -R * 1.95); g.stroke(); elipse(R * 0.95, -R * 1.98, 2.6, 2.6, '#ffe66b', true); }
+  if (q.oficio === 'recolector') { g.fillStyle = '#ffd86b'; g.beginPath(); g.ellipse(0, -R * 1.5, R * 1.15, 2.8, 0, 0, 7); g.fill(); g.lineWidth = 1.6; g.stroke(); g.beginPath(); g.moveTo(-R * 0.55, -R * 1.5); g.quadraticCurveTo(0, -R * 2.3, R * 0.55, -R * 1.5); g.closePath(); g.fill(); g.stroke(); g.fillStyle = '#e04a34'; g.fillRect(-R * 0.5, -R * 1.62, R, 2.4); }
+  else if (q.oficio === 'cocinero') { g.fillStyle = '#ffffff'; g.lineWidth = 1.6; g.beginPath(); g.arc(-4, -R * 1.85, 4.4, 0, 7); g.arc(4, -R * 1.85, 4.4, 0, 7); g.arc(0, -R * 2.1, 4.8, 0, 7); g.fill(); g.stroke(); rr(-5.5, -R * 1.62, 11, 4.4, 1.5); g.fill(); g.stroke(); }
+  else if (q.oficio === 'repartidor') { g.fillStyle = '#4a8cff'; g.beginPath(); g.moveTo(-R * 0.7, -R * 1.42); g.quadraticCurveTo(0, -R * 2.25, R * 0.7, -R * 1.42); g.closePath(); g.fill(); g.lineWidth = 1.6; g.stroke(); g.beginPath(); g.moveTo(R * 0.4, -R * 1.5); g.lineTo(R * 1.35, -R * 1.42); g.lineTo(R * 0.5, -R * 1.28); g.closePath(); g.fill(); g.stroke(); }
+  g.restore();
+  const cy = q.y + dy - R * 2.6;
+  if (q.lleva > 0 && q.tipo === 'jalea') for (let k = 0; k < Math.min(q.lleva, 5); k++) { trazo(1.4); gotita(q.x + (k - (Math.min(q.lleva, 5) - 1) / 2) * 7, cy - 2, 3.2, '#46d17c'); }
+  if (q.lleva > 0 && q.tipo === 'gel') for (let k = 0; k < q.lleva; k++) { const gx = q.x + (k - (q.lleva - 1) / 2) * 11; trazo(1.4); g.beginPath(); g.moveTo(gx - 4.5, cy + 2); g.lineTo(gx + 4.5, cy + 2); g.lineTo(gx + 3.4, cy - 7); g.lineTo(gx - 3.4, cy - 7); g.closePath(); g.fillStyle = ['#ff7fb6', '#ffd23f', '#8fd3ff'][(q.id + k) % 3]; g.fill(); g.stroke(); g.fillStyle = '#e04a34'; g.beginPath(); g.arc(gx, cy - 8, 2, 0, 7); g.fill(); }
+  const ay = q.y + dy - R * 2.9;
+  if (q.est === 'desc' && !calma) texto('z', q.x + 8 + Math.sin(t * 3) * 2, ay - ((t * 14) % 12), 14, '#5a6cb0', '#ffffff');
+  if (q.est === 'distr') { texto('?', q.x, ay, 20, '#ffe66b', INK); const bx = q.x + 18 + (calma ? 0 : Math.sin(t * 2) * 8), by = q.y - 28 + (calma ? 0 : Math.cos(t * 3) * 4); g.fillStyle = '#ff8fb8'; trazo(1.2); g.beginPath(); g.ellipse(bx - 3, by, 4, 3, calma ? 0 : Math.sin(t * 20) * 0.5, 0, 7); g.ellipse(bx + 3, by, 4, 3, calma ? 0 : -Math.sin(t * 20) * 0.5, 0, 7); g.fill(); g.stroke(); }
+  if (q.est === 'huelga') { trazo(2); g.beginPath(); g.moveTo(q.x + 16, q.y); g.lineTo(q.x + 16, q.y - 34); g.stroke(); rr(q.x + 6, q.y - 52, 28, 20, 3); llenar('#fff6d6'); texto('!!', q.x + 20, q.y - 42, 14, '#e04a34', null); }
+  if (der > 0.35 && !calma) { trazo(1.2); gotita(q.x - R - 3, q.y - R * 1.4 + (t * 18) % 10, 2.2, '#8fd3ff'); }
+  if (q.animo < 0.3 && q.est !== 'huelga' && q.est !== 'desc') { g.fillStyle = '#9aa3b8'; trazo(1.2); g.beginPath(); g.arc(q.x - 4, ay + 4, 5, 0, 7); g.arc(q.x + 3, ay + 1, 6, 0, 7); g.arc(q.x + 9, ay + 4, 4.4, 0, 7); g.fill(); }
+  if (q.oficio === 'libre' && q.est !== 'distr' && q.est !== 'huelga' && q.est !== 'desc') texto('?', q.x, ay + 2, 17, '#ffffff', INK);
+  if (seleccionado || (UI.hover && UI.hover.t === 'gel' && UI.hover.id === q.id)) { const w = 28; g.fillStyle = 'rgba(0,0,0,.35)'; rr(q.x - w / 2, ay - 14, w, 5, 2.5); g.fill(); g.fillStyle = q.animo < 0.3 ? '#ff6b6b' : q.animo < 0.6 ? '#ffd23f' : '#4ad58a'; rr(q.x - w / 2, ay - 14, Math.max(2, w * q.animo), 5, 2.5); g.fill(); texto(q.nombre, q.x, ay - 24, 12, '#ffffff', INK); }
+}
+function dibujarMosca(f, t) {
+  const calma = reduce(), x = f.x, y = f.y + (calma ? 0 : Math.sin(t * 9 + f.id) * 2), ala = calma ? 0.5 : Math.abs(Math.sin(t * 55 + f.id));
+  trazo(1.4); g.fillStyle = 'rgba(255,255,255,.7)'; g.beginPath(); g.ellipse(x - 4, y - 5, 5, 2 + ala * 3, -0.5, 0, 7); g.ellipse(x + 4, y - 5, 5, 2 + ala * 3, 0.5, 0, 7); g.fill(); g.stroke();
+  elipse(x, y, 5.5, 4.2, '#2b1b3d', false); elipse(x + 5, y - 1, 3.4, 3, '#4a3a5d', true);
+  g.fillStyle = '#ff5a5a'; g.beginPath(); g.arc(x + 6, y - 2, 1.1, 0, 7); g.arc(x + 4, y - 2.4, 1.1, 0, 7); g.fill();
+  if (f.botin) { trazo(1.2); if (f.bt === 'gel') { g.beginPath(); g.moveTo(x - 3, y + 10); g.lineTo(x + 3, y + 10); g.lineTo(x + 2, y + 4); g.lineTo(x - 2, y + 4); g.closePath(); g.fillStyle = '#ff7fb6'; g.fill(); g.stroke(); } else gotita(x, y + 8, 3, '#46d17c'); }
+  if (f.est === 'posada' && !calma) { g.setLineDash([2, 3]); g.strokeStyle = 'rgba(255,90,90,.9)'; g.lineWidth = 1.6; g.beginPath(); g.arc(x, y, 12 + Math.sin(t * 10) * 1.5, 0, 7); g.stroke(); g.setLineDash([]); }
+}
+function dibujarBurbujas(t) {
+  UI.burbujas = UI.burbujas.filter((b) => t - b.t0 < b.dur);
+  for (const b of UI.burbujas) {
+    const u = (t - b.t0) / b.dur, a = u < 0.8 ? 1 : (1 - u) / 0.2, y = b.y - (reduce() ? 0 : u * 10);
+    g.font = FONT(13, 700); const w = Math.min(190, g.measureText(b.txt).width + 16), x = clamp(b.x, w / 2 + 4, W - w / 2 - 4);
+    g.save(); g.globalAlpha = a; trazo(1.8); rr(x - w / 2, y - 26, w, 22, 9); g.fillStyle = b.color; g.fill(); g.stroke();
+    g.beginPath(); g.moveTo(b.x - 4, y - 5); g.lineTo(b.x, y + 2); g.lineTo(b.x + 5, y - 5); g.fillStyle = b.color; g.fill(); g.stroke();
+    g.fillStyle = b.color; g.fillRect(b.x - 3, y - 6, 7, 3);
+    texto(b.txt, x, y - 15, 13, '#2b1b3d', null); g.restore();
+  }
+}
 function dibujar(ts) {
-  const css = getComputedStyle(document.documentElement);
-  const surf = css.getPropertyValue('--surface').trim() || '#ffffff', line = css.getPropertyValue('--line').trim() || '#cfd9f0', ink = css.getPropertyValue('--ink-soft').trim() || '#4a5a7e';
-  const t = ts / 1000, calma = reduce();
+  const t = ts / 1000, calma = reduce(); UI.t = t;
   g.save();
   if (X.fx) { const o = X.fx.offset(); g.translate(o.x, o.y); }
   g.clearRect(-20, -20, W + 40, H + 40);
-  g.fillStyle = surf; g.fillRect(-20, -20, W + 40, H + 40);
-  // cielo suave (un velo de color sobre el fondo del tema, claro u oscuro) y colinas
-  const cielo = g.createLinearGradient(0, 0, 0, H); cielo.addColorStop(0, 'rgba(120,190,255,.28)'); cielo.addColorStop(0.7, 'rgba(255,170,220,.10)'); cielo.addColorStop(1, 'rgba(255,255,255,0)');
-  g.fillStyle = cielo; g.fillRect(-20, -20, W + 40, H + 40);
-  if (!calma) { for (let k = 0; k < 9; k++) { const u = (t * 0.05 + k * 0.137) % 1, bx = 40 + ((k * 197) % 560) + Math.sin(t + k) * 8, by = 300 - u * 300; g.fillStyle = 'rgba(125,255,179,' + (0.35 * (1 - u)).toFixed(3) + ')'; g.beginPath(); g.arc(bx, by, 3 + (k % 3) * 2, 0, Math.PI * 2); g.fill(); } }
-  g.fillStyle = line; g.beginPath(); g.moveTo(0, 300); g.quadraticCurveTo(160, 250, 330, 296); g.quadraticCurveTo(500, 330, 640, 280); g.lineTo(640, 340); g.lineTo(0, 340); g.fill();
-  // la gelatina grande: crece con el progreso y se aplasta al batir
-  const prog = clamp(S.total / metaDe(S), 0, 1), sq = S.sq || 0, ond = calma ? 0 : Math.sin(t * 2.2) * 0.025;
-  const R = 78 + 62 * Math.sqrt(prog), sx = 1 + 0.14 * sq + ond, sy = 1 - 0.12 * sq - ond;
-  const cx = 320, cy = 252 - (R - 78) * 0.35;
-  g.fillStyle = 'rgba(0,0,0,.08)'; g.beginPath(); g.ellipse(cx, cy + R * 0.28, R * 0.95, R * 0.12, 0, 0, Math.PI * 2); g.fill();
-  g.save(); g.translate(cx, cy); g.scale(sx, sy);
-  const grad = g.createRadialGradient(-R * 0.3, -R * 0.4, R * 0.1, 0, 0, R);
-  grad.addColorStop(0, '#b6ffd4'); grad.addColorStop(1, '#2fbf72');
-  g.fillStyle = grad; g.beginPath(); g.moveTo(-R, 0); g.bezierCurveTo(-R, -R * 1.15, R, -R * 1.15, R, 0); g.bezierCurveTo(R, R * 0.3, -R, R * 0.3, -R, 0); g.fill();
-  g.fillStyle = 'rgba(255,255,255,.45)'; g.beginPath(); g.ellipse(-R * 0.4, -R * 0.55, R * 0.18, R * 0.1, -0.6, 0, Math.PI * 2); g.fill();
-  const parpadeo = !calma && (t * 1000) % 4300 < 140;
-  g.fillStyle = '#fff';
-  for (const ex of [-R * 0.3, R * 0.3]) { g.beginPath(); g.ellipse(ex, -R * 0.2, R * 0.13, parpadeo ? R * 0.02 : R * 0.17, 0, 0, Math.PI * 2); g.fill(); }
-  if (!parpadeo) { g.fillStyle = '#15203b'; for (const ex of [-R * 0.3, R * 0.3]) { g.beginPath(); g.arc(ex + R * 0.03, -R * 0.17, R * 0.065, 0, Math.PI * 2); g.fill(); } }
-  g.strokeStyle = '#15203b'; g.lineWidth = 3; g.lineCap = 'round'; g.beginPath(); g.arc(0, R * 0.02, R * 0.2, 0.15 * Math.PI, 0.85 * Math.PI); g.stroke();
-  if (S.fase === 'fin') {   // la corona
-    g.fillStyle = '#ffd23f'; g.beginPath(); g.moveTo(-R * 0.42, -R * 0.72); g.lineTo(-R * 0.42, -R * 1.0); g.lineTo(-R * 0.2, -R * 0.86); g.lineTo(0, -R * 1.08); g.lineTo(R * 0.2, -R * 0.86); g.lineTo(R * 0.42, -R * 1.0); g.lineTo(R * 0.42, -R * 0.72); g.closePath(); g.fill();
-    g.fillStyle = '#e04a34'; g.beginPath(); g.arc(0, -R * 0.82, R * 0.05, 0, Math.PI * 2); g.fill();
+  cielo(t, S.calor.est);
+  fondoSuelo();
+  if (S.calor.est === 'activo') sombras();
+  dibujarCharco(t); dibujarArbol();
+  dibujarAlmacen(S.alm[0], 0); dibujarCocina(S.coc[0], 0, t);
+  dibujarPalacio(t);
+  for (let i = 0; i < NL; i++) dibujarEdificioLote(i, t);
+  for (const d of S.gotas) {
+    const resta = K.gota_vida - d.edad, parpadea = resta < 4 && !calma && Math.floor(t * 8) % 2 === 0;
+    if (parpadea) continue;
+    trazo(1.6); gotita(d.x, d.y + (calma ? 0 : Math.sin(t * 3 + d.id) * 1.4), 6.4, d.res ? '#7fe0a4' : '#46d17c'); brillo(d.x - 2, d.y - 5, 2.2);
   }
-  g.restore();
-  S.sq = Math.max(0, sq - 0.08);
-  // los edificios que tienes, en fila bajo la colina
-  for (let i = 0; i < NE; i++) {
-    const x0 = 40 + i * 150, mostrar = Math.min(S.n[i], 6);
-    for (let k = 0; k < mostrar; k++) dibujarEdificio(i, x0 + (k % 3) * 30, 296 + Math.floor(k / 3) * 18 - (calma ? 0 : Math.sin(t * 3 + k + i) * 1.5), 1);
-    if (S.n[i] > 0) { g.fillStyle = ink; g.font = FONT(15, 700); g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.fillText('×' + X.num(S.n[i]), x0 + 96, 320); }
+  const ordenados = S.gel.slice().sort((a, b) => a.y - b.y);
+  for (const q of ordenados) dibujarGel(q, t);
+  if (UI.arr && UI.arr.mov) {
+    const marca = (x, y, rx, ry, clave, activa) => { g.save(); g.setLineDash([8, 6]); g.lineWidth = 3; g.strokeStyle = '#ffffff'; g.fillStyle = activa ? 'rgba(255,255,255,.4)' : 'rgba(255,255,255,.16)'; g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, 7); g.fill(); g.stroke(); g.restore(); texto(X.t(clave), x, y - ry - 10, 14, '#ffffff', INK); };
+    marca(LUG.charco.x, LUG.charco.y, LUG.charco.rx + 22, LUG.charco.ry + 22, 'z_recolector', UI.arr.zona === 'recolector');
+    for (const c of S.coc) marca(c.x, c.y + 6, 50, 30, 'z_cocinero', UI.arr.zona === 'cocinero');
+    marca(LUG.palacio.x, LUG.palacio.y, 64, 28, 'z_repartidor', UI.arr.zona === 'repartidor');
   }
+  for (const f of S.moscas) dibujarMosca(f, t);
+  UI.lenguas = UI.lenguas.filter((l) => t - l.t < 0.25);
+  for (const l of UI.lenguas) { const u = (t - l.t) / 0.25, k = u < 0.5 ? u * 2 : (1 - u) * 2; g.strokeStyle = '#ff5a7a'; g.lineWidth = 4; g.lineCap = 'round'; g.beginPath(); g.moveTo(l.x0, l.y0); g.lineTo(l.x0 + (l.x1 - l.x0) * k, l.y0 + (l.y1 - l.y0) * k); g.stroke(); g.fillStyle = '#ff5a7a'; g.beginPath(); g.arc(l.x0 + (l.x1 - l.x0) * k, l.y0 + (l.y1 - l.y0) * k, 5, 0, 7); g.fill(); }
+  if (S.calor.est === 'activo') { g.fillStyle = 'rgba(255,140,40,.15)'; g.fillRect(-20, -20, W + 40, H + 40); if (!calma) { g.strokeStyle = 'rgba(255,210,140,.35)'; g.lineWidth = 2; for (let k = 0; k < 6; k++) { const yy = 230 + k * 40; g.beginPath(); for (let xx = 0; xx <= W; xx += 20) g.lineTo(xx, yy + Math.sin(t * 3 + xx * 0.03 + k) * 3); g.stroke(); } } }
+  if (S.siesta.act > 0) { g.fillStyle = 'rgba(60,70,150,.16)'; g.fillRect(-20, -20, W + 40, H + 40); }
+  dibujarBurbujas(t);
+  if (S.calor.est !== 'no' && S.fase === 'juego') { const m = S.calor.est === 'aviso' ? X.t('banner_calor_aviso', { s: X.num(Math.ceil(S.calor.t)) }) : X.t('banner_calor', { s: X.num(Math.ceil(S.calor.t)) }); g.font = FONT(16, 700); const w = g.measureText(m).width + 28; trazo(2.2); rr(W / 2 - w / 2, 10, w, 30, 12); g.fillStyle = S.calor.est === 'aviso' ? '#fff3c4' : '#ffb27a'; g.fill(); g.stroke(); texto(m, W / 2, 25, 16, '#2b1b3d', null); }
+  if (S.siesta.act > 0) texto(X.t('banner_siesta'), W / 2, 62, 18, '#ffffff', '#3b4aa0');
+  if (S.fase === 'juego' && pendiente(S) >= 0) { g.fillStyle = 'rgba(20,10,40,.5)'; g.fillRect(-20, -20, W + 40, H + 40); texto(X.t('decreto_pista'), W / 2, H / 2, 22, '#ffffff', INK); }
   g.restore();
   if (X.fx) X.fx.draw(g, W, H);
 }
-// ---- el reloj: el mundo avanza en pasos fijos; si la pestaña estuvo dormida se recupera hasta 10 minutos ----------------------------------------------------
+
+// ---- el reloj: el mundo avanza en pasos fijos; si la pestaña estuvo dormida no se recupera nada (el Rey no espera, pero tampoco castiga) ------------------
 let ultimo = 0, acc = 0, guardado = 0, tPint = 0;
-function avanzar(ms) { acc += ms; let n = 0; while (acc >= MS_PASO && n < 7000) { paso(S); acc -= MS_PASO; n++; } if (S.fase === 'fin' && !S.celebrado) coronar(); }
+function avanzar(ms) {
+  acc += ms; let n = 0;
+  while (acc >= DT && n < 400) { paso(S); acc -= DT; n++; if (S.ev && S.ev.length) procesar(); }
+  if (S.fase !== 'juego' && !UI.celebrado) { terminarPartida(); pintar(); }
+}
 function bucle(ts) {
-  const d = clamp(ts - (ultimo || ts), 0, 600000); ultimo = ts;
+  const d = clamp(ts - (ultimo || ts), 0, 250); ultimo = ts;
   if (X.fx) X.fx.update(d / 1000);
+  if (UI.reyAlegre > 0) UI.reyAlegre -= d / 1000;
   avanzar(d);
+  if (S.fase === 'juego') {
+    if (S.rey < 30 && !UI.rey_bajo) { UI.rey_bajo = true; X.sfx('error', 300, 0.7); avisar('rey', X.t('av_rey_bajo'), 20); }
+    else if (S.rey > 45) UI.rey_bajo = false;
+  }
   if (ts - tPint > 120) { tPint = ts; pintar(); }
-  if (ts - guardado > 3000) { guardado = ts; guardar(); }
+  if (ts - guardado > 4000) { guardado = ts; guardar(); }
   dibujar(ts);
   requestAnimationFrame(bucle);
 }
-cv.addEventListener('pointerdown', (e) => { const r = cv.getBoundingClientRect(); batir((e.clientX - r.left) / r.width * W, (e.clientY - r.top) / r.height * H); e.preventDefault(); });
-$('btnBatir').addEventListener('click', () => batir(320, 160));
-$('btnNueva').addEventListener('click', nueva);
-$('btnReiniciar').addEventListener('click', reiniciarPulsado);
-addEventListener('keydown', (e) => {
-  if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
-  if (e.code === 'Space') { if (e.target && e.target.tagName === 'BUTTON') return; e.preventDefault(); batir(320, 160); }
-  else if (/^Digit[1-9]$/.test(e.code)) {
-    const d = Number(e.code.slice(5));
-    if (d <= NE) comprar(d - 1);
-    else if (d === 5 || d === 6) decretar(d === 5 ? 'a' : 'b');
-  }
-});
-// con 4 edificios las teclas 5 y 6 son los decretos (un decreto solo se elige si hay uno pendiente)
 addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') guardar(); });
 addEventListener('pagehide', guardar);
 X.ui.muteButton($('tools')); X.ui.langButton($('tools')); X.ui.supportLink($('tools'));
-construir(); restaurar();
+restaurar();
 X.onLang(textos); textos();
 if (!BOT) requestAnimationFrame(bucle); else dibujar(0);
 
 // ---- interfaz para pruebas y bots -------------------------------------------------------------------------------------------------------------------
-function foto() {
-  const k = pendiente(S), tasa = tasaDe(S);
-  return {
-    segundos: Math.round(S.t / 100) / 10, jalea: S.j, total: S.total, tasa, clic: clicDe(S), meta: metaDe(S), progreso: S.total / metaDe(S), fase: S.fase, clics: S.clics,
-    edificios: EDIF.map((ed, i) => ({ id: ed.id, n: S.n[i], costo: costoDe(S, i), tasa_unidad: ed.tasa * mults(S).edif[i] * mults(S).pasivo * mults(S).global, alcanza: S.j >= costoDe(S, i) })),
-    decretos: S.dec.slice(), riesgo: riesgo(S),
-    decreto: k < 0 || S.fase !== 'juego' ? null : { indice: k, opciones: ['a', 'b'].map((o) => Object.assign({ id: o }, simularOpcion(S, o))) },
-    siguiente_umbral: S.dec.length < ND ? UMBRAL[S.dec.length] : null,
-  };
-}
 window.__colonia = {
-  estado: foto,
+  estado: () => foto(S),
   avanzar: (ms) => avanzar(ms),
-  batir: (n) => { for (let i = 0; i < (n || 1); i++) batirEn(S); alRevisar(); },
-  comprar: (i) => { const r = comprarEn(S, i); alRevisar(); return r; },
-  decretar: (o) => { const r = decretarEn(S, o); alRevisar(); return r; },
+  actuar: (a) => accion(a),
+  nueva: (semilla) => nueva(semilla),
+  puntos: () => ({ lotes: LOTES, lugares: LUG, w: W, h: H }),
+  gel: () => S.gel.map((q) => ({ id: q.id, x: q.x, y: q.y, oficio: q.oficio, est: q.est })),
+  moscas: () => S.moscas.map((f) => ({ id: f.id, x: f.x, y: f.y, est: f.est })),
+  gotas: () => S.gotas.map((d) => ({ id: d.id, x: d.x, y: d.y })),
   guardar,
 };
 if (X.bots) {
   X.bots.registrar({
     juego: (window.JUEGO && window.JUEGO.id) || 'colonia', version: (window.JUEGO && window.JUEGO.version) || '',
-    reiniciar() { Object.assign(S, nuevaPartida()); S.celebrado = true; acc = 0; return {}; },
-    estado: foto,
-    acciones: () => [{ tipo: 'batir', veces: { min: 1, max: 20 } }, { tipo: 'comprar', edificio: { min: 0, max: NE - 1 } }, { tipo: 'decretar', opcion: ['a', 'b'] }, { tipo: 'esperar' }],
-    actuar(a) {
-      if (!a) return { valida: false, motivo: 'acción vacía' };
-      if (a.tipo === 'batir') { const n = clamp(Math.round(a.veces || 1), 1, 20); let v = 0; for (let i = 0; i < n; i++) v += batirEn(S); return { valida: true, jalea: v }; }
-      if (a.tipo === 'comprar') return Number.isInteger(a.edificio) && comprarEn(S, a.edificio) ? { valida: true } : { valida: false, motivo: 'no alcanza o el edificio no existe' };
-      if (a.tipo === 'decretar') return decretarEn(S, a.opcion) ? { valida: true } : { valida: false, motivo: 'no hay un decreto pendiente' };
-      return { valida: false, motivo: 'acción desconocida' };
-    },
-    avanzar(ms) { const n = Math.max(1, Math.round(ms / MS_PASO)); for (let i = 0; i < n; i++) paso(S); },
-    terminado: () => ({ fin: S.fase === 'fin', exito: S.fase === 'fin', motivo: S.fase === 'fin' ? 'coronacion' : '' }),
-    puntaje: () => Math.round(S.total),
-    invariantes() {
-      const v = [];
-      if (![S.j, S.total, S.gastado, S.t].every(Number.isFinite)) v.push('hay un número que no es finito');
-      if (S.j < -1e-6) v.push('la jalea quedó negativa: ' + S.j);
-      if (Math.abs(S.total - S.gastado - S.j) > 1e-3 * Math.max(1, S.total)) v.push('la jalea no se conserva: total ' + S.total + ', gastado ' + S.gastado + ', tienes ' + S.j);
-      if (!S.n.every((x) => Number.isInteger(x) && x >= 0)) v.push('un edificio tiene una cantidad inválida');
-      let esperados = 0; while (esperados < ND && UMBRAL[esperados] <= S.total) esperados++;
-      if (S.dec.length > esperados) v.push('hay más decretos (' + S.dec.length + ') que umbrales superados (' + esperados + ')');
-      return v;
-    },
-    resumen: () => ({ segundos_a_la_corona: S.fase === 'fin' ? S.t / 1000 : 0, decretos: S.dec.length, riesgo: riesgo(S), edificios: S.n.reduce((a, b) => a + b, 0), clics: S.clics, progreso: S.total / metaDe(S) }),
+    reiniciar(semilla) { S = nuevaPartida(semilla || 1); S.ev = null; UI.sel = null; UI.arr = null; UI.celebrado = true; acc = 0; return {}; },
+    estado: () => foto(S),
+    acciones: () => [
+      { tipo: 'oficio', id: 'id de un gelatinito', oficio: ['recolector', 'cocinero', 'repartidor', 'libre'] }, { tipo: 'adoptar' }, { tipo: 'construir', lote: { min: 0, max: NL - 1 }, edificio: EDIF },
+      { tipo: 'demoler', lote: { min: 0, max: NL - 1 } }, { tipo: 'siesta' }, { tipo: 'premiar', id: 'id' }, { tipo: 'despertar', id: 'id' }, { tipo: 'recoger', id: 'id de una gota' },
+      { tipo: 'espantar', id: 'id de una mosca' }, { tipo: 'decretar', opcion: ['a', 'b'] }, { tipo: 'esperar' }],
+    actuar: (a) => actuar(S, a),
+    avanzar(ms) { const n = Math.max(1, Math.round(ms / DT)); for (let i = 0; i < n; i++) paso(S); },
+    terminado: () => ({ fin: S.fase !== 'juego', exito: S.fase === 'fin', motivo: S.fase === 'fin' ? 'banquete' : S.fase === 'caido' ? 'rey' : '' }),
+    puntaje: () => Math.round(S.ent * 10 + S.rey),
+    invariantes: () => invariantes(S),
+    resumen: () => ({ segundos_al_final: S.t / 1000, entregadas: S.entregadas, decretos: S.dec.length, riesgo: riesgo(S), gelatinitos: S.gel.length, edificios: S.lotes.filter(Boolean).length, moscas_espantadas: S.espantadas, derretidos: S.derretidos,
+      jalea_robada: S.robada, jalea_desbordada: S.desbordada, gotas_evaporadas: S.evaporada, a_mano: S.manual, rey_final: S.rey, progreso: prog(S) }),
   });
 }
 </script>
