@@ -457,8 +457,9 @@ class PruebasDeCola(Proyecto):
         niveles = [i for i in c if i['tipo'] == 'nivel']
         self.assertEqual(len(niveles), 1)
         self.assertIn('Abrir el nivel 7', niveles[0]['titulo'])
-        self.assertIn('progreso', niveles[0]['titulo'])
-        self.assertNotIn('marca', ''.join(i['modulo'] for i in json.loads((self.tmp / 'motor' / 'ideas.json').read_text(encoding='utf-8'))['ideas']),
+        ideas = json.loads((self.tmp / 'motor' / 'ideas.json').read_text(encoding='utf-8'))['ideas']
+        self.assertIn(ideas[0]['modulo'], niveles[0]['titulo'], 'se abre con la primera idea del respaldo, la que el orden del archivo ponga primero')
+        self.assertNotIn('marca', ''.join(i['modulo'] for i in ideas),
                          'una idea que ya es módulo sale del respaldo')
 
     def test_el_resumen_de_estado_se_puede_leer(self):
