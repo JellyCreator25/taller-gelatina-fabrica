@@ -90,6 +90,20 @@
         "texto para compartir sin cuenta ni servidor"
       ],
       "desde": "2026-12-02"
+    },
+    "fisica": {
+      "version": "1.0.0",
+      "archivo": "fisica.js",
+      "pide": [],
+      "aporta": [
+        "gravedad",
+        "rebotes y fricción",
+        "colisiones entre círculos y cajas con giro",
+        "cuerpos que se duermen",
+        "consultas y rayos",
+        "guardado exacto del mundo"
+      ],
+      "desde": "2026-12-10"
     }
   }
 }

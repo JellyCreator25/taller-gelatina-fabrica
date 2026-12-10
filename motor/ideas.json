@@ -2,18 +2,6 @@
   "nota": "Respaldo de capacidades que el motor aún no tiene, en el orden en que conviene construirlas. Cuando el techo de la escalera se alcanza, la cola de mejoras (python3 fabrica.py motor) propone la primera de esta lista que todavía no sea un módulo: se construye, se prueba, se agrega a motor/modulos.json y a un nivel nuevo de motor/escalera.json. Una idea nueva se agrega aquí con su razón; una construida se quita al convertirse en módulo.",
   "ideas": [
     {
-      "id": "fisica",
-      "modulo": "fisica",
-      "titulo": "Física ligera reutilizable: gravedad, rebotes y colisiones entre círculos y cajas",
-      "por_que": "Es lo que hace sentir «más presupuesto» en un juego de acción y hoy cada plantilla lo reinventa. Es la capacidad que le falta a «rebanada» (ideas/ideas.json), la idea que hoy encabeza `rumbo`. El 9 de diciembre de 2026 Max dijo en el chat «no nos limitemos por esos costos», así que su costo alto no es motivo para dejarla al final: pasa al primer lugar de la cola.",
-      "aporta": [
-        "gravedad",
-        "rebotes",
-        "colisiones"
-      ],
-      "costo": "alto"
-    },
-    {
       "id": "progreso",
       "modulo": "progreso",
       "titulo": "Progreso guardado: estadísticas, logros y cosas por desbloquear",

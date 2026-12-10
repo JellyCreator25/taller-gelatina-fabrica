@@ -503,16 +503,84 @@ async function retos(browser) {
   await ctx.close();
 }
 
+async function fisica(browser) {
+  const M = 'fisica';
+  const { ctx, page, errores } = await abrir(browser);
+  const R = await page.evaluate(() => {
+    const F = GGX.fisica, R = {}, LIM = { x0: 0, y0: 0, x1: 800, y1: 600 };
+    // caída libre: y = ½·g·t² (con pasos de 1/120 s sale 453,75 en 1 s)
+    { const m = F.mundo({}); const b = m.circulo(0, 0, 5); R.pasos = m.paso(1000); R.caida = b.y; }
+    // rebote: con restitución 0,8 la altura del segundo bote es 0,8² de la de la caída
+    { const m = F.mundo({ limites: LIM }); const b = m.circulo(400, 100, 10, { rebote: 0.8 }); let minY = 1e9, subio = false, prev = 0; for (let i = 0; i < 600; i++) { m.paso(1000 / 120); if (b.vy < 0 && prev >= 0) subio = true; prev = b.vy; if (subio) minY = Math.min(minY, b.y); } R.rebote = (590 - minY) / 490; }
+    // reposo: se queda quieta sobre el suelo y se duerme
+    { const m = F.mundo({ limites: LIM }); const b = m.circulo(400, 100, 10, { rebote: 0.3 }); m.paso(4000); m.paso(2000); R.reposo = { y: b.y, v: Math.hypot(b.vx, b.vy), dormido: b.dormido, inv: m.invariantes() }; }
+    // una pila de cinco cajas se sostiene
+    { const m = F.mundo({ limites: LIM }); const cs = []; for (let i = 0; i < 5; i++) cs.push(m.caja(400, 580 - i * 40 - 0.5, 40, 40)); m.paso(4000); m.paso(4000);
+      R.pila = { dx: Math.max(...cs.map((c) => Math.abs(c.x - 400))), dy: Math.max(...cs.map((c, i) => Math.abs(c.y - (580 - i * 40)))), dorm: cs.every((c) => c.dormido), ang: Math.max(...cs.map((c) => Math.abs(c.ang))), inv: m.invariantes() }; }
+    // una caja girada cae y queda plana
+    { const m = F.mundo({ limites: LIM }); const b = m.caja(400, 300, 60, 30, { ang: 0.7 }); m.paso(4000); m.paso(2000); const q = Math.PI / 2, r = ((b.ang % q) + q) % q; R.plana = { resto: Math.min(r, q - r), y: b.y, dormido: b.dormido }; }
+    // una bola rueda por una rampa y la fricción decide si una caja resbala
+    { const m = F.mundo({ limites: LIM }); m.caja(300, 300, 400, 20, { fija: true, ang: 0.3 }); const b = m.circulo(200, 150, 12); m.paso(1500); R.rampa = { vx: b.vx, rueda: b.x > 300 }; m.paso(4000); R.rampa.fin = b.x; }
+    { const f = (mu) => { const m = F.mundo({ limites: { x0: 0, y0: 0, x1: 2000, y1: 900 } }); m.caja(600, 400, 800, 20, { fija: true, ang: 0.3, friccion: mu }); const c = Math.cos(0.3), s = Math.sin(0.3); const b = m.caja(600 + 34 * s, 400 - 34 * c, 40, 40, { ang: 0.3, friccion: mu }); const x0 = b.x, y0 = b.y; m.paso(3000); return Math.hypot(b.x - x0, b.y - y0); }; R.friccion = { alta: f(1), nula: f(0) }; }
+    // choques nuevos, una sola vez
+    { const m = F.mundo({ limites: LIM }); const b = m.circulo(400, 100, 10); m.paso(2000); const c = m.choques(); R.choques = { n: c.length, v: c[0] && c[0].v, b: c[0] && (c[0].a === b || c[0].b === b), otra: m.choques().length }; }
+    // determinismo: el mismo tiempo da el mismo mundo, sin importar cómo se trocee; guardar y restaurar no lo altera
+    { const arma = () => { const rn = GGX.rng(5), m = F.mundo({ limites: LIM }); for (let i = 0; i < 24; i++) { const x = 100 + rn() * 600, y = 50 + rn() * 300; if (rn() < 0.5) m.circulo(x, y, 8 + rn() * 12, { rebote: rn() * 0.6 }); else m.caja(x, y, 16 + rn() * 40, 16 + rn() * 30, { ang: rn() * 3, rebote: rn() * 0.5 }); } return m; };
+      const a = arma(), b = arma(), c = arma(); for (let i = 0; i < 100; i++) a.paso(30); for (let i = 0; i < 30; i++) b.paso(100); c.paso(3000);
+      R.det = { igual: a.huella() === b.huella() && b.huella() === c.huella(), pasos: [a.pasos, b.pasos, c.pasos], inv: a.invariantes() };
+      const d = arma(); d.paso(2000); const est = JSON.parse(JSON.stringify(d.guardar())); d.paso(3000); const e = F.mundo({ limites: LIM }); R.restaura = e.restaurar(est); e.paso(3000); R.guardado = d.huella() === e.huella() && e.restaurar({ v: 99 }) === false; }
+    // un cuerpo rápido no atraviesa una pared delgada
+    { const m = F.mundo({ gravedad: 0 }); m.caja(300, 0, 20, 800, { fija: true }); const b = m.circulo(100, 0, 8, { vx: 2000, rebote: 0.5 }); m.paso(1000); R.tunel = b.x < 300 && b.vx < 0; }
+    // consultas
+    { const m = F.mundo({ gravedad: 0 }); const c = m.circulo(200, 100, 50), k = m.caja(300, 100, 100, 40); const r = m.rayo(0, 100, 400, 100);
+      R.rayo = r.map((h) => [h.cuerpo === c ? 'c' : h.cuerpo === k ? 'k' : '?', +h.t.toFixed(3), Math.round(h.x), h.nx, h.ny]); R.en = [m.en(200, 100).length, m.en(300, 110).length, m.en(10, 10).length, m.area(0, 0, 160, 200).length, m.rayo(0, 300, 400, 300).length]; }
+    // capas: lo que no se ve con la máscara se atraviesa
+    { const m = F.mundo({}); m.caja(400, 300, 400, 20, { fija: true, capa: 2 }); const b = m.circulo(400, 100, 10, { capa: 1, mascara: 1 }); m.paso(2000); R.capas = b.y > 600; }
+    // la energía nunca sube por sí sola
+    { const m = F.mundo({ limites: LIM }); m.circulo(400, 100, 10, { rebote: 0.5 }); m.caja(300, 100, 30, 30, { rebote: 0.4 }); const e0 = m.energia().total; let max = -1e18; for (let i = 0; i < 400; i++) { m.paso(1000 / 60); max = Math.max(max, m.energia().total); } R.energia = (max - e0) / Math.abs(e0); }
+    // quitar el apoyo despierta lo que estaba encima
+    { const m = F.mundo({ limites: LIM }); const a = m.caja(400, 570, 60, 40), b = m.caja(400, 529, 60, 40); m.paso(4000); const antes = b.dormido, y0 = b.y; m.quitar(a); m.paso(400); R.apoyo = { antes, cae: b.y > y0 + 20, despierto: !b.dormido }; }
+    // empujar despierta; datos y etiquetas viajan con el cuerpo
+    { const m = F.mundo({ limites: LIM }); const b = m.circulo(400, 100, 10, { etiqueta: 'bola', datos: { n: 3 } }); m.paso(3000); m.paso(3000); const dorm = b.dormido; b.empujar(500 * b.masa, 0); const x0 = b.x; m.paso(300); const est = JSON.parse(JSON.stringify(m.guardar())); const e = F.mundo({}); e.restaurar(est);
+      R.empuje = { dorm, mueve: b.x > x0 + 20, datos: e.cuerpos[e.cuerpos.length - 1].datos.n === 3 && e.cuerpos[e.cuerpos.length - 1].etiqueta === 'bola' }; }
+    // los números rotos se detectan
+    { const m = F.mundo({}); const b = m.circulo(0, 0, 5); b.x = NaN; R.nan = m.invariantes().length > 0; }
+    // rendimiento: 200 círculos caen y se amontonan
+    { const m = F.mundo({ limites: LIM }); const rn = GGX.rng(9); for (let i = 0; i < 200; i++) m.circulo(20 + rn() * 760, rn() * 300, 6 + rn() * 6); const t0 = performance.now(); m.paso(3000); R.rend = { ms: performance.now() - t0, inv: m.invariantes().length }; }
+    return R;
+  });
+  chequear(M, R.pasos === 120 && Math.abs(R.caida - 453.75) < 0.01, 'en un segundo se dan 120 pasos y la caída libre llega a ½·g·t² (' + R.caida + ' px)');
+  chequear(M, Math.abs(R.rebote - 0.64) < 0.06, 'con restitución 0,8 el rebote sube a 0,64 de la altura de caída (sube a ' + R.rebote.toFixed(3) + ')');
+  chequear(M, Math.abs(R.reposo.y - 590) < 1.5 && R.reposo.v < 0.5 && R.reposo.dormido && R.reposo.inv.length === 0, 'una bola se queda quieta sobre el suelo y se duerme (y ' + R.reposo.y.toFixed(2) + ')');
+  chequear(M, R.pila.dx < 3 && R.pila.dy < 3 && R.pila.ang < 0.05 && R.pila.dorm && R.pila.inv.length === 0, 'una pila de cinco cajas se sostiene sin caerse (desvío ' + R.pila.dx.toFixed(2) + ' px, inclinación ' + R.pila.ang.toFixed(3) + ')');
+  chequear(M, R.plana.resto < 0.03 && Math.abs(R.plana.y - 585) < 1.5 && R.plana.dormido, 'una caja girada cae y queda plana sobre el suelo (resto ' + R.plana.resto.toFixed(3) + ' rad)');
+  chequear(M, R.rampa.vx > 150 && R.rampa.rueda && R.rampa.fin > 600, 'una bola rueda por una rampa inclinada hasta el final (vx ' + Math.round(R.rampa.vx) + ')');
+  chequear(M, R.friccion.alta < 20 && R.friccion.nula > 600, 'con fricción alta la caja se queda en la rampa y sin fricción resbala (' + Math.round(R.friccion.alta) + ' px contra ' + Math.round(R.friccion.nula) + ' px)');
+  chequear(M, R.choques.n >= 1 && R.choques.v > 300 && R.choques.b && R.choques.otra === 0, 'choques() informa los contactos nuevos con su velocidad y se vacía al leerlo');
+  chequear(M, R.det.igual && R.det.pasos.every((p) => p === 360) && R.det.inv.length === 0, 'el mismo tiempo da el mismo mundo sin importar cómo se trocee (30 ms, 100 ms o todo junto)');
+  chequear(M, R.restaura && R.guardado, 'guardar y restaurar continúa idéntico (misma huella) y un estado ajeno se rechaza');
+  chequear(M, R.tunel, 'un cuerpo a 2000 px/s no atraviesa una pared de 20 px');
+  chequear(M, JSON.stringify(R.rayo) === '[["c",0.375,150,-1,0],["k",0.625,250,-1,0]]' && JSON.stringify(R.en) === '[1,1,0,1,0]', 'rayo ordena de cerca a lejos con su normal; en() y area() encuentran lo que toca (' + JSON.stringify(R.rayo) + ' ' + JSON.stringify(R.en) + ')');
+  chequear(M, R.capas, 'con capas y máscaras un cuerpo atraviesa lo que no debe tocar');
+  chequear(M, R.energia < 0.01, 'la energía total nunca sube por sí sola (sube ' + (R.energia * 100).toFixed(3) + ' %)');
+  chequear(M, R.apoyo.antes && R.apoyo.cae && R.apoyo.despierto, 'quitar el apoyo despierta lo que estaba dormido encima y lo deja caer');
+  chequear(M, R.empuje.dorm && R.empuje.mueve && R.empuje.datos, 'empujar despierta un cuerpo dormido; la etiqueta y los datos sobreviven a guardar y restaurar');
+  chequear(M, R.nan, 'invariantes() detecta un número que no es finito');
+  chequear(M, R.rend.ms < 3000 && R.rend.inv === 0, '200 círculos durante 3 s de juego se calculan en ' + Math.round(R.rend.ms) + ' ms');
+  chequear(M, errores.length === 0, 'sin errores de consola ni de página' + (errores.length ? ': ' + errores.join(' || ') : ''));
+  await ctx.close();
+}
+
 (async () => {
   const browser = await chromium.launch();
-  const pasos = { nucleo, accesible, efectos, musica, marca, anuncios, bots, retos };
+  const pasos = { nucleo, accesible, efectos, musica, marca, anuncios, bots, retos, fisica };
   for (const [nombre, f] of Object.entries(pasos)) {
-    const hay = nombre === 'nucleo' || (await (async () => { const { ctx, page } = await abrir(browser); const v = await page.evaluate((n) => (n === 'accesible' ? !!GGX.a11y : n === 'efectos' ? !!GGX.fx : n === 'musica' ? !!GGX.music : n === 'marca' ? !!GGX.marca : n === 'bots' ? !!GGX.bots : n === 'retos' ? !!GGX.retos : !!GGX.ads), nombre); await ctx.close(); return v; })());
+    const hay = nombre === 'nucleo' || (await (async () => { const { ctx, page } = await abrir(browser); const v = await page.evaluate((n) => (n === 'accesible' ? !!GGX.a11y : n === 'efectos' ? !!GGX.fx : n === 'musica' ? !!GGX.music : n === 'marca' ? !!GGX.marca : n === 'bots' ? !!GGX.bots : n === 'retos' ? !!GGX.retos : n === 'fisica' ? !!GGX.fisica : !!GGX.ads), nombre); await ctx.close(); return v; })());
     if (!hay) { chequear(nombre, false, 'el módulo «' + nombre + '» no está en la página de prueba'); continue; }
     try { await f(browser); } catch (e) { chequear(nombre, false, 'la prueba se detuvo: ' + e.message); }
   }
   await browser.close();
   const fallas = Object.values(resultado).reduce((n, g) => n + g.fallas, 0);
-  console.log(JSON.stringify({ nucleo: resultado.nucleo, modulos: { accesible: resultado.accesible, efectos: resultado.efectos, musica: resultado.musica, marca: resultado.marca, anuncios: resultado.anuncios, bots: resultado.bots, retos: resultado.retos }, fallas }));
+  console.log(JSON.stringify({ nucleo: resultado.nucleo, modulos: { accesible: resultado.accesible, efectos: resultado.efectos, musica: resultado.musica, marca: resultado.marca, anuncios: resultado.anuncios, bots: resultado.bots, retos: resultado.retos, fisica: resultado.fisica }, fallas }));
   process.exit(fallas ? 1 : 0);
 })().catch((e) => { console.error('FALLO GENERAL', e); process.exit(1); });
