@@ -2127,6 +2127,46 @@ class PruebasPortadaDeHeroes(unittest.TestCase):
             self.assertEqual(im.size, (1260, 1000))
 
 
+class PruebasPortadaDeEscena(unittest.TestCase):
+    """Las portadas «de escena» (herramientas/portada-escena.html + herramientas/portadas/escenas.js): una ilustración propia por juego, sin capturas recortadas."""
+
+    def _escenas(self):
+        js = (RAIZ / 'herramientas' / 'portadas' / 'escenas.js').read_text(encoding='utf-8')
+        return set(re.findall(r'\b([a-z]+)\b', js[js.index('const ESCENAS = {'):].split('}', 1)[0].split('{', 1)[1]))
+
+    def test_la_plantilla_trae_todas_las_marcas_que_sustituye_probar_y_ninguna_de_mas(self):
+        js = (RAIZ / 'herramientas' / 'probar.js').read_text(encoding='utf-8')
+        bloque = js[js.index('if (escena) {'):js.index("plantilla = 'portada-escena.html'")]
+        usadas = set(re.findall(r"'(@@[A-Z0-9]+@@)'", bloque))
+        html = (RAIZ / 'herramientas' / 'portada-escena.html').read_text(encoding='utf-8')
+        self.assertEqual(usadas, set(re.findall(r'@@[A-Z0-9]+@@', html)), 'cada marca de la plantilla debe sustituirse (y al revés)')
+
+    def test_cada_juego_con_portada_de_escena_apunta_a_una_escena_que_existe(self):
+        escenas, vistos = self._escenas(), 0
+        for f in sorted((RAIZ / 'juegos').glob('*/juego.json')):
+            p = json.loads(f.read_text(encoding='utf-8')).get('portada', {})
+            if p.get('estilo') == 'escena':
+                vistos += 1
+                self.assertIn(p.get('escena'), escenas, f.parent.name)
+        self.assertGreaterEqual(vistos, 1)
+
+    @unittest.skipUnless(shutil.which('node'), 'sin node no se pueden dibujar las escenas')
+    def test_las_escenas_son_svg_bien_formado_y_sin_texto_escrito(self):
+        import xml.etree.ElementTree as ET
+        r = subprocess.run(['node', '-e', "const e=require('./herramientas/portadas/escenas.js');for(const n of Object.keys(e.ESCENAS))console.log(JSON.stringify([n,e.svg(n)]))"],
+                           cwd=str(RAIZ), capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        hechas = [json.loads(l) for l in r.stdout.splitlines() if l.strip()]
+        self.assertEqual({n for n, _ in hechas}, self._escenas())
+        for nombre, svg in hechas:
+            with self.subTest(escena=nombre):
+                raiz = ET.fromstring(svg)
+                self.assertEqual(raiz.get('viewBox'), '0 0 1260 1000')
+                etiquetas = {e.tag.split('}')[-1] for e in raiz.iter()}
+                self.assertNotIn('text', etiquetas, 'la portada sirve en tres idiomas: el texto lo pone la plantilla, no la escena')
+                self.assertNotIn('image', etiquetas)
+
+
 class PruebasRegistroDeMetricas(BaseMetricas):
     def test_anotar_escribe_una_fila_y_la_semana_es_siempre_un_lunes(self):
         f = met.anotar(self.raiz, JUEGO, 'vistas_juego', '40', '2026-11-19', 'manual', 'dato de prueba', IDS, HOY)     # un jueves

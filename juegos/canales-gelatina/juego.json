@@ -313,7 +313,9 @@
     "color_a": "#9b6bff",
     "color_b": "#ff5b7f",
     "lema": { "es": "Construye. Reparte. Aguanta.", "en": "Build. Deliver. Hold on.", "zh": "修路，送货，坚持。" },
-    "selector": "#cv"
+    "selector": "#cv",
+    "estilo": "escena",
+    "escena": "reparto"
   },
   "ia": { "codigo": true, "graficos": true, "texto": true, "sonido": false },
   "precio": { "modo": "donar", "sugerido_usd": 2 },

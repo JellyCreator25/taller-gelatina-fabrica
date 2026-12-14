@@ -569,7 +569,9 @@
       "en": "Drag. Cook. Serve the Banquet.",
       "zh": "拖动，烹饪，端上宴会。"
     },
-    "selector": "#cv"
+    "selector": "#cv",
+    "estilo": "escena",
+    "escena": "colonia"
   },
   "ia": {
     "codigo": true,

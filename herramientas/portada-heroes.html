@@ -20,15 +20,16 @@ body{position:relative;font-family:'Fredoka',system-ui,sans-serif;color:#fff;
   background:repeating-linear-gradient(90deg,rgba(255,255,255,0) 0 52px,rgba(255,255,255,.07) 52px 104px)}
 .chispa{position:absolute;width:var(--s);height:var(--s);background:var(--c,#fff);opacity:var(--o,.9);
   clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%)}
-.arte{position:absolute;left:0;top:0;width:630px;height:500px}
-.titulo{position:absolute;left:0;right:0;top:12px;margin:0;text-align:center;font-weight:700;font-size:76px;line-height:.86;letter-spacing:-.5px}
-.titulo span{display:block;-webkit-text-stroke:8px #141a4a;paint-order:stroke fill;text-shadow:0 6px 0 #0b0f38,0 14px 22px rgba(0,0,0,.35)}
+.arte{position:absolute;left:0;top:0;width:630px;height:500px;filter:url(#tinta)}
+.titulo{position:absolute;left:0;right:0;top:14px;margin:0;text-align:center;font-weight:700;font-size:78px;line-height:.86;letter-spacing:-.5px}
+.titulo span{display:block;color:#fff;-webkit-text-stroke:11px #14251b;paint-order:stroke fill;text-shadow:0 7px 0 #14251b}
 .lema{position:absolute;left:50%;top:158px;transform:translateX(-50%) rotate(-1.5deg);white-space:nowrap;margin:0;
-  font-size:24px;font-weight:600;color:#2a1a5e;background:linear-gradient(180deg,#ffe27a,#ffc233);padding:5px 20px 7px;border-radius:999px;
-  box-shadow:0 4px 0 #b9790f,0 10px 18px rgba(0,0,0,.28)}
-.estudio{position:absolute;left:18px;bottom:16px;display:flex;align-items:center;gap:8px;font-weight:600;font-size:17px;letter-spacing:.2px;text-shadow:0 2px 0 rgba(0,0,0,.35)}
-.estudio svg{width:34px;height:34px;filter:drop-shadow(0 2px 0 rgba(0,0,0,.3))}
-.sello{position:absolute;right:18px;bottom:20px;font:700 14px 'Nunito Sans',system-ui,sans-serif;color:#1d2a55;background:rgba(255,255,255,.92);padding:7px 14px;border-radius:999px;box-shadow:0 3px 0 rgba(0,0,0,.18)}
+  font-size:24px;font-weight:600;color:#14251b;background:linear-gradient(180deg,#ffe27a,#ffc233);padding:5px 20px 7px;border-radius:999px;
+  border:4px solid #14251b;box-shadow:0 5px 0 #14251b}
+.estudio{position:absolute;left:14px;bottom:12px;display:flex;align-items:center;gap:8px;font-weight:600;font-size:17px;letter-spacing:.2px;color:#fff;
+  -webkit-text-stroke:4px #14251b;paint-order:stroke fill}
+.estudio img{width:50px;height:auto;display:block}
+.sello{position:absolute;right:16px;bottom:16px;font:700 14px 'Nunito Sans',system-ui,sans-serif;color:#14251b;background:#fff;padding:6px 14px;border-radius:999px;border:3px solid #14251b;box-shadow:0 4px 0 #14251b}
 </style>
 <div class="rayos"></div>
 <div class="brillo"></div>
@@ -40,8 +41,12 @@ body{position:relative;font-family:'Fredoka',system-ui,sans-serif;color:#fff;
 <i class="chispa" style="left:96px;top:228px;--s:10px;--c:#fff"></i>
 <i class="chispa" style="left:600px;top:120px;--s:14px;--c:#ffe27a"></i>
 <i class="chispa" style="left:22px;top:130px;--s:14px;--c:#fff"></i>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="tinta" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+  <feComponentTransfer in="SourceAlpha" result="solido"><feFuncA type="discrete" tableValues="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1"/></feComponentTransfer>
+  <feMorphology in="solido" operator="dilate" radius="2.4" result="d"/><feFlood flood-color="#14251b"/><feComposite in2="d" operator="in" result="trazo"/>
+  <feMerge><feMergeNode in="trazo"/><feMergeNode in="SourceGraphic"/></feMerge></filter></svg>
 <img class="arte" src="@@ARTE@@" alt="">
 <h1 class="titulo"><span>@@L1@@</span><span>@@L2@@</span></h1>
 <p class="lema">@@LEMA@@</p>
-<div class="estudio"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 31c0-13 6-24 15-24s15 11 15 24c0 3-4 4-15 4S5 34 5 31z" fill="#3fb37a"/><path d="M5 29c4 3 10 4 15 4s11-1 15-4c0 4-5 6-15 6S5 33 5 29z" fill="#2b8a5c"/><ellipse cx="13" cy="14" rx="4" ry="2.5" fill="#fff" opacity=".35" transform="rotate(-30 13 14)"/><ellipse cx="14.5" cy="22" rx="3.2" ry="3.8" fill="#fff"/><ellipse cx="25.5" cy="22" rx="3.2" ry="3.8" fill="#fff"/><circle cx="15.3" cy="22.6" r="1.7" fill="#14251b"/><circle cx="26.3" cy="22.6" r="1.7" fill="#14251b"/><path d="M16 28.5q4 3 8 0" stroke="#14251b" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg><span>@@ESTUDIO@@</span></div>
+<div class="estudio"><img src="@@MASCOTA@@" alt=""><span>@@ESTUDIO@@</span></div>
 <div class="sello">@@SELLO@@</div>

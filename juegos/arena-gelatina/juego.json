@@ -101,7 +101,9 @@
     "color_a": "#2f6bdc",
     "color_b": "#e04a34",
     "lema": { "es": "Vierte. Mezcla. Descubre.", "en": "Pour. Mix. Discover.", "zh": "倒下，混合，发现。" },
-    "selector": "#cv"
+    "selector": "#cv",
+    "estilo": "escena",
+    "escena": "arena"
   },
   "ia": { "codigo": true, "graficos": true, "texto": true, "sonido": false },
   "precio": { "modo": "donar", "sugerido_usd": 2 },

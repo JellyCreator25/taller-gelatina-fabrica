@@ -93,7 +93,9 @@
       "zh": "放下。叠高。向上。"
     },
     "selector": "#stage",
-    "vertical": true
+    "vertical": true,
+    "estilo": "escena",
+    "escena": "torre"
   },
   "ia": {
     "codigo": true,

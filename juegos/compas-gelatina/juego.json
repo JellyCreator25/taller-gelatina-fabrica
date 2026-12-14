@@ -146,7 +146,9 @@
       "zh": "跟着节拍点。"
     },
     "selector": "#stage",
-    "vertical": true
+    "vertical": true,
+    "estilo": "escena",
+    "escena": "compas"
   },
   "ia": {
     "codigo": true,

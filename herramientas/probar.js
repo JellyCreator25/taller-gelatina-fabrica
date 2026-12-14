@@ -76,22 +76,32 @@ function lineasDeTitulo(titulo) {   // dos líneas lo más parejas posible; un t
 async function portada(browser) {
   log('— portada');
   const p = spec.portada || {};
-  const heroes = p.estilo === 'heroes';
+  const heroes = p.estilo === 'heroes', escena = p.estilo === 'escena';
   const fuente = path.join(medios, 'portada-fuente.png');
-  if (!heroes && !fs.existsSync(fuente)) { chequear(false, 'el escenario no dejó portada-fuente.png'); return; }
+  if (!heroes && !escena && !fs.existsSync(fuente)) { chequear(false, 'el escenario no dejó portada-fuente.png'); return; }
   const css = tipografias(RAIZ);
   const idioma = spec.idiomas[0], f = spec.ficha[idioma];
   const gratis = ['donar', 'gratis'].includes((spec.precio || {}).modo);
   const sello = idioma === 'en' ? (gratis ? 'Free in your browser' : 'Play in your browser') : (gratis ? 'Gratis en el navegador' : 'Juega en el navegador');
   const lema = (p.lema || {})[idioma] || f.corta.split(/[.!?]/)[0];
   let marcas, plantilla;
-  if (heroes) {
+  if (escena) {
+    // Portada «de escena»: una ilustración SVG propia del juego (herramientas/portadas/escenas.js) con el título y el lema encima.
+    let dibujo;
+    try { dibujo = require('./portadas/escenas.js').svg(p.escena); } catch (e) { chequear(false, 'escena de la portada: ' + e.message); return; }
+    const sitio = JSON.parse(fs.readFileSync(path.join(RAIZ, 'publicacion', 'sitio.json'), 'utf8'));
+    const mascota = 'data:image/svg+xml;base64,' + fs.readFileSync(path.join(RAIZ, 'marca', 'mascota.svg')).toString('base64');
+    const [l1, l2] = lineasDeTitulo(f.titulo);
+    marcas = { '@@FUENTES@@': css, '@@ESCENA@@': dibujo, '@@MASCOTA@@': mascota, '@@L1@@': esc(l1), '@@L2@@': esc(l2), '@@LEMA@@': esc(lema), '@@SELLO@@': esc(sello), '@@ESTUDIO@@': esc(sitio.nombre || '') };
+    plantilla = 'portada-escena.html';
+  } else if (heroes) {
     if (!Array.isArray(p.reparto) || !p.reparto.length) { chequear(false, 'portada.estilo es «heroes» pero falta portada.reparto en juego.json'); return; }
     let arte;
     try { arte = await arteHeroes(browser, p.reparto); } catch (e) { chequear(false, 'arte de la portada: ' + e.message); return; }
     const sitio = JSON.parse(fs.readFileSync(path.join(RAIZ, 'publicacion', 'sitio.json'), 'utf8'));
     const [l1, l2] = lineasDeTitulo(f.titulo);
-    marcas = { '@@FUENTES@@': css, '@@ARTE@@': arte, '@@L1@@': esc(l1), '@@L2@@': esc(l2), '@@LEMA@@': esc(lema), '@@SELLO@@': esc(sello), '@@ESTUDIO@@': esc(sitio.nombre || '') };
+    const mascota = 'data:image/svg+xml;base64,' + fs.readFileSync(path.join(RAIZ, 'marca', 'mascota.svg')).toString('base64');
+    marcas = { '@@FUENTES@@': css, '@@ARTE@@': arte, '@@MASCOTA@@': mascota, '@@L1@@': esc(l1), '@@L2@@': esc(l2), '@@LEMA@@': esc(lema), '@@SELLO@@': esc(sello), '@@ESTUDIO@@': esc(sitio.nombre || '') };
     plantilla = 'portada-heroes.html';
   } else {
     const img = 'data:image/png;base64,' + fs.readFileSync(fuente).toString('base64');

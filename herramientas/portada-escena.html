@@ -1,0 +1,28 @@
+<!doctype html>
+<meta charset="utf-8">
+<!-- Portada «de escena» (portada.estilo = "escena" en juego.json, portada.escena = nombre de la escena en herramientas/portadas/escenas.js).
+     La escena es una ilustración SVG propia del juego (lienzo de 1260×1000); esta plantilla le pone encima el título en dos líneas, el lema, el nombre del estudio
+     con la mascota y el sello, con el mismo trazo oscuro de la marca. herramientas/probar.js sustituye las marcas con doble arroba.
+     630×500 px a doble densidad = 1260×1000, la proporción 315:250 que pide itch.io. -->
+<style>
+@@FUENTES@@
+*{box-sizing:border-box}
+html,body{margin:0;width:630px;height:500px;overflow:hidden}
+body{position:relative;font-family:'Fredoka',system-ui,sans-serif;color:#fff;background:#14251b}
+.escena{position:absolute;left:0;top:0;width:630px;height:500px}
+.escena svg{display:block;width:630px;height:500px}
+.titulo{position:absolute;left:0;right:0;top:14px;margin:0;text-align:center;font-weight:700;font-size:78px;line-height:.86;letter-spacing:-.5px}
+.titulo span{display:block;color:#fff;-webkit-text-stroke:11px #14251b;paint-order:stroke fill;text-shadow:0 7px 0 #14251b}
+.lema{position:absolute;left:50%;top:158px;transform:translateX(-50%) rotate(-1.5deg);white-space:nowrap;margin:0;
+  font-size:24px;font-weight:600;color:#14251b;background:linear-gradient(180deg,#ffe27a,#ffc233);padding:5px 20px 7px;border-radius:999px;
+  border:4px solid #14251b;box-shadow:0 5px 0 #14251b}
+.estudio{position:absolute;left:14px;bottom:12px;display:flex;align-items:center;gap:8px;font-weight:600;font-size:17px;letter-spacing:.2px;color:#fff;
+  -webkit-text-stroke:4px #14251b;paint-order:stroke fill}
+.estudio img{width:50px;height:auto;display:block}
+.sello{position:absolute;right:16px;bottom:16px;font:700 14px 'Nunito Sans',system-ui,sans-serif;color:#14251b;background:#fff;padding:6px 14px;border-radius:999px;border:3px solid #14251b;box-shadow:0 4px 0 #14251b}
+</style>
+<div class="escena">@@ESCENA@@</div>
+<h1 class="titulo"><span>@@L1@@</span><span>@@L2@@</span></h1>
+<p class="lema">@@LEMA@@</p>
+<div class="estudio"><img src="@@MASCOTA@@" alt=""><span>@@ESTUDIO@@</span></div>
+<div class="sello">@@SELLO@@</div>

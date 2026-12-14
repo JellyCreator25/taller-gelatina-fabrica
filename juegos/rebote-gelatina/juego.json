@@ -220,7 +220,9 @@
     "color_a": "#2f6bdc",
     "color_b": "#e04a34",
     "lema": { "es": "Apunta, rebota, llega.", "en": "Aim, bounce, land.", "zh": "瞄准，弹跳，到达。" },
-    "selector": "#cv"
+    "selector": "#cv",
+    "estilo": "escena",
+    "escena": "rebote"
   },
   "ia": { "codigo": true, "graficos": true, "texto": true, "sonido": false },
   "precio": { "modo": "donar", "sugerido_usd": 2 },
