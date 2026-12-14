@@ -6,37 +6,37 @@ Lo escribe `python3 fabrica.py ciclo`. No contiene claves; las únicas fechas so
 
 - Novedad: distinto
 - **Listo para aprobar** (3 acciones pendientes: bluesky, indexnow, sitio-propio).
-  Lee el plan con `python3 fabrica.py publicar arena-gelatina` y, si está bien: `python3 fabrica.py publicar arena-gelatina --ejecutar --aprobar 5360bb4e1ad88842`
+  Lee el plan con `python3 fabrica.py publicar arena-gelatina` y, si está bien: `python3 fabrica.py publicar arena-gelatina --ejecutar --aprobar e1e625178320102c`
 
 ## canales-gelatina (v0.2.0)
 
 - Novedad: distinto — Riesgo «alto» de ser visto como clon de un juego de fuera (Mini Motorways, Mini Metro): no se envía a portales.
 - **Listo para aprobar** (3 acciones pendientes: bluesky, indexnow, sitio-propio).
-  Lee el plan con `python3 fabrica.py publicar canales-gelatina` y, si está bien: `python3 fabrica.py publicar canales-gelatina --ejecutar --aprobar d8ccb5febe649736`
+  Lee el plan con `python3 fabrica.py publicar canales-gelatina` y, si está bien: `python3 fabrica.py publicar canales-gelatina --ejecutar --aprobar acc9bd53b7a6e324`
 
-## colonia-gelatina (v0.1.0)
+## colonia-gelatina (v0.2.0)
 
 - Novedad: distinto
 - **Listo para aprobar** (3 acciones pendientes: bluesky, indexnow, sitio-propio).
-  Lee el plan con `python3 fabrica.py publicar colonia-gelatina` y, si está bien: `python3 fabrica.py publicar colonia-gelatina --ejecutar --aprobar a5ae27427f154e8a`
+  Lee el plan con `python3 fabrica.py publicar colonia-gelatina` y, si está bien: `python3 fabrica.py publicar colonia-gelatina --ejecutar --aprobar 59164e913537fa08`
 
 ## compas-gelatina (v1.0.0)
 
 - Novedad: distinto
 - **Listo para aprobar** (1 acciones pendientes: sitio-propio).
-  Lee el plan con `python3 fabrica.py publicar compas-gelatina` y, si está bien: `python3 fabrica.py publicar compas-gelatina --ejecutar --aprobar 60d3a3d0656bc343`
+  Lee el plan con `python3 fabrica.py publicar compas-gelatina` y, si está bien: `python3 fabrica.py publicar compas-gelatina --ejecutar --aprobar 50911df83c8b016d`
 
 ## guerreros-gelatina (v1.4.0)
 
 - Novedad: distinto
 - **Listo para aprobar** (1 acciones pendientes: sitio-propio).
-  Lee el plan con `python3 fabrica.py publicar guerreros-gelatina` y, si está bien: `python3 fabrica.py publicar guerreros-gelatina --ejecutar --aprobar 9aaf66c6b685b116`
+  Lee el plan con `python3 fabrica.py publicar guerreros-gelatina` y, si está bien: `python3 fabrica.py publicar guerreros-gelatina --ejecutar --aprobar afa328834824474f`
 
 ## rebote-gelatina (v1.0.0)
 
 - Novedad: distinto
 - **Listo para aprobar** (2 acciones pendientes: indexnow, sitio-propio).
-  Lee el plan con `python3 fabrica.py publicar rebote-gelatina` y, si está bien: `python3 fabrica.py publicar rebote-gelatina --ejecutar --aprobar fc68b1eb38864082`
+  Lee el plan con `python3 fabrica.py publicar rebote-gelatina` y, si está bien: `python3 fabrica.py publicar rebote-gelatina --ejecutar --aprobar f5530c53da7db0a2`
 
 ## torre-gelatina (v1.1.0)
 
@@ -60,7 +60,9 @@ Evidencia por juego (semanas completas, últimas 8):
 - `torre-gelatina`: 0 semana(s), 0 vistas del juego, 0 de la ficha → sin datos todavía
 
 Recomendación, en orden:
-1. `muralla` · Muralla (defensa de torres de una pantalla) · puntaje 0.63 · riesgo de clon alto · costo alto
+1. `rebanada` · Rebanada (corta con el tiempo detenido y mira cómo cae todo) · puntaje 0.82 · riesgo de clon medio · costo alto
+   Por qué: género «tiro-arcade» no se ha probado; verbo «cortar» no se ha probado; objetivo «puntaje-maximo»: ×1.00 con 1 observación(es). Crearla: `python3 fabrica.py nueva-plantilla NOMBRE --genero tiro-arcade --verbo cortar --objetivo puntaje-maximo`
+2. `muralla` · Muralla (defensa de torres de una pantalla) · puntaje 0.63 · riesgo de clon alto · costo alto
    Por qué: género «defensa-torres» no se ha probado; verbo «colocar»: ×1.00 con 1 observación(es); objetivo «sobrevivir»: ×1.00 con 1 observación(es). Crearla: `python3 fabrica.py nueva-plantilla NOMBRE --genero defensa-torres --verbo colocar --objetivo sobrevivir`
 
 En espera (algo que solo una persona puede resolver):
@@ -129,14 +131,14 @@ Hoy no se muestra ningún anuncio ni se cobra nada: todas las rutas están apaga
 
 ## Autonomía: cuánto corre la fábrica sin Max
 
-- **Contenido aprobado por salir:** hasta el 2027-01-06 (30 días). Cuando se acabe, el calendario se detiene hasta que Max apruebe un lote nuevo.
+- **Contenido aprobado por salir:** hasta el 2027-01-07 (24 días). Cuando se acabe, el calendario se detiene hasta que Max apruebe un lote nuevo.
 - La reserva perenne aprobada tiene 24 publicación(es); ya cuentan en los días de arriba.
-- Espera su aprobación el plan de «arena-gelatina» (huella 5360bb4e1ad88842).
-- Espera su aprobación el plan de «canales-gelatina» (huella d8ccb5febe649736).
-- Espera su aprobación el plan de «colonia-gelatina» (huella a5ae27427f154e8a).
-- Espera su aprobación el plan de «compas-gelatina» (huella 60d3a3d0656bc343).
-- Espera su aprobación el plan de «guerreros-gelatina» (huella 9aaf66c6b685b116).
-- Espera su aprobación el plan de «rebote-gelatina» (huella fc68b1eb38864082).
+- Espera su aprobación el plan de «arena-gelatina» (huella e1e625178320102c).
+- Espera su aprobación el plan de «canales-gelatina» (huella acc9bd53b7a6e324).
+- Espera su aprobación el plan de «colonia-gelatina» (huella 59164e913537fa08).
+- Espera su aprobación el plan de «compas-gelatina» (huella 50911df83c8b016d).
+- Espera su aprobación el plan de «guerreros-gelatina» (huella afa328834824474f).
+- Espera su aprobación el plan de «rebote-gelatina» (huella f5530c53da7db0a2).
 - Pasos del ciclo que corren sin Max: 21 de 26 (81 %).
 - Toques de Max por mes (estimado del inventario, no medido): 3.8; de ellos evitables: 2. Con todas las reglas (las autorizadas y las propuestas) bajarían a 2.05; si solo se construye lo automatizable, a 3.8.
 - «f-metricas-cloudflare» no corre solo todavía: falta «u-token-analitica».
@@ -144,7 +146,7 @@ Hoy no se muestra ningún anuncio ni se cobra nada: todas las rutas están apaga
 
 ## Bluesky: qué ha funcionado
 
-16 publicación(es) medida(s). Puntaje = likes + 3 × reposts + 2 × respuestas + 2 × citas.
+21 publicación(es) medida(s). Puntaje = likes + 3 × reposts + 2 × respuestas + 2 × citas.
 
 - Más movida: «guerreros-gelatina:1.4.0:bluesky:post» (sin formato, ?) → 3 (3 likes, 0 reposts, 0 respuestas, 0 citas, a 72 h)
 - Más movida: «sabado-1» (elige-uno, en) → 1 (1 likes, 0 reposts, 0 respuestas, 0 citas, a 72 h)
@@ -155,16 +157,17 @@ Por formato (promedio de puntaje, publicaciones):
 - elige-uno: 0.5 (2)
 - antes-despues: 0.0 (2)
 - comparacion: 0.0 (2)
-- dato: 0.0 (2)
-- parodia: 0.0 (1)
+- dato: 0.0 (5)
+- humor: 0.0 (1)
+- parodia: 0.0 (2)
 - personaje: 0.0 (2)
 - pregunta: 0.0 (1)
 - tendencia: 0.0 (1)
 
 Por idioma (promedio de puntaje, publicaciones):
 - ?: 1.0 (3)
-- en: 0.2 (4)
-- es: 0.0 (9)
+- en: 0.2 (5)
+- es: 0.0 (13)
 
 Una diferencia pequeña entre formatos no demuestra nada con tan pocas publicaciones: sirve para decidir qué probar más, no para descartar lo demás.
 
