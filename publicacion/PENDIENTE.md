@@ -131,8 +131,8 @@ Hoy no se muestra ningún anuncio ni se cobra nada: todas las rutas están apaga
 
 ## Autonomía: cuánto corre la fábrica sin Max
 
-- **Contenido aprobado por salir:** hasta el 2027-01-07 (17 días). Cuando se acabe, el calendario se detiene hasta que Max apruebe un lote nuevo.
-- La reserva perenne aprobada tiene 18 publicación(es); ya cuentan en los días de arriba.
+- **Contenido aprobado por salir:** hasta el 2027-01-07 (10 días). Cuando se acabe, el calendario se detiene hasta que Max apruebe un lote nuevo.
+- La reserva perenne aprobada tiene 11 publicación(es); ya cuentan en los días de arriba.
 - Espera su aprobación el plan de «arena-gelatina» (huella 928c4b61b9cdabf3).
 - Espera su aprobación el plan de «canales-gelatina» (huella cee8ee24321cd3eb).
 - Espera su aprobación el plan de «colonia-gelatina» (huella 3c48b428f67a4f24).
@@ -147,7 +147,7 @@ Hoy no se muestra ningún anuncio ni se cobra nada: todas las rutas están apaga
 
 ## Bluesky: qué ha funcionado
 
-29 publicación(es) medida(s). Puntaje = likes + 3 × reposts + 2 × respuestas + 2 × citas.
+36 publicación(es) medida(s). Puntaje = likes + 3 × reposts + 2 × respuestas + 2 × citas.
 
 - Más movida: «guerreros-gelatina:1.4.0:bluesky:post» (sin formato, ?) → 3 (3 likes, 0 reposts, 0 respuestas, 0 citas, a 72 h)
 - Más movida: «sabado-1» (elige-uno, en) → 1 (1 likes, 0 reposts, 0 respuestas, 0 citas, a 72 h)
@@ -157,18 +157,20 @@ Por formato (promedio de puntaje, publicaciones):
 - sin formato: 1.0 (3)
 - elige-uno: 0.3 (3)
 - antes-despues: 0.0 (3)
+- autoironia: 0.0 (1)
 - comparacion: 0.0 (3)
-- dato: 0.0 (5)
+- dato: 0.0 (6)
 - humor: 0.0 (2)
+- marca: 0.0 (1)
 - parodia: 0.0 (2)
 - personaje: 0.0 (4)
-- pregunta: 0.0 (3)
+- pregunta: 0.0 (7)
 - tendencia: 0.0 (1)
 
 Por idioma (promedio de puntaje, publicaciones):
 - ?: 1.0 (3)
 - en: 0.2 (6)
-- es: 0.0 (20)
+- es: 0.0 (27)
 
 Una diferencia pequeña entre formatos no demuestra nada con tan pocas publicaciones: sirve para decidir qué probar más, no para descartar lo demás.
 
